@@ -15,20 +15,17 @@
 ## 2. Rules of separation
 
 **Rule A — Do not conflate PSPP classification with graph edge types.**
-
 PSPP (PROCESS / STRUCTURE / PROPERTY / PERFORMANCE) classifies what a concept denotes; it is not a relation type, and a PSPP assignment does not create or explain a graph edge. A concept classified PROPERTY and related by `DEPENDS_ON` to a CONSTRAINT expresses two different things: its aspect (property) and its dependency (constraint application).
 
 **Rule B — Do not assume WCGW implementation relationships are universal framework relationships.**
-
 MITIGATES, REFINES, DEPENDS_ON, VALIDATES and similar labels are observed in the WCGW implementation (standard checks, graph schema). They are implementation relationships used as examples. OPBPSPPCDD does not adopt them as universal relation types; whether any become framework-level relations is unresolved (see terminology.md, unresolved item 5).
 
 **Rule C — Structural graph relationships do not establish semantic completeness or standards compliance.**
-
 The presence of a `DEPENDS_ON` link from SAFETY_FUNCTION to a CONSTRAINT node is a structural traceability hook, not evidence that the constraint captures the full normative operating-envelope requirements of ISO 17757:2019. WCGW's own documentation states envelope completeness is "left to review", and its check is a keyword heuristic on constraint text.
 
 **Rule D — Correspondence is separate from graph edges.**
-
 A correspondence record (external relationship class 5) belongs to a mapping layer with provenance fields (standard, clause when verified, repo/path reference, OPB candidate IRIs or `none`, correspondence type, rationale, confidence/review status, authors, dates). It is not an edge in the engineering graph and does not redefine OPB or the external standard.
+
 
 **Rule E — Three distinct semantic operations, never conflated.**
 
@@ -41,7 +38,6 @@ The framework distinguishes three different semantic operations that all look li
 3. **Correspondence claim** — a provenance-bearing assertion relating a framework concept to an item of an external vocabulary or standard clause (e.g. "this CONSTRAINT is `related` to ISO 17757 clause X"). This lives in the mapping layer, not in the engineering graph.
 
 An OPB term attached as `opbTerm` metadata (operation 2) does not by itself establish a graph relation (operation 1) or a correspondence claim (operation 3). Each operation requires its own provenance and review.
-
 ## 3. How the classes interact (worked outline)
 
 For an operating-envelope example:

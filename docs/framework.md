@@ -90,3 +90,4 @@ Conceptually, treatment of any graph concept proceeds as follows:
 ## 6. Status
 
 Phase One conceptual draft. Awaiting human review and approval before any publication. Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]" throughout the Phase One documents.
+

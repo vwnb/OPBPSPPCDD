@@ -51,3 +51,4 @@ These are open design decisions requiring human agreement before Phase Two.
 ## 4. Rule on terminology
 
 Never define OPB classes, IRIs, or definitions from memory or shared terminology. OPB content enters the framework only through verified BioPortal lookups, with the source IRI, label, definition and access metadata recorded. Shared words (e.g. "property", "process") between PSPP and OPB do not imply equivalence.
+

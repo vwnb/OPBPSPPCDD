@@ -36,6 +36,7 @@ The source states that OPBPSPPCDD was introduced as a way for agents to traverse
 | **Observation channel** | How the agent learns a constraint has been broken | Proposed modeling |
 | **Violation timing** | When violation evidence becomes available (before/during/after action) | Proposed modeling |
 
+
 ## 3. Experiment design (as documented in the source)
 
 | Element | Documented statement |
@@ -102,3 +103,4 @@ The source states that OPBPSPPCDD was introduced as a way for agents to traverse
 | OPB role | Grounding placeholder (no terms found) | Physical terms traversed by agent (no terms asserted) |
 | Edge direction | Dependent → constraint | Constraint → observation channel → violation timing |
 | Correspondence | ISO 17757 (preliminary, flagged) | WCGW public field note (related, not equivalent) |
+
