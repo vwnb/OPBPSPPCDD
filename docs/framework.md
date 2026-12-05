@@ -30,6 +30,7 @@ The framework consists of the following layers, each a separate reviewable docum
 | Scope and limitations | `docs/scope-and-limitations.md` | What the framework addresses and does not; six explicit distinctions |
 | Case studies | `case-studies/` | Openly publishable examples only; see `docs/case-study-recommendation.md` |
 | Worked example | `docs/worked-example.md` | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
+| Worked example (agent observability) | `docs/worked-example-agent-observability.md` | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
 
 ## 3. The components: OPB, PSPP, CDD
 
