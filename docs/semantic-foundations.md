@@ -2,9 +2,11 @@
 
 **Phase One draft — for review, not for publication.** Explains the relationship of OPBPSPPCDD to existing ontological foundations and vocabularies, and states the rules for recording OPB terms and provenance. OPB is preserved as a foundational component of the framework.
 
-## 1. OPB as a foundational component (preserved)
+## 1. OPB as an external grounding vocabulary (not foundational to the whole framework)
 
-OPB — the Ontology of Physics for Biology (BioPortal ontology ID `OPB`) — is a foundational component of OPBPSPPCDD in the sense of *physical-semantics grounding*: it is the external source from which candidate physical term IRIs are drawn and attached to graph concepts/relations as `opbTerm` metadata.
+OPB — the Ontology of Physics for Biology (BioPortal ontology ID `OPB`) — is an **external grounding vocabulary** used to assign physical-semantics meaning to graph concepts. OPB term IRIs are attached to graph concepts/relations as `opbTerm` metadata, indicating which physical quantity, process, or entity a concept denotes.
+
+**Scope of OPB's role.** OPB is **not** foundational to the whole framework. It does not provide the engineering graph's basic structure, does not define concept types (ITEM, HAZARD, SAFETY_FUNCTION, etc.), and does not define relations (MITIGATES, DEPENDS_ON, etc.). CDD and PSPP operate independently of OPB. OPB is foundational only in the narrow sense of being the preferred external source for physical-semantics grounding where such grounding is needed.
 
 **Identifiers and access observed in the workspace evidence:**
 
@@ -39,15 +41,25 @@ WCGW research documentation (`wcgw-com/src/research/opbpsppcdd.md`, referenced i
 
 **Position.** These foundations are recorded as acknowledged contexts, not as adopted foundations. Any alignment of OPBPSPPCDD with BFO, DOLCE, TUpper or UFO requires separate investigation and human agreement; it is deferred beyond Phase One. Nothing in this document concludes that OPB is incompatible with any of them, nor that any of them is required.
 
-## 4. Correspondence types
+## 4. Correspondence vocabulary
 
-When relating OPBPSPPCDD concepts to external vocabularies or standards, correspondence is recorded as one of:
+Correspondence claims use two separate axes, not one flat enum:
 
-- **exact** — verified same meaning (requires verified clause references and verified OPB terms),
-- **partial annotation** — an OPB term partially grounds a physical aspect of a concept (e.g. a physical quantity referenced by an envelope),
-- **related** — adjacent or neighbouring concepts without equivalence,
-- **engineering-only** — meaningful in the engineering implementation but has no external-ontology counterpart,
+**Axis A — Directional semantic relation** (how the framework concept relates to the external concept):
+- **exact** — verified same meaning (requires verified clause references and verified OPB terms);
+- **broader** — the external concept is broader (subsumes) the framework concept;
+- **narrower** — the external concept is narrower (is subsumed by) the framework concept;
+- **related** — adjacent or neighbouring concepts without equivalence.
+
+**Axis B — Grounding coverage** (how much of the framework concept the external term grounds):
+- **full annotation** — the external term fully captures the intended meaning of the relevant aspect;
+- **partial annotation** — the external term grounds only part of the concept (e.g. a physical quantity referenced by an envelope, but not the envelope as a whole);
 - **none / out-of-scope** — no correspondence; explicitly recorded as such with lookup provenance.
+
+**Axis C — Domain classification** (where the concept lives):
+- **engineering-only** — meaningful in the engineering implementation but has no external-ontology counterpart.
+
+A correspondence record carries all applicable axes. For example, an operating-envelope CONSTRAINT might be `related` (Axis A) to an ISO 17757 operating-envelope clause, with `partial annotation` (Axis B) for the speed sub-concept grounded in OPB, and `engineering-only` (Axis C) for the geofence-policy sub-concept.
 
 Exact correspondence is never claimed from shared terminology alone. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]"".
 
