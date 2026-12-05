@@ -12,13 +12,13 @@ OPB — the Ontology of Physics for Biology (BioPortal ontology ID `OPB`) — is
 
 | Item | Observed value | Source status |
 |---|---|---|
-| Ontology | Ontology of Physics for Biology (OPB) | [Sourced] WCGW docs/opb.md and service code |
+| Ontology | Ontology of Physics for Biology (OPB) | [Sourced] WCGW documentation and service code |
 | BioPortal ontology ID | `OPB` | [Sourced] WCGW code queries `https://data.bioontology.org/ontologies/OPB/classes` |
-| BioPortal REST API | `https://data.bioontology.org/` (documentation at `https://data.bioontology.org/documentation`) | [Sourced] WCGW docs/opb.md; requires server-side `BIOPORTAL_API_KEY` |
-| Listing/search endpoints | `/ontologies/OPB/classes` or `/search` with `ontologies=OPB`; returns `prefLabel`, `definition`, `synonym`, `obsolete` | [Sourced] WCGW `src/services/opb.ts` |
+| BioPortal REST API | `https://data.bioontology.org/` (documentation at `https://data.bioontology.org/documentation`) | [Sourced] WCGW documentation; requires server-side `BIOPORTAL_API_KEY` |
+| Listing/search endpoints | `/ontologies/OPB/classes` or `/search` with `ontologies=OPB`; returns `prefLabel`, `definition`, `synonym`, `obsolete` | [Sourced] WCGW service code |
 | BioPortal class URL pattern | `https://bioportal.bioontology.org/ontologies/OPB?p=classes&conceptid=<encoded IRI>` | [Sourced] WCGW code |
 | OPB IRI construction pattern | `http://bhi.washington.edu/OPB#OPB_<n>` (from normalized `OPB:<n>`) | [Sourced] code-observed pattern in `opbDisplayLink`; not an assertion about any particular class |
-| Licensing/attribution | Retain source version and attribution; comply with OPB licensing metadata and BioPortal terms; any local copy must come from the official API or authorized OWL/CSV export | [Sourced] WCGW docs/opb.md |
+| Licensing/attribution | Retain source version and attribution; comply with OPB licensing metadata and BioPortal terms; any local copy must come from the official API or authorized OWL/CSV export | [Sourced] WCGW documentation |
 
 **Access check in this session.** BioPortal website (`https://bioportal.bioontology.org/ontologies/OPB`) returned HTTP 403; the BioPortal REST API returned HTTP 401 (unauthorized — requires `BIOPORTAL_API_KEY`). Consequently **no specific OPB class IRI, label or definition was retrieved in this session, and none is asserted anywhere in the framework documents.** Retrieving actual OPB terms (e.g. to ground "speed", "visibility", "motion") is a concrete next step requiring a live BioPortal API key.
 
@@ -33,7 +33,7 @@ OPB — the Ontology of Physics for Biology (BioPortal ontology ID `OPB`) — is
 
 ## 3. Other ontological foundations (BFO, DOLCE, TUpper, UFO)
 
-WCGW research documentation (`wcgw-com/src/research/opbpsppcdd.md`, referenced in the correspondence draft) acknowledges BFO, DOLCE, TUpper and UFO **contextually**, without redefining OPB. The inspected workspace contains:
+WCGW research documentation (`opbpsppcdd.md`, referenced in the correspondence draft) acknowledges BFO, DOLCE, TUpper and UFO **contextually**, without redefining OPB. The inspected workspace contains:
 
 - no details of any alignment between OPB and BFO/DOLCE/TUpper/UFO,
 - no IRIs from those foundations,
@@ -61,7 +61,7 @@ Correspondence claims use two separate axes, not one flat enum:
 
 A correspondence record carries all applicable axes. For example, an operating-envelope CONSTRAINT might be `related` (Axis A) to an ISO 17757 operating-envelope clause, with `partial annotation` (Axis B) for the speed sub-concept grounded in OPB, and `engineering-only` (Axis C) for the geofence-policy sub-concept.
 
-Exact correspondence is never claimed from shared terminology alone. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]"".
+Exact correspondence is never claimed from shared terminology alone. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]".
 
 ## 5. Recording rules
 
