@@ -1,8 +1,8 @@
 # OPBPSPPCDD — Worked Semantic Example
 
-**Phase One draft — for review, not for publication.** An end-to-end worked example showing the framework in operation: PSPP classification, OPB grounding (placeholder), constraint vs. requirement distinction, constraint edge direction, and a multi-axis correspondence record.
+**Phase One draft — for review, not for publication.** An end-to-end worked example showing the framework in operation: PSPP classification, OPB grounding (verified via BioPortal search), constraint vs. requirement distinction, constraint edge direction, and a multi-axis correspondence record.
 
-**No OPB terms are invented.** Where an OPB term would be needed, the record shows a clearly marked placeholder requiring live BioPortal lookup.
+**No OPB terms are invented.** Where an OPB term would be needed, the record shows clearly marked `out-of-scope` status based on actual BioPortal search results.
 
 ## Scenario
 
@@ -20,12 +20,23 @@ An autonomous machine must operate within a defined operating envelope: route, z
 
 **Cardinality note:** Each concept carries exactly one PSPP dimension in this example. Whether multiple dimensions per concept are allowed is unresolved (see terminology.md, section 3).
 
-## 2. OPB grounding (placeholders — not verified)
+## 2. OPB grounding (verified via BioPortal search — no terms invented)
 
-| Concept | OPB term | Status |
+The following BioPortal searches were performed against ontology `OPB`:
+
+| Search term | Results | Outcome |
 |---|---|---|
-| Speed limit | `[OPB term TBD — requires BioPortal lookup]` | Placeholder; no OPB term asserted |
-| Speed limiting function | `[OPB term TBD — requires BioPortal lookup]` | Placeholder; no OPB term asserted |
+| `speed` | 0 classes | No OPB class found |
+| `visibility` | 0 classes | No OPB class found |
+| `motion` | 1 class | `Solid resistive motion process` (OPB:01245) — definition empty; not clearly applicable to autonomous-vehicle speed limiting |
+
+| Concept | OPB term | Status | Basis |
+|---|---|---|---|
+| Speed limit | none | `out-of-scope` | BioPortal search for "speed" returned 0 classes |
+| Visibility minimum | none | `out-of-scope` | BioPortal search for "visibility" returned 0 classes |
+| Speed limiting function | none | `out-of-scope` | BioPortal search for "motion" returned `Solid resistive motion process` (OPB:01245) with empty definition; not clearly applicable to this engineering context — requires human review before assertion |
+
+**Observation:** OPB's coverage is heavily weighted toward physics/biophysics domains (distortion, torsion, pressure, chemical kinetic domains, SI units). No OPB class was found for the engineering-relevant concepts "speed" or "visibility". This is an evidence-backed gap, not a reason to substitute a plausible-sounding term.
 
 **Rule:** No OPB class IRI, label, or definition is invented. If a live BioPortal lookup does not return a suitable term, the record states `none` or `out-of-scope` with the lookup recorded as provenance.
 
@@ -53,7 +64,7 @@ This follows the convention stated in framework.md (section 3.3) and terminology
 | Operation | Instance in this example |
 |---|---|
 | **Graph relation** | `SAFETY_FUNCTION → DEPENDS_ON → OPERATING_ENVELOPE_CONSTRAINT` — an edge between two framework concepts |
-| **Annotation** | `opbTerm: [OPB term TBD]` attached to the Speed limit concept — metadata about one concept, not a relationship between two concepts |
+| **Annotation** | `opbTerm: none / out-of-scope` attached to the Speed limit concept — metadata about one concept asserting that no OPB term was found, not a relationship between two concepts |
 | **Correspondence claim** | The operating-envelope CONSTRAINT ↔ ISO 17757 operating-envelope clause — recorded in the mapping layer with provenance, not as a graph edge |
 
 ## 6. Correspondence record (multi-axis vocabulary)
@@ -63,14 +74,14 @@ This follows the convention stated in framework.md (section 3.3) and terminology
 | Framework concept | OPERATING_ENVELOPE_CONSTRAINT |
 | External item | ISO 17757:2019 operating-envelope clause |
 | Axis A — Directional relation | `related` (adjacent concept, not verified equivalent) |
-| Axis B — Grounding coverage | `partial annotation` (speed sub-concept may be grounded in OPB; envelope as a whole is not) |
+| Axis B — Grounding coverage | `none / out-of-scope` for all sub-concepts (speed, visibility, geofence policy — no OPB classes found for any) |
 | Axis C — Domain classification | `engineering-only` for geofence-policy sub-concept |
 | Normative flag | `[FLAGGED — needs verification against published ISO 17757:2019]` |
 | Provenance | WCGW `standardChecks.ts`, check `iso17757.safety_function_operating_envelope`; repo path `safety-requirements-god/src/services/standardChecks.ts` |
 
 ## 7. What this example does not show
 
-- No verified OPB term (placeholder only)
+- No verified OPB term (BioPortal searches for speed and visibility returned 0 classes; motion result not applicable)
 - No complete correspondence to a verified ISO 17757 clause (normative text not available)
 - No machine-checkable validation (RDF/OWL/SHACL — Phase Two/Three matters)
 - No safety or compliance claim
