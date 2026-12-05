@@ -15,11 +15,11 @@
 |---|---|---|---|
 | **OPB** | The Ontology of Physics for Biology (BioPortal ontology ID `OPB`): an ontology of physics/biophysics-leaning terms accessed via the NCBO BioPortal REST API; OPB term IRIs are attached to graph concepts/relations as `opbTerm` metadata. | [Sourced] OPB role, BioPortal access and API key requirement from WCGW docs/code | Which OPB classes suit which engineering concepts; no OPB classes enumerated anywhere in the framework; specific IRIs must be verified live via BioPortal |
 | **PSPP** | A four-dimension classification scheme (PROCESS, STRUCTURE, PROPERTY, PERFORMANCE) applied to concepts as a classification field. | [Sourced] Prisma `Concept.psppDimension` enum; [Proposed] framework-level gloss | Whether PSPP may classify relations (code supports `Relation.opbTerm` but PSPP-on-relations is not settled) |
-| **Process** | A PSPP dimension denoting something that occurs in time or unfolds through stages. | [Proposed] | Boundary with function, activity, and behaviour not settled |
-| **Structure** | A PSPP dimension denoting an entity, component, or physical arrangement. | [Proposed] | Boundary with "item" / "architecture" concepts from engineering practice not settled |
-| **Property** | A PSPP dimension denoting a property, quality or quantity of something (candidate OPB grounding where a matching OPB term exists). | [Proposed] | Examples such as "speed" or "visibility" need OPB term verification before use |
-| **Performance** | A PSPP dimension denoting a performance characteristic of a system or artifact. | [Proposed] | Not illustrated with verified examples in evidence |
-| **Constraint** | An explicit, named, linkable requirement on permissible values, conditions or behaviours, modelled as a first-class artifact (CONSTRAINT concept) linked to the artifacts that depend on it. | [Implementation] WCGW operating-envelope pattern (CONSTRAINT node, `DEPENDS_ON` link) | Whether all constraints are safety-relevant; whether "constraint" subsumes requirements, limits, and conditions equally |
+| **Process** | A PSPP dimension denoting something that occurs in time or unfolds through stages. A process is distinct from a function (purpose-driven role), an activity (agent-driven action), and a behaviour (observed system response). | [Proposed] | Boundary with function, activity, and behaviour not settled; whether a control-loop execution is a process or an activity is unresolved |
+| **Structure** | A PSPP dimension denoting an entity, component, or physical arrangement. A structure is distinct from an "item" (a system-of-interest as a whole) and an "architecture" (an arrangement of structures with interfaces). | [Proposed] | Boundary with "item" / "architecture" concepts from engineering practice not settled |
+| **Property** | A PSPP dimension denoting a quality or quantity that inheres in something (e.g. speed, mass, visibility). A property is a characteristic of an entity, not an outcome or assessment. | [Proposed] | Examples such as "speed" or "visibility" need OPB term verification before use; boundary with performance (a system-level assessment) is unresolved |
+| **Performance** | A PSPP dimension denoting a system-level assessment or observed outcome (e.g. braking distance achieved, fault-detection rate). Performance is distinct from a property: it is not an inherent quality of an entity but a measured or evaluated result of operation. Whether performance is a kind of property, an outcome of a process, or a separate category is not yet settled. | [Proposed] | Not illustrated with verified examples in evidence; relationship to property and process unresolved |
+| **Constraint** | An explicit, named, linkable requirement on permissible values, conditions or behaviours, modelled as a first-class artifact (CONSTRAINT concept). The dependency link always runs **from the dependent artifact to the constraint** (e.g. `SAFETY_FUNCTION → DEPENDS_ON → OPERATING_ENVELOPE_CONSTRAINT`); a constraint never points to the things that depend on it. A constraint is distinct from a requirement (a stipulated condition that must be satisfied), a limit (a boundary value), an assumption (a condition believed to hold), and an operating condition (a parameter of the operational context). A constraint may incorporate any of these, but the constraint artifact itself is the linkable thing that other artifacts depend on. | [Implementation] WCGW operating-envelope pattern (CONSTRAINT node, `DEPENDS_ON` link) | Whether all constraints are safety-relevant; whether "constraint" subsumes requirements, limits, and conditions equally |
 | **Constraint-driven design (CDD)** | The design practice in which engineering constraints are explicit first-class artifacts with traceability to the artifacts depending on them and to evidence. | [Proposed] | Extent of CDD beyond the operating-envelope pattern not defined |
 | **Physical semantics** | Meaning of a concept grounded in physical quantities, processes or entities, preferably via an OPB term verified through BioPortal with provenance. | [Proposed] | No threshold for "sufficient grounding" defined |
 | **Concept** | A node/entry in the knowledge graph denoting an item of engineering or safety knowledge (e.g. ITEM, HAZARD, SAFETY_FUNCTION, CONSTRAINT). | [Implementation] WCGW Concept model | Framework does not define its own concept type system; reuses implementation vocabulary as examples only |
@@ -38,6 +38,16 @@ The following definitions are explicitly **not** settled in Phase One:
 4. **Normative clause references.** References to ISO 17757:2019 clauses are not verifiable from the inspected workspace (normative text not present) and are flagged for verification against the published standard.
 5. **Relation vocabulary.** Whether MITIGATES/REFINES/DEPENDS_ON/VALIDATES are framework-level relation types or WCGW implementation specifics is unresolved.
 
-## 3. Rule on terminology
+## 3. Classification cardinality
+
+The framework does **not** yet settle whether PSPP classification is:
+
+- **Mandatory or optional** — whether every concept must carry a PSPP dimension;
+- **Singular or multiple** — whether a concept may carry more than one PSPP dimension (e.g. a concept that is both a PROPERTY and has PROCESS-like aspects);
+- **Exclusive** — whether the four dimensions are mutually exclusive (a concept cannot be both PROPERTY and PERFORMANCE) or overlapping.
+
+These are open design decisions requiring human agreement before Phase Two.
+
+## 4. Rule on terminology
 
 Never define OPB classes, IRIs, or definitions from memory or shared terminology. OPB content enters the framework only through verified BioPortal lookups, with the source IRI, label, definition and access metadata recorded. Shared words (e.g. "property", "process") between PSPP and OPB do not imply equivalence.
