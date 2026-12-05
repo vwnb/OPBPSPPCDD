@@ -29,6 +29,7 @@ The framework consists of the following layers, each a separate reviewable docum
 | Design principles | `docs/design-principles.md` | Proposed and established principles, each labelled by status |
 | Scope and limitations | `docs/scope-and-limitations.md` | What the framework addresses and does not; six explicit distinctions |
 | Case studies | `case-studies/` | Openly publishable examples only; see `docs/case-study-recommendation.md` |
+| Worked example | `docs/worked-example.md` | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
 
 ## 3. The components: OPB, PSPP, CDD
 
@@ -36,7 +37,9 @@ The framework consists of the following layers, each a separate reviewable docum
 
 **What it is.** OPB is the Ontology of Physics for Biology, registered in NCBO BioPortal under ontology ID `OPB`. It contains physics and biophysics-leaning terms (physical entities, processes, properties, quantities). In the WCGW implementation context it is accessed at runtime through the NCBO BioPortal REST API (`https://data.bioontology.org`), which requires a server-side `BIOPORTAL_API_KEY`; OPB is not mirrored into a local database, and no local OPB OWL dump is present in the inspected workspace.
 
-**What it contributes.** OPB supplies candidate physical-semantics grounding for the physical aspects of concepts: OPB term IRIs may be attached to graph concepts and relations as metadata (`opbTerm`) alongside a PSPP dimension. In WCGW's own words: "OPB gives us words for the physics."
+**What it contributes.** OPB is the **preferred external vocabulary for grounding the physical-semantics dimension** of concepts. OPB term IRIs may be attached to graph concepts and relations as metadata (`opbTerm`) alongside a PSPP dimension, indicating which physical quantity, process, or entity a concept denotes. In WCGW's own words: "OPB gives us words for the physics."
+
+**Scope of OPB's role.** OPB is **not** foundational to the whole framework. It does not provide the engineering graph's basic structure, does not define concept types (ITEM, HAZARD, SAFETY_FUNCTION, etc.), and does not define relations (MITIGATES, DEPENDS_ON, etc.). CDD and PSPP operate independently of OPB. OPB is foundational only in the narrow sense of being the preferred external source for physical-semantics grounding where such grounding is needed.
 
 **Boundaries (evidence-backed).**
 
@@ -58,6 +61,8 @@ The framework consists of the following layers, each a separate reviewable docum
 ### 3.3 CDD — Constraint-driven design
 
 **What it is.** The principle that engineering constraints are explicit, named, linkable artifacts in the knowledge graph, attached to the artifacts that depend on them, with traceability to evidence.
+
+**Edge direction convention.** The direction of the dependency link is always **from the dependent artifact to the constraint**: the artifact that relies on the constraint points to the constraint it depends on. For example, `SAFETY_FUNCTION → DEPENDS_ON → OPERATING_ENVELOPE_CONSTRAINT`. A constraint never points to the things that depend on it. This convention is used consistently throughout the framework.
 
 **What it contributes.** A representational pattern in which, for example, an operating envelope (route, zone, speed, visibility, communications conditions) is modelled as a CONSTRAINT artifact, and a dependent artifact such as a SAFETY_FUNCTION is linked to it (in WCGW practice, via relation type `DEPENDS_ON`), so that every safety function can be shown to name the operating envelope it relies on. Constraints, evidence links and review status are first-class; completeness of any envelope remains "left to review" (WCGW documentation wording).
 
