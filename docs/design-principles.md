@@ -13,9 +13,11 @@
 | 5 | **Provenance and evidence** | Mapping records, OPB assignments and correspondence claims include authors, dates, versions and review status; normative standard claims cite verifiable sources. | [Proposed] |
 | 6 | **Separation of classification from relations** | PSPP classification (what a concept denotes) is separate from graph relations (how concepts are connected) and from constraint application (what an artifact depends on). | [Established rule] |
 | 7 | **Human review** | All OPB term assignments, correspondence types, and envelope-completeness judgements require human review; automation (e.g. keyword heuristics) is a drafting aid, not validation. | [Established in WCGW evidence] |
-| 8 | **Avoidance of unsupported equivalence claims** | Semantic equivalence is never claimed from shared terminology alone. Correspondence is typed (exact / partial / related / none / engineering-only), and exact correspondence requires verified clause references and verified OPB terms. | [Established rule] |
+| 8 | **Avoidance of unsupported equivalence claims** | Semantic equivalence is never claimed from shared terminology alone. Correspondence claims use separate axes (directional semantic relation, grounding coverage, domain classification) rather than a flat enum, and exact correspondence requires verified clause references and verified OPB terms. | [Established rule] |
+| 9 | **Explicit edge direction convention** | The direction of dependency links is always from the dependent artifact to the constraint (e.g. `SAFETY_FUNCTION → DEPENDS_ON → OPERATING_ENVELOPE_CONSTRAINT`). The convention is stated explicitly and used consistently; reverse direction is never used for the same semantic meaning. | [Proposed] |
+| 10 | **Correspondence type stability** | Correspondence categories are not treated as one interchangeable flat enum. Directional semantic relations (exact / broader / narrower / related) are kept separate from grounding coverage (full / partial / none) and domain classification (engineering-only). | [Proposed] |
 
-## 9. Principles requiring human agreement before Phase Two
+## 3. Principles requiring human agreement before Phase Two
 
 The following are explicitly **not yet adopted**; they require human decision:
 
@@ -25,7 +27,7 @@ The following are explicitly **not yet adopted**; they require human decision:
 - Whether MITIGATES/REFINES/DEPENDS_ON/VALIDATES become framework-level relation types or remain WCGW implementation specifics.
 - The review process and sign-off criteria for OPB term assignments and correspondence records.
 
-## 10. Non-principles (what OPBPSPPCDD does not adopt)
+## 4. Non-principles (what OPBPSPPCDD does not adopt)
 
 - No automatic equivalence from shared terminology.
 - No redefinition of OPB, ISO 17757:2019, or functional safety.
