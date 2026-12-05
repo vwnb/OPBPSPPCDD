@@ -31,6 +31,7 @@ The framework consists of the following layers, each a separate reviewable docum
 | Case studies | `case-studies/` | Openly publishable examples only; see `docs/case-study-recommendation.md` |
 | Worked example (engineering system) | `docs/worked-example-engineering-system.md` | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
 | Worked example (agent observability) | `docs/worked-example-agent-observability.md` | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
+| Worked example (medical device) | `docs/worked-example-medical-bridge.md` | ISO 14971 hazard/hazardous-situation/harm chain: PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence |
 
 ## 3. The components: OPB, PSPP, CDD
 

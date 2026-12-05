@@ -19,7 +19,9 @@ This repository contains the Phase One conceptual specification only. It is **no
 | [`design-principles.md`](docs/design-principles.md) | 10 principles with status labels; 5 marked "requires human agreement" |
 | [`scope-and-limitations.md`](docs/scope-and-limitations.md) | Six explicit distinctions; what the framework does not do; normative-claim flagging |
 | [`case-study-recommendation.md`](docs/case-study-recommendation.md) | Open-source assessment of case-study candidates; only ISO 17757:2019 correspondence included (preliminary) |
-| [`worked-example.md`](docs/worked-example.md) | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
+| [`worked-example-engineering-system.md`](docs/worked-example-engineering-system.md) | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
+| [`worked-example-agent-observability.md`](docs/worked-example-agent-observability.md) | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
+| [`worked-example-medical-bridge.md`](docs/worked-example-medical-bridge.md) | ISO 14971 chain (hazard → hazardous situation → harm): PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence |
 
 ## Key positions
 
@@ -38,7 +40,7 @@ This repository is intended for open-source publication and independent technica
 ## Next steps
 
 - Human review of the Phase One documents (several principles and definitions await agreement)
-- Obtain a BioPortal API key to retrieve actual OPB terms for grounding examples
+- OPB terms are now retrieved and verified through BioPortal in the worked examples; grounding the remaining documents still needs a repository-side BioPortal API key
 - Phase Two: machine-readable representation (mapping layer with document-local IDs, no permanent IRIs)
 
 ## Contact
