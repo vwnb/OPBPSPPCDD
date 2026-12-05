@@ -1,8 +1,8 @@
 # OPBPSPPCDD — Worked Semantic Example
 
-**Phase One draft — for review, not for publication.** An end-to-end worked example showing the framework in operation: PSPP classification, OPB grounding (verified via BioPortal search), constraint vs. requirement distinction, constraint edge direction, and a multi-axis correspondence record.
+**Phase One draft — for review, not for publication.** An end-to-end worked example showing the framework in operation: PSPP classification, OPB grounding (placeholder), constraint vs. requirement distinction, constraint edge direction, and a multi-axis correspondence record.
 
-**No OPB terms are invented.** Where an OPB term would be needed, the record shows clearly marked `out-of-scope` status based on actual BioPortal search results.
+**No OPB terms are invented.** Where an OPB term would be needed, the record shows a clearly marked placeholder requiring live BioPortal lookup.
 
 ## Scenario
 
@@ -77,11 +77,11 @@ This follows the convention stated in framework.md (section 3.3) and terminology
 | Axis B — Grounding coverage | `none / out-of-scope` for all sub-concepts (speed, visibility, geofence policy — no OPB classes found for any) |
 | Axis C — Domain classification | `engineering-only` for geofence-policy sub-concept |
 | Normative flag | `[FLAGGED — needs verification against published ISO 17757:2019]` |
-| Provenance | WCGW `standardChecks.ts`, check `iso17757.safety_function_operating_envelope`; repo path `safety-requirements-god/src/services/standardChecks.ts` |
+| Provenance | WCGW standard check `iso17757.safety_function_operating_envelope` (implementation source) |
 
 ## 7. What this example does not show
 
-- No verified OPB term (BioPortal searches for speed and visibility returned 0 classes; motion result not applicable)
+- No verified OPB term (placeholder only)
 - No complete correspondence to a verified ISO 17757 clause (normative text not available)
 - No machine-checkable validation (RDF/OWL/SHACL — Phase Two/Three matters)
 - No safety or compliance claim
