@@ -21,7 +21,7 @@ This repository contains the Phase One conceptual specification only. It is **no
 | [`case-study-recommendation.md`](docs/case-study-recommendation.md) | Open-source assessment of case-study candidates; only ISO 17757:2019 correspondence included (preliminary) |
 | [`worked-example-engineering-system.md`](docs/worked-example-engineering-system.md) | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
 | [`worked-example-agent-observability.md`](docs/worked-example-agent-observability.md) | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
-| [`worked-example-medical-bridge.md`](docs/worked-example-medical-bridge.md) | ISO 14971 chain (hazard → hazardous situation → harm): PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence |
+| [`worked-example-medical-bridge.md`](docs/worked-example-medical-bridge.md) | ISO 14971 chain (hazard → hazardous situation → harm): PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence with an exact permutation test of the OPB×PSPP table |
 
 ## Key positions
 

@@ -55,6 +55,8 @@ The project annotates ten concepts with six distinct OPB classes. All six were r
 | `OPB_01534` | Potential energy flow rate | "Energy flow rate that is the temporal rate of the transfer of potential energy from one dynamical entity to another" |
 | `OPB_01741` | Thermodynamic flow | "A physics occurrent that is the flow of energy or entropy" |
 
+**Independent cross-check against the OPB OWL.** The labels above were additionally checked against the published OPB ontology file (`opb.owl`, `xml:base="http://bhi.washington.edu/OPB"`): all six labels match exactly, and five of the six carry an `rdfs:comment` definition. `OPB_00011` has no `rdfs:comment` in the OWL either, which corroborates the "no definition returned" note below as a property of the ontology rather than a retrieval failure. This cross-check is corroboration of the labels and definitions, not a second live BioPortal retrieval.
+
 **Suitability assessment.** An attached `opbTerm` is an annotation (relationships.md, Rule E, operation 2), not proof that the concept *is* the OPB class. The table below records a candidate reading only; none is accepted, and each requires human review.
 
 | Concept | Candidate | Assessment | Reasoning |
@@ -157,6 +159,37 @@ Observed in `OVB_MED-01`:
 | Normative flag | `[FLAGGED — needs verification against published ISO 14971:2019]` |
 | Provenance | WCGW project `OVB_MEDICAL_BRIDGE`, work item `OVB-MED-01`, read 2026-12-05; OPB labels/definitions from NCBO BioPortal, retrieved 2026-12-05 |
 
+### 8.1 Table-level test of the correspondence
+
+Axis B records that OPB grounding is partial and mostly unsuitable. A natural next question is whether the *pattern* of OPB assignment nonetheless lines up with the PSPP classification — i.e. whether concepts that share a PSPP dimension tend to share an OPB class. For the ten annotated concepts this is a 6×4 contingency table (six OPB classes × four PSPP dimensions) and can be tested directly.
+
+| Statistic | Value |
+|---|---|
+| χ² (df = 15) | 12.2222 |
+| Cramér's V | 0.6383 |
+| H(OPB) | 1.6957 nats |
+| H(PSPP) | 1.3138 nats |
+| Mutual information (MI) | 0.7070 nats |
+| MI / √(H(OPB)·H(PSPP)) | 0.4737 |
+| MI / min(H(OPB), H(PSPP)) | 0.5381 |
+
+A Cramér's V of 0.64 looks like a moderate association, but with n = 10 and df = 15 it is not evidence of one. Enumerating all **16,800** margin-preserving relabelings of the OPB classes (`10! / (3!3!3!1!)`) gives an exact null:
+
+| Quantity | Null min | Null mean | Null max | Observed | p(≥ obs) |
+|---|---|---|---|---|---|
+| MI (nats) | 0.7070 | 0.8435 | 1.3138 | 0.7070 | 1.0000 |
+| χ² | 12.2222 | 16.6667 | 30.0000 | 12.2222 | 1.0000 |
+
+The observed labeling is the **minimum-MI / minimum-χ² arrangement** among all relabelings that keep the margins fixed. In words: the OPB classes are assigned to PSPP dimensions *as independently as the margins allow*, not more. `p(MI ≥ obs) = 1.0000` rules out a positive association; `p(MI ≤ obs) = 0.3000` (5,040 of 16,800 labelings) also rules out a significant anti-association. Neither direction is supported.
+
+Three cautions follow:
+
+- **The non-zero MI is forced by the margins, not earned by correspondence.** OPB block sizes are `1, 1, 1, 2, 2, 3` and PSPP margins are `3, 3, 3, 1`; a dimension present on only one concept (PROCESS) must still land somewhere, so a zero MI is not attainable without changing the data.
+- **The apparent NMI of 0.47 is a zero-baseline artifact.** The rule-of-thumb null MI, `(r−1)(c−1)/(2n) = 15/20 = 0.75`, is close to the enumerated null mean of 0.84; normalising against zero rather than against that baseline overstates the signal.
+- **The corresponding tidy claim is wrong.** It would be tempting to say "a PSPP coarsening of OPB gives MI = 0". It does not: coarsening to a single PSPP dimension gives `MI = H(PSPP) = 1.3138`, which is the null *maximum*, not zero.
+
+This is a record of a test for review, not a claim that OPB and PSPP are unrelated in general. It says that *this* ten-concept assignment carries no association detectable at its sample size, and that Cramér's V must not be quoted here as evidence that the vocabularies align.
+
 ## 9. What this example shows
 
 - A real WCGW medical-device pattern can be read through OPBPSPPCDD without changing the project.
@@ -164,6 +197,7 @@ Observed in `OVB_MED-01`:
 - OPB can supply verified labels and definitions for the physical quantities around a hazard chain (pressure, flow, volume, energy flow, thermodynamic flow).
 - The CDD edge convention gives a concrete, checkable question: does any dependent artifact point to the constraint? Here, none does.
 - A structural graph-completeness score can be high while content-level questions remain open; completeness is not correctness.
+- A correspondence claim can be tested at the table level and rejected: here an exact permutation test finds the OPB×PSPP assignment no more associated than chance, so Cramér's V is not evidence of alignment.
 
 ## 10. What this example does not show
 
@@ -189,6 +223,7 @@ Observed in `OVB_MED-01`:
 | 8 | Tests unexecuted; benefit-risk analysis unaccepted | Three `VALIDATES` edges, no results; `VENT_BRA_UNDERVENT` with no acceptance | Record execution evidence and human acceptance before any claim |
 | 9 | One concept is orphaned | 13 of 14 concepts connected | Identify the orphan and either link or justify it |
 | 10 | Underventilation residual risk remains unacceptable under the project’s own policy | Residual Catastrophic (5) / Occasional (3) | Review whether further risk control or a benefit-risk determination is required |
+| 11 | OPB assignment shows no association with PSPP beyond chance | 6×4 table, MI 0.7070 nats; exact permutation: observed MI is the null minimum, `p(MI ≥ obs) = 1.0000` (section 8.1) | Do not cite Cramér's V (0.64) as alignment evidence; treat OPB and PSPP as independent axes at this sample size |
 
 ## Relationship to the other worked examples
 
