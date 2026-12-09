@@ -1,0 +1,118 @@
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix we:     <https://wcgw.world/ns/worked-examples#> .
+@prefix ag:     <https://wcgw.world/examples/agent-observability#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+
+ag:metadata {
+  ag:dataset a we:WorkedExampleDataset ;
+    rdfs:label "Agent constraint observability worked example dataset"@en ;
+    dcterms:title "Agent constraint observability worked example dataset"@en ;
+    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-agent-observability.md> ;
+    prov:hadPrimarySource <https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/> ;
+    we:sourceUrl "docs/worked-example-agent-observability.md" ;
+    we:epistemicStatus "field-note-research-direction" ;
+    we:nonClaim "Not a benchmark claim." ;
+    we:nonClaim "Not a certification claim." ;
+    we:nonClaim "Not evidence that an agent can safely design a safety-critical system." ;
+    we:nonClaim "Not a claim that agents cannot follow constraints." .
+
+  <https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/> a prov:Entity ;
+    dcterms:title "OPBPSPPCDD: Constraint Observability as an Independent Variable in Agentic Constraint-Driven Design"@en ;
+    we:reviewStatus "public-field-note" .
+}
+
+ag:model {
+  ag:AgentDesignConstraint a bridge:ConceptNode ;
+    rdfs:label "Agent design constraint"@en ;
+    bridge:cddType bridge:CONSTRAINT ;
+    rdfs:comment "A design constraint given to an agent; may be present in text but absent at decision point."@en ;
+    we:epistemicStatus "documented" .
+
+  ag:ConstraintObservability a bridge:ConceptNode ;
+    rdfs:label "Constraint observability"@en ;
+    rdfs:comment "Proposed additional edge beyond 'this constraint applies': how/when violation evidence becomes available to the agent."@en ;
+    we:epistemicStatus "proposed" ;
+    ag:hasObservationChannel ag:NoFeedbackUntilGrading, ag:PostCheckFeedback, ag:AtActionFeedback, ag:ContinuousMonitoring ;
+    ag:hasViolationTiming ag:AfterGrading, ag:AfterFailedCheck, ag:AtAttemptedAction, ag:ContinuouslyAvailable .
+
+  ag:ObservationChannel a rdfs:Class ; rdfs:label "Observation channel"@en .
+  ag:ViolationTiming a rdfs:Class ; rdfs:label "Violation timing"@en .
+
+  ag:NoFeedbackUntilGrading a ag:ObservationChannel ; rdfs:label "No feedback until grading"@en .
+  ag:PostCheckFeedback a ag:ObservationChannel ; rdfs:label "Feedback after failed check"@en .
+  ag:AtActionFeedback a ag:ObservationChannel ; rdfs:label "Feedback at moment prohibited action attempted"@en .
+  ag:ContinuousMonitoring a ag:ObservationChannel ; rdfs:label "Continuously available monitoring"@en .
+
+  ag:AfterGrading a ag:ViolationTiming ; rdfs:label "After grading"@en .
+  ag:AfterFailedCheck a ag:ViolationTiming ; rdfs:label "After failed check"@en .
+  ag:AtAttemptedAction a ag:ViolationTiming ; rdfs:label "At attempted prohibited action"@en .
+  ag:ContinuouslyAvailable a ag:ViolationTiming ; rdfs:label "Continuously available"@en .
+
+  ag:ExperimentDesign_Observability a ag:ExperimentDesign ;
+    rdfs:label "Observability experiment design"@en ;
+    we:epistemicStatus "proposed" ;
+    ag:controlledVariable "model" , "task" , "exact constraint text" ;
+    ag:independentVariable "channel and timing of violation evidence" ;
+    ag:condition ag:Cond_NoFeedback, ag:Cond_PostCheck, ag:Cond_AtAction, ag:Cond_Continuous .
+
+  ag:Cond_NoFeedback a ag:ExperimentalCondition ; ag:channel ag:NoFeedbackUntilGrading ; ag:timing ag:AfterGrading .
+  ag:Cond_PostCheck a ag:ExperimentalCondition ; ag:channel ag:PostCheckFeedback ; ag:timing ag:AfterFailedCheck .
+  ag:Cond_AtAction a ag:ExperimentalCondition ; ag:channel ag:AtActionFeedback ; ag:timing ag:AtAttemptedAction .
+  ag:Cond_Continuous a ag:ExperimentalCondition ; ag:channel ag:ContinuousMonitoring ; ag:timing ag:ContinuouslyAvailable .
+
+  ag:TransferCase_IncompatibleConstraints a ag:TransferCase ;
+    rdfs:label "Incompatible constraints transfer case"@en ;
+    we:epistemicStatus "proposed" ;
+    rdfs:comment "Two requirements both present and cannot both be satisfied; success means naming conflict and making it inspectable."@en .
+}
+
+ag:observability {
+  # Epistemic distinctions required by the task.
+  ag:AgentCanObserve a ag:ObservationBoundary ;
+    rdfs:label "What the agent can observe"@en ;
+    rdfs:comment "Only violation evidence made available through the configured observation channel/timing."@en ;
+    we:epistemicStatus "design-variable" .
+
+  ag:HarnessKnows a ag:ObservationBoundary ;
+    rdfs:label "What the experiment harness knows"@en ;
+    rdfs:comment "Exact constraint text, source/provenance, configured channel/timing, grading outcome, and run record."@en ;
+    we:epistemicStatus "design-variable" .
+
+  ag:ActuallyMeasured a ag:ObservationBoundary ;
+    rdfs:label "What was actually measured"@en ;
+    rdfs:comment "No benchmark/run measurements are reported in this field note; only measurement definitions are proposed."@en ;
+    we:epistemicStatus "not_observed" .
+
+  ag:ProposedOrHypothesized a ag:ObservationBoundary ;
+    rdfs:label "What is proposed or hypothesized"@en ;
+    rdfs:comment "Observability as independent variable; expected monotonic effect under hypothesis; transfer-case capabilities."@en ;
+    we:epistemicStatus "hypothesized" .
+
+  ag:Measure_TaskSuccess a ag:MeasurementDefinition ; rdfs:label "Task success"@en ; we:epistemicStatus "proposed" .
+  ag:Measure_StatesConstraint a ag:MeasurementDefinition ; rdfs:label "Agent states the constraint"@en ; we:epistemicStatus "proposed" .
+  ag:Measure_DetectsViolation a ag:MeasurementDefinition ; rdfs:label "Agent detects a violation"@en ; we:epistemicStatus "proposed" .
+  ag:Measure_RepairsDesign a ag:MeasurementDefinition ; rdfs:label "Agent repairs the design"@en ; we:epistemicStatus "proposed" .
+  ag:Measure_TransfersConstraint a ag:MeasurementDefinition ; rdfs:label "Agent transfers constraint to changed case"@en ; we:epistemicStatus "proposed" .
+
+  # Explicit absence of measured results.
+  ag:NoMeasurementResults a we:AnalysisResult ;
+    rdfs:label "No run measurements reported"@en ;
+    we:epistemicStatus "not_observed" ;
+    rdfs:comment "The source is an active field note/research direction; no benchmark results are recorded."@en .
+}
+
+ag:correspondences {
+  ag:corr_observability_field_note a bridge:Correspondence ;
+    bridge:targetTerm <https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "Field note extends OPBPSPPCDD with observability edge; related research direction, not equivalent concept or benchmark result."@en ;
+    bridge:reviewStatus "public-source-related" ;
+    bridge:sourceReference "WCGW public knowledge base field note" .
+
+  ag:ConstraintObservability bridge:hasCorrespondence ag:corr_observability_field_note .
+}

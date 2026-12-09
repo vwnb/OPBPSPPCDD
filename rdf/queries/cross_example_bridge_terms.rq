@@ -1,0 +1,14 @@
+PREFIX bridge: <https://wcgw.world/ns/bridge#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?g (COUNT(?node) AS ?conceptNodes) (COUNT(?corr) AS ?correspondences)
+WHERE {
+  {
+    GRAPH ?g { ?node a bridge:ConceptNode }
+  }
+  UNION
+  {
+    GRAPH ?g { ?corr a bridge:Correspondence }
+  }
+}
+GROUP BY ?g
+ORDER BY ?g

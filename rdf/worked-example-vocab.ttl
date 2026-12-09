@@ -1,0 +1,47 @@
+@prefix we:     <https://wcgw.world/ns/worked-examples#> .
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+
+<https://wcgw.world/ns/worked-examples#>
+  a owl:Ontology ;
+  rdfs:label "OPBPSPPCDD Worked Example Vocabulary"@en ;
+  rdfs:comment "Small vocabulary for representing worked-example datasets: provenance, epistemic status, review findings, analysis results, and lookup records. It extends the bridge vocabulary without redefining OPB/PSPP/CDD semantics."@en ;
+  owl:imports <https://wcgw.world/ns/bridge#> .
+
+we:WorkedExampleDataset a owl:Class ; rdfs:label "Worked example dataset"@en ; rdfs:subClassOf prov:Entity .
+we:ReviewFinding a owl:Class ; rdfs:label "Review finding"@en .
+we:LookupRecord a owl:Class ; rdfs:label "Lookup record"@en ; rdfs:subClassOf prov:Activity .
+we:AnalysisResult a owl:Class ; rdfs:label "Analysis result"@en .
+we:MissingExpectedRelation a owl:Class ; rdfs:label "Missing expected relation"@en ; rdfs:subClassOf we:ReviewFinding .
+
+we:epistemicStatus a owl:DatatypeProperty ; rdfs:label "epistemic status"@en ; rdfs:range xsd:string .
+we:reviewStatus a owl:DatatypeProperty ; rdfs:label "review status"@en ; rdfs:range xsd:string .
+we:nonClaim a owl:DatatypeProperty ; rdfs:label "non-claim"@en ; rdfs:range xsd:string .
+we:sourceUrl a owl:DatatypeProperty ; rdfs:label "source URL"@en .
+we:queryText a owl:DatatypeProperty ; rdfs:label "query text"@en .
+we:resultCount a owl:DatatypeProperty ; rdfs:label "result count"@en ; rdfs:range xsd:integer .
+we:lookupDate a owl:DatatypeProperty ; rdfs:label "lookup date"@en ; rdfs:range xsd:date .
+we:observedBy a owl:ObjectProperty ; rdfs:label "observed by"@en .
+we:about a owl:ObjectProperty ; rdfs:label "about"@en .
+
+# CDD type extensions used by examples (kept outside core bridge)
+we:ITEM a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "item"@en ; skos:inScheme bridge:cddConceptTypes .
+we:SAFETY_REQUIREMENT a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "safety requirement"@en ; skos:inScheme bridge:cddConceptTypes .
+we:HAZARDOUS_SITUATION a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "hazardous situation"@en ; skos:inScheme bridge:cddConceptTypes .
+we:HARM a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "harm"@en ; skos:inScheme bridge:cddConceptTypes .
+we:RISK_CONTROL_MEASURE a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "risk control measure"@en ; skos:inScheme bridge:cddConceptTypes .
+we:BENEFIT_RISK_ANALYSIS a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "benefit-risk analysis"@en ; skos:inScheme bridge:cddConceptTypes .
+we:TEST_CASE a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ; rdfs:label "test case"@en ; skos:inScheme bridge:cddConceptTypes .
+
+# Epistemic status values (simple string convention also allowed)
+we:recorded a owl:NamedIndividual ; rdfs:label "recorded"@en .
+we:proposed a owl:NamedIndividual ; rdfs:label "proposed"@en .
+we:hypothesized a owl:NamedIndividual ; rdfs:label "hypothesized"@en .
+we:measured a owl:NamedIndividual ; rdfs:label "measured"@en .
+we:not_observed a owl:NamedIndividual ; rdfs:label "not observed"@en .

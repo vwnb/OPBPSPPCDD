@@ -1,0 +1,128 @@
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix we:     <https://wcgw.world/ns/worked-examples#> .
+@prefix eng:    <https://wcgw.world/examples/engineering-system#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+
+eng:metadata {
+  eng:dataset a we:WorkedExampleDataset ;
+    rdfs:label "Engineering-system worked example dataset"@en ;
+    dcterms:title "Engineering-system worked example dataset"@en ;
+    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-engineering-system.md> ;
+    we:sourceUrl "docs/worked-example-engineering-system.md" ;
+    we:epistemicStatus "reviewed-draft-example" ;
+    we:nonClaim "No safety, functional-safety, or regulatory-compliance claim is made." ;
+    we:nonClaim "No OPB class is invented; OPB lookups with no suitable result are recorded as out-of-scope." ;
+    prov:hadPrimarySource eng:sourceDoc .
+
+  eng:sourceDoc a prov:Entity ;
+    dcterms:title "Worked Semantic Example: Engineering System"@en ;
+    dcterms:identifier "docs/worked-example-engineering-system.md" .
+}
+
+eng:model {
+  eng:AutonomousMachine a bridge:ConceptNode ;
+    rdfs:label "Autonomous machine (vehicle)"@en ;
+    bridge:cddType we:ITEM ;
+    bridge:psppDimension bridge:structure ;
+    rdfs:comment "Structure/entity in the scenario."@en .
+
+  eng:OperatingEnvelope a bridge:ConceptNode ;
+    rdfs:label "Operating envelope"@en ;
+    bridge:cddType bridge:CONSTRAINT ;
+    rdfs:comment "Constraint artifact; not classified by PSPP in this example because it is an artifact role, not a physical aspect."@en ;
+    eng:routeZone "Z1" ;
+    eng:maxSpeedKmh 25 ;
+    eng:minVisibilityM 100 ;
+    eng:requiresCommunicationsAvailable true .
+
+  eng:SpeedLimit a bridge:ConceptNode ;
+    rdfs:label "Speed limit"@en ;
+    bridge:psppDimension bridge:property ;
+    bridge:hasCorrespondence eng:corr_speed_limit .
+
+  eng:VisibilityMinimum a bridge:ConceptNode ;
+    rdfs:label "Visibility minimum"@en ;
+    bridge:psppDimension bridge:property ;
+    bridge:hasCorrespondence eng:corr_visibility_minimum .
+
+  eng:SpeedLimitingFunction a bridge:ConceptNode ;
+    rdfs:label "Speed limiting function"@en ;
+    bridge:cddType bridge:SAFETY_FUNCTION ;
+    bridge:psppDimension bridge:process ;
+    eng:dependsOn eng:OperatingEnvelope ;
+    bridge:hasCorrespondence eng:corr_speed_limiting_function .
+
+  eng:BrakingPerformance a bridge:ConceptNode ;
+    rdfs:label "Braking performance"@en ;
+    bridge:psppDimension bridge:performance .
+
+  eng:SpeedLimitingRequirement a bridge:ConceptNode ;
+    rdfs:label "Speed limiting requirement"@en ;
+    bridge:cddType we:SAFETY_REQUIREMENT ;
+    rdfs:comment "The speed limiting function shall limit vehicle speed to no more than 25 km/h within geofence Z1."@en ;
+    eng:refinesConstraint eng:OperatingEnvelope .
+}
+
+eng:correspondences {
+  eng:corr_speed_limit a bridge:Correspondence ;
+    bridge:targetTerm <urn:opb:lookup:engineering-system:speed:no-match> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "BioPortal OPB search for 'speed' returned 0 classes; no OPB grounding asserted."@en ;
+    bridge:reviewStatus "out-of-scope" ;
+    bridge:sourceReference "BioPortal OPB search 2026-12-05 (recorded in worked example)" .
+
+  eng:corr_visibility_minimum a bridge:Correspondence ;
+    bridge:targetTerm <urn:opb:lookup:engineering-system:visibility:no-match> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "BioPortal OPB search for 'visibility' returned 0 classes; no OPB grounding asserted."@en ;
+    bridge:reviewStatus "out-of-scope" ;
+    bridge:sourceReference "BioPortal OPB search 2026-12-05 (recorded in worked example)" .
+
+  eng:corr_speed_limiting_function a bridge:Correspondence ;
+    bridge:targetTerm <http://purl.obolibrary.org/obo/OPB_01245> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "BioPortal OPB search for 'motion' returned OPB_01245 (Solid resistive motion process) with empty definition; not clearly applicable. Candidate only, not asserted as grounding."@en ;
+    bridge:reviewStatus "candidate-rejected" ;
+    bridge:sourceReference "BioPortal OPB search 2026-12-05 (recorded in worked example)" .
+
+  eng:corr_operating_envelope_iso17757 a bridge:Correspondence ;
+    bridge:targetTerm <urn:iso:standard:ISO17757:2019:operating-envelope> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "Engineering interpretation related to ISO 17757 operating-envelope concept; clause/text not verified against published standard."@en ;
+    bridge:reviewStatus "preliminary-unverified" ;
+    bridge:sourceReference "WCGW iso17757.safety_function_operating_envelope (implementation source); standard text not verified" .
+}
+
+eng:provenance {
+  eng:lookup_speed a we:LookupRecord ;
+    we:queryText "speed" ;
+    we:lookupDate "2026-12-05"^^xsd:date ;
+    we:resultCount 0 ;
+    we:reviewStatus "recorded" ;
+    prov:used <https://data.bioontology.org/> .
+
+  eng:lookup_visibility a we:LookupRecord ;
+    we:queryText "visibility" ;
+    we:lookupDate "2026-12-05"^^xsd:date ;
+    we:resultCount 0 ;
+    we:reviewStatus "recorded" ;
+    prov:used <https://data.bioontology.org/> .
+
+  eng:lookup_motion a we:LookupRecord ;
+    we:queryText "motion" ;
+    we:lookupDate "2026-12-05"^^xsd:date ;
+    we:resultCount 1 ;
+    we:reviewStatus "recorded" ;
+    rdfs:comment "Returned OPB_01245 Solid resistive motion process; definition empty; not clearly applicable."@en ;
+    prov:used <https://data.bioontology.org/> .
+
+  eng:OperatingEnvelope bridge:hasCorrespondence eng:corr_operating_envelope_iso17757 .
+}

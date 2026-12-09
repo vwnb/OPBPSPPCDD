@@ -1,0 +1,687 @@
+{
+  "@context": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "bridge": "https://wcgw.world/ns/bridge#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "med": "https://wcgw.world/examples/medical-device#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "we": "https://wcgw.world/ns/worked-examples#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@graph": [
+        {
+          "@id": "med:VENT_RCM_INDEPENDENT_LIMIT",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_limit_pressure"
+          }
+        },
+        {
+          "@id": "med:corr_hazard_conductance",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: hazard is epistemic/control condition; fluid conductance is a physical property and OPB definition was missing."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable-label-only",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00011"
+          }
+        },
+        {
+          "@id": "med:VENT_HARM_BAROTRAUMA",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_barotrauma_energy_flow"
+          }
+        },
+        {
+          "@id": "med:VENT_RCM_PROVENANCE_TAGS",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_provenance_tags_flow"
+          }
+        },
+        {
+          "@id": "med:corr_item_thermodynamic_flow",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: ventilator is a structure/artifact, not a thermodynamic flow process; unsuitable as stated."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_01741"
+          }
+        },
+        {
+          "@id": "med:VENT_ITEM",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_item_thermodynamic_flow"
+          }
+        },
+        {
+          "@id": "med:corr_constraint_volume",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: constraint is normative/epistemic provenance rule, not a physical volume."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00154"
+          }
+        },
+        {
+          "@id": "med:corr_iso14971",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:partial"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Graph follows ISO 14971 hazard/hazardous-situation/harm/control shape; clause-by-clause mapping not verified against published standard."
+          },
+          "bridge:reviewStatus": "preliminary-unverified",
+          "bridge:sourceReference": "ISO 14971:2019 (unverified in this session)",
+          "bridge:targetTerm": {
+            "@id": "urn:iso:standard:ISO14971:2019:risk-management-process"
+          }
+        },
+        {
+          "@id": "med:corr_barotrauma_energy_flow",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: barotrauma is tissue injury, not potential energy flow rate."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_01534"
+          }
+        },
+        {
+          "@id": "med:corr_no_self_confirm_flow",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: no-self-confirmation is evidential independence rule, not flow."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00299"
+          }
+        },
+        {
+          "@id": "med:VENT_HS_OVERPRESSURE",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_overpressure_pressure"
+          }
+        },
+        {
+          "@id": "med:VENT_RCM_NO_SELF_CONFIRM",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_no_self_confirm_flow"
+          }
+        },
+        {
+          "@id": "med:corr_overpressure_pressure",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:partial"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Partial candidate: overpressure involves airway pressure quantity, but hazardous situation is not itself a quantity."
+          },
+          "bridge:reviewStatus": "candidate-partial",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00509"
+          }
+        },
+        {
+          "@id": "med:corr_provenance_tags_flow",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: provenance tagging is informational, not physical flow."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00299"
+          }
+        },
+        {
+          "@id": "med:VENT_HAZ_BELIEVED_COMPLIANCE",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_hazard_conductance"
+          }
+        },
+        {
+          "@id": "med:VENT_HS_UNDERVENT",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_undervent_volume"
+          }
+        },
+        {
+          "@id": "med:corr_limit_pressure",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:partial"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Partial candidate: control measure relates to pressure quantity but is not the pressure itself."
+          },
+          "bridge:reviewStatus": "candidate-partial",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00509"
+          }
+        },
+        {
+          "@id": "med:VENT_CON_NO_INFERRED_AS_MEASURED",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_constraint_volume"
+          }
+        },
+        {
+          "@id": "med:corr_hypoxia_flow_rate",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Candidate only: hypoxia is physiological injury; flow rate may be causal but not denoted harm."
+          },
+          "bridge:reviewStatus": "candidate-unsuitable",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00299"
+          }
+        },
+        {
+          "@id": "med:VENT_HARM_HYPOXIA",
+          "bridge:hasCorrespondence": {
+            "@id": "med:corr_hypoxia_flow_rate"
+          }
+        },
+        {
+          "@id": "med:corr_undervent_volume",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:partial"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Partial candidate: underventilation bears on delivered volume, but situation is not itself a volume."
+          },
+          "bridge:reviewStatus": "candidate-partial",
+          "bridge:sourceReference": "BioPortal OPB 2026-12-05",
+          "bridge:targetTerm": {
+            "@id": "obo:OPB_00154"
+          }
+        }
+      ],
+      "@id": "med:correspondences"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "med:PermutationTest_OPB_PSPP",
+          "@type": "we:AnalysisResult",
+          "med:chiSquare": {
+            "@type": "xsd:decimal",
+            "@value": "12.2222"
+          },
+          "med:cramersV": {
+            "@type": "xsd:decimal",
+            "@value": "0.6383"
+          },
+          "med:miNats": {
+            "@type": "xsd:decimal",
+            "@value": "0.7070"
+          },
+          "med:pValueMiGeObserved": {
+            "@type": "xsd:decimal",
+            "@value": "1.0"
+          },
+          "med:pValueMiLeObserved": {
+            "@type": "xsd:decimal",
+            "@value": "0.3000"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Observed labeling is minimum-MI arrangement among 16,800 margin-preserving relabelings; no evidence of positive association."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "OPB x PSPP permutation test (10 annotated concepts)"
+          },
+          "we:epistemicStatus": "recorded"
+        }
+      ],
+      "@id": "med:analysis"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "med:Finding_MissingDependsOn",
+          "@type": "we:MissingExpectedRelation",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "No dependent artifact points DEPENDS_ON -> VENT_CON_NO_INFERRED_AS_MEASURED; constraint currently used as MITIGATES source."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Missing CDD DEPENDS_ON edge to constraint"
+          },
+          "we:about": {
+            "@id": "med:VENT_CON_NO_INFERRED_AS_MEASURED"
+          },
+          "we:reviewStatus": "open"
+        },
+        {
+          "@id": "med:VENT_RCM_INDEPENDENT_LIMIT",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:RISK_CONTROL_MEASURE"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:structure"
+          },
+          "med:mitigates": {
+            "@id": "med:VENT_HS_OVERPRESSURE"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Independent pressure limit"
+          }
+        },
+        {
+          "@id": "med:VENT_TC_CROSSCHECK",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:TEST_CASE"
+          },
+          "med:validates": {
+            "@id": "med:VENT_RCM_NO_SELF_CONFIRM"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Test case: cross-check prevents self-confirmation"
+          },
+          "we:executionStatus": "not_executed"
+        },
+        {
+          "@id": "med:RiskEstimate_Undervent_Initial",
+          "@type": "med:RiskEstimate",
+          "med:aboutSituation": {
+            "@id": "med:VENT_HS_UNDERVENT"
+          },
+          "med:acceptable": false,
+          "med:phase": "initial",
+          "med:probability": 4,
+          "med:probabilityLabel": "Probable",
+          "med:severity": 5,
+          "med:severityLabel": "Catastrophic"
+        },
+        {
+          "@id": "med:VENT_HARM_BAROTRAUMA",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:HARM"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:performance"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Barotrauma"
+          }
+        },
+        {
+          "@id": "med:RiskEstimate_Overpressure_Residual",
+          "@type": "med:RiskEstimate",
+          "med:aboutSituation": {
+            "@id": "med:VENT_HS_OVERPRESSURE"
+          },
+          "med:acceptable": true,
+          "med:phase": "residual",
+          "med:probability": 2,
+          "med:probabilityLabel": "Remote",
+          "med:severity": 4,
+          "med:severityLabel": "Critical"
+        },
+        {
+          "@id": "med:VENT_BRA_UNDERVENT",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:BENEFIT_RISK_ANALYSIS"
+          },
+          "med:mitigates": {
+            "@id": "med:VENT_HS_UNDERVENT"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Benefit-risk analysis: underventilation"
+          },
+          "we:reviewStatus": "unaccepted_draft"
+        },
+        {
+          "@id": "med:VENT_RCM_PROVENANCE_TAGS",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:RISK_CONTROL_MEASURE"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:process"
+          },
+          "med:mitigates": {
+            "@id": "med:VENT_HS_UNDERVENT"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Provenance tags for measured/inferred values"
+          }
+        },
+        {
+          "@id": "med:VENT_ITEM",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:ITEM"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:structure"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Closed-loop ventilator system"
+          }
+        },
+        {
+          "@id": "med:VENT_RCM_NO_SELF_CONFIRM",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:RISK_CONTROL_MEASURE"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:structure"
+          },
+          "med:mitigates": {
+            "@id": "med:VENT_HS_UNDERVENT"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "No self-confirmation from same model"
+          }
+        },
+        {
+          "@id": "med:VENT_TC_LIMITER",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:TEST_CASE"
+          },
+          "med:validates": {
+            "@id": "med:VENT_RCM_INDEPENDENT_LIMIT"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Test case: independent limiter"
+          },
+          "we:executionStatus": "not_executed"
+        },
+        {
+          "@id": "med:VENT_HAZ_BELIEVED_COMPLIANCE",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:HAZARD"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "med:leadsTo": [
+            {
+              "@id": "med:VENT_HS_OVERPRESSURE"
+            },
+            {
+              "@id": "med:VENT_HS_UNDERVENT"
+            }
+          ],
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Controller acts on believed lung compliance not backed by current measurement"
+          }
+        },
+        {
+          "@id": "med:VENT_HS_UNDERVENT",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:HAZARDOUS_SITUATION"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:performance"
+          },
+          "med:leadsTo": {
+            "@id": "med:VENT_HARM_HYPOXIA"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Underventilation hazardous situation"
+          }
+        },
+        {
+          "@id": "med:RiskEstimate_Undervent_Residual",
+          "@type": "med:RiskEstimate",
+          "med:aboutSituation": {
+            "@id": "med:VENT_HS_UNDERVENT"
+          },
+          "med:acceptable": false,
+          "med:phase": "residual",
+          "med:probability": 3,
+          "med:probabilityLabel": "Occasional",
+          "med:severity": 5,
+          "med:severityLabel": "Catastrophic"
+        },
+        {
+          "@id": "med:VENT_CON_NO_INFERRED_AS_MEASURED",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:CONSTRAINT"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "med:mitigates": {
+            "@id": "med:VENT_HAZ_BELIEVED_COMPLIANCE"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "No inferred value treated as measured without provenance"
+          }
+        },
+        {
+          "@id": "med:VENT_TC_PROVENANCE",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:TEST_CASE"
+          },
+          "med:validates": {
+            "@id": "med:VENT_RCM_PROVENANCE_TAGS"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Test case: provenance tagging"
+          },
+          "we:executionStatus": "not_executed"
+        },
+        {
+          "@id": "med:RiskEstimate_Overpressure_Initial",
+          "@type": "med:RiskEstimate",
+          "med:aboutSituation": {
+            "@id": "med:VENT_HS_OVERPRESSURE"
+          },
+          "med:acceptable": false,
+          "med:phase": "initial",
+          "med:probability": 3,
+          "med:probabilityLabel": "Occasional",
+          "med:severity": 4,
+          "med:severityLabel": "Critical"
+        },
+        {
+          "@id": "med:VENT_HARM_HYPOXIA",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:HARM"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:performance"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Hypoxia/hypercapnia harm"
+          }
+        },
+        {
+          "@id": "med:VENT_HS_OVERPRESSURE",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:HAZARDOUS_SITUATION"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "med:leadsTo": {
+            "@id": "med:VENT_HARM_BAROTRAUMA"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Overpressure hazardous situation"
+          }
+        }
+      ],
+      "@id": "med:model"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "med:dataset",
+          "@type": "we:WorkedExampleDataset",
+          "dcterms:source": {
+            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-medical-bridge.md"
+          },
+          "dcterms:title": {
+            "@language": "en",
+            "@value": "Medical-device hazard-chain worked example dataset"
+          },
+          "prov:hadPrimarySource": {
+            "@id": "med:sourceProject"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Medical-device hazard-chain worked example dataset"
+          },
+          "we:epistemicStatus": "reviewed-draft-example",
+          "we:nonClaim": [
+            "Generic pattern, not a specific device.",
+            "No validated safety case, no functional-safety claim, no regulatory-compliance claim.",
+            "ISO 14971 clause references are unverified against published standard text."
+          ]
+        },
+        {
+          "@id": "med:sourceProject",
+          "@type": "prov:Entity",
+          "dcterms:title": "OVB_MEDICAL_BRIDGE / OVB-MED-01",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "WCGW project cmxaz96020000l408itr2ty4u, work item cmxazb2sl0004l408rnuo8c85, read 2026-12-05."
+          }
+        }
+      ],
+      "@id": "med:metadata"
+    }
+  ]
+}

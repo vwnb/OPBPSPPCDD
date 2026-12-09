@@ -1,0 +1,332 @@
+{
+  "@context": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "bridge": "https://wcgw.world/ns/bridge#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "eng": "https://wcgw.world/examples/engineering-system#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "we": "https://wcgw.world/ns/worked-examples#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@graph": [
+        {
+          "@id": "eng:corr_speed_limit",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "BioPortal OPB search for 'speed' returned 0 classes; no OPB grounding asserted."
+          },
+          "bridge:reviewStatus": "out-of-scope",
+          "bridge:sourceReference": "BioPortal OPB search 2026-12-05 (recorded in worked example)",
+          "bridge:targetTerm": {
+            "@id": "urn:opb:lookup:engineering-system:speed:no-match"
+          }
+        },
+        {
+          "@id": "eng:corr_visibility_minimum",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "BioPortal OPB search for 'visibility' returned 0 classes; no OPB grounding asserted."
+          },
+          "bridge:reviewStatus": "out-of-scope",
+          "bridge:sourceReference": "BioPortal OPB search 2026-12-05 (recorded in worked example)",
+          "bridge:targetTerm": {
+            "@id": "urn:opb:lookup:engineering-system:visibility:no-match"
+          }
+        },
+        {
+          "@id": "eng:corr_speed_limiting_function",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "BioPortal OPB search for 'motion' returned OPB_01245 (Solid resistive motion process) with empty definition; not clearly applicable. Candidate only, not asserted as grounding."
+          },
+          "bridge:reviewStatus": "candidate-rejected",
+          "bridge:sourceReference": "BioPortal OPB search 2026-12-05 (recorded in worked example)",
+          "bridge:targetTerm": {
+            "@id": "http://purl.obolibrary.org/obo/OPB_01245"
+          }
+        },
+        {
+          "@id": "eng:corr_operating_envelope_iso17757",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "Engineering interpretation related to ISO 17757 operating-envelope concept; clause/text not verified against published standard."
+          },
+          "bridge:reviewStatus": "preliminary-unverified",
+          "bridge:sourceReference": "WCGW iso17757.safety_function_operating_envelope (implementation source); standard text not verified",
+          "bridge:targetTerm": {
+            "@id": "urn:iso:standard:ISO17757:2019:operating-envelope"
+          }
+        }
+      ],
+      "@id": "eng:correspondences"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "eng:SpeedLimit",
+          "@type": "bridge:ConceptNode",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_speed_limit"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Speed limit"
+          }
+        },
+        {
+          "@id": "eng:BrakingPerformance",
+          "@type": "bridge:ConceptNode",
+          "bridge:psppDimension": {
+            "@id": "bridge:performance"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Braking performance"
+          }
+        },
+        {
+          "@id": "eng:VisibilityMinimum",
+          "@type": "bridge:ConceptNode",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_visibility_minimum"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Visibility minimum"
+          }
+        },
+        {
+          "@id": "eng:SpeedLimitingFunction",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:SAFETY_FUNCTION"
+          },
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_speed_limiting_function"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:process"
+          },
+          "eng:dependsOn": {
+            "@id": "eng:OperatingEnvelope"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Speed limiting function"
+          }
+        },
+        {
+          "@id": "eng:OperatingEnvelope",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:CONSTRAINT"
+          },
+          "eng:maxSpeedKmh": 25,
+          "eng:minVisibilityM": 100,
+          "eng:requiresCommunicationsAvailable": true,
+          "eng:routeZone": "Z1",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Constraint artifact; not classified by PSPP in this example because it is an artifact role, not a physical aspect."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Operating envelope"
+          }
+        },
+        {
+          "@id": "eng:SpeedLimitingRequirement",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:SAFETY_REQUIREMENT"
+          },
+          "eng:refinesConstraint": {
+            "@id": "eng:OperatingEnvelope"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "The speed limiting function shall limit vehicle speed to no more than 25 km/h within geofence Z1."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Speed limiting requirement"
+          }
+        },
+        {
+          "@id": "eng:AutonomousMachine",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:ITEM"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:structure"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Structure/entity in the scenario."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Autonomous machine (vehicle)"
+          }
+        }
+      ],
+      "@id": "eng:model"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "eng:OperatingEnvelope",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_operating_envelope_iso17757"
+          }
+        },
+        {
+          "@id": "eng:lookup_motion",
+          "@type": "we:LookupRecord",
+          "prov:used": {
+            "@id": "https://data.bioontology.org/"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Returned OPB_01245 Solid resistive motion process; definition empty; not clearly applicable."
+          },
+          "we:lookupDate": {
+            "@type": "xsd:date",
+            "@value": "2026-12-05"
+          },
+          "we:queryText": "motion",
+          "we:resultCount": 1,
+          "we:reviewStatus": "recorded"
+        },
+        {
+          "@id": "eng:lookup_visibility",
+          "@type": "we:LookupRecord",
+          "prov:used": {
+            "@id": "https://data.bioontology.org/"
+          },
+          "we:lookupDate": {
+            "@type": "xsd:date",
+            "@value": "2026-12-05"
+          },
+          "we:queryText": "visibility",
+          "we:resultCount": 0,
+          "we:reviewStatus": "recorded"
+        },
+        {
+          "@id": "eng:lookup_speed",
+          "@type": "we:LookupRecord",
+          "prov:used": {
+            "@id": "https://data.bioontology.org/"
+          },
+          "we:lookupDate": {
+            "@type": "xsd:date",
+            "@value": "2026-12-05"
+          },
+          "we:queryText": "speed",
+          "we:resultCount": 0,
+          "we:reviewStatus": "recorded"
+        }
+      ],
+      "@id": "eng:provenance"
+    },
+    {
+      "@graph": [
+        {
+          "@id": "eng:dataset",
+          "@type": "we:WorkedExampleDataset",
+          "dcterms:source": {
+            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-engineering-system.md"
+          },
+          "dcterms:title": {
+            "@language": "en",
+            "@value": "Engineering-system worked example dataset"
+          },
+          "prov:hadPrimarySource": {
+            "@id": "eng:sourceDoc"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Engineering-system worked example dataset"
+          },
+          "we:epistemicStatus": "reviewed-draft-example",
+          "we:nonClaim": [
+            "No safety, functional-safety, or regulatory-compliance claim is made.",
+            "No OPB class is invented; OPB lookups with no suitable result are recorded as out-of-scope."
+          ],
+          "we:sourceUrl": "docs/worked-example-engineering-system.md"
+        },
+        {
+          "@id": "eng:sourceDoc",
+          "@type": "prov:Entity",
+          "dcterms:identifier": "docs/worked-example-engineering-system.md",
+          "dcterms:title": {
+            "@language": "en",
+            "@value": "Worked Semantic Example: Engineering System"
+          }
+        }
+      ],
+      "@id": "eng:metadata"
+    }
+  ]
+}
