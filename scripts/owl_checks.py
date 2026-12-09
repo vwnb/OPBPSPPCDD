@@ -19,11 +19,13 @@ How the checks work
 -------------------
 * **Consistency**: compute the OWL RL closure of a copy of the graph and
   collect the inconsistency messages ``owlrl`` records.
-* **Unsatisfiable classes**: add one fresh "probe" individual per declared
-  named class and look for inconsistencies that mention a probe. A class is
-  unsatisfiable when its probe alone makes the vocabulary inconsistent. Every
-  hit from the combined run is confirmed with that class's probe in
-  isolation, so probes cannot interfere with each other.
+* **Unsatisfiable classes**: in a consistent graph, add one fresh "probe"
+  individual per named class (declared, or used in a class axiom). A class is
+  unsatisfiable when its probe alone makes the graph inconsistent. One
+  combined run finds the suspects (all classes when a message names no
+  probe, e.g. a functional-property clash between two declared-different
+  values), and each suspect is confirmed with its probe alone, so probes
+  cannot interfere with each other.
 * **Actionable reports**: when a check fails, the candidate axioms (schema
   axioms, plus data triples that mention a term named in the reasoner's
   messages) are shrunk to a minimal set that still causes the problem, and
@@ -59,6 +61,15 @@ _ANNOTATION_PREDICATES = {
     OWL.backwardCompatibleWith, OWL.incompatibleWith, OWL.deprecated,
 }
 _LIST_PREDICATES = {RDF.first, RDF.rest}
+# Plain declarations: no OWL 2 RL rule derives an inconsistency from them, so
+# explanations keep them as background instead of testing each one.
+_DECLARATION_TYPES = {
+    OWL.Class, RDFS.Class, RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty,
+    OWL.AnnotationProperty, OWL.NamedIndividual, OWL.Ontology, OWL.Restriction,
+}
+_CLASS_AXIOM_PREDICATES = (
+    RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith, OWL.complementOf,
+)
 
 
 @dataclass
@@ -75,7 +86,7 @@ class OwlProblem:
         lines += [f"  reasoner: {m}" for m in self.messages]
         if self.responsible:
             lines.append("  caused by these axioms together (removing any one resolves it):")
-            lines += [f"    {render_triple(self.graph, t)}" for t in self.responsible]
+            lines += [f"    {axiom}" for axiom in render_axioms(self.graph, self.responsible)]
         elif self.graph is not None:
             lines.append("  (could not narrow it down to specific axioms)")
         return "\n".join(lines)
@@ -105,16 +116,23 @@ def reasoner_errors(graph: Graph) -> list[str]:
     return sorted(messages)
 
 
-def declared_classes(graph: Graph) -> list[URIRef]:
-    """Named classes declared in *graph* (built-in OWL/RDF(S) classes excluded)."""
+def named_classes(graph: Graph) -> list[URIRef]:
+    """Named classes declared in *graph* or used in its class axioms.
+
+    Declared means typed ``owl:Class`` or ``rdfs:Class``; used means either
+    side of ``rdfs:subClassOf``, ``owl:equivalentClass``, ``owl:disjointWith``
+    or ``owl:complementOf``. Built-in OWL/RDF/RDFS classes are excluded.
+    """
     builtin = (str(OWL), str(RDF), str(RDFS))
-    classes = {
-        c
-        for kind in (OWL.Class, RDFS.Class)
-        for c in graph.subjects(RDF.type, kind)
-        if isinstance(c, URIRef) and not str(c).startswith(builtin)
-    }
-    return sorted(classes)
+    found = set()
+    for kind in (OWL.Class, RDFS.Class):
+        found.update(graph.subjects(RDF.type, kind))
+    for p in _CLASS_AXIOM_PREDICATES:
+        for s, o in graph.subject_objects(p):
+            found.update((s, o))
+    return sorted(
+        c for c in found if isinstance(c, URIRef) and not str(c).startswith(builtin)
+    )
 
 
 def _probe(i: int) -> URIRef:
@@ -122,10 +140,15 @@ def _probe(i: int) -> URIRef:
 
 
 def _probe_errors(tbox: Graph, cls: URIRef) -> list[str]:
-    probe = _probe(0)
+    """Reasoner errors once one fresh individual of *cls* is added to *tbox*.
+
+    *tbox* must be consistent, so every error is caused by the probe, even an
+    error that does not name it (for example two forced values of a
+    functional property that are declared different).
+    """
     g = copy_graph(tbox)
-    g.add((probe, RDF.type, cls))
-    return [m for m in reasoner_errors(g) if str(probe) in m]
+    g.add((_probe(0), RDF.type, cls))
+    return reasoner_errors(g)
 
 
 def find_unsatisfiable_classes(
@@ -133,10 +156,18 @@ def find_unsatisfiable_classes(
 ) -> dict[URIRef, list[str]]:
     """Map each unsatisfiable class in *tbox* to the reasoner messages showing it.
 
-    *tbox* should itself be consistent (check that first); otherwise every
-    class looks unsatisfiable.
+    All probes are added in one run first. Clean run: no class is
+    unsatisfiable. Otherwise the classes whose probe is named in a message are
+    the suspects, or every class when some message names no probe. Each
+    suspect is then confirmed with its probe alone, so probes cannot
+    interfere with each other.
+
+    Raises ValueError when *tbox* is itself inconsistent (check that first:
+    in an inconsistent graph every class looks unsatisfiable).
     """
-    classes = list(declared_classes(tbox) if classes is None else classes)
+    if reasoner_errors(tbox):
+        raise ValueError("graph is inconsistent; check consistency first")
+    classes = list(named_classes(tbox) if classes is None else classes)
     if not classes:
         return {}
     probed = copy_graph(tbox)
@@ -145,12 +176,12 @@ def find_unsatisfiable_classes(
         probes[str(_probe(i))] = cls
         probed.add((_probe(i), RDF.type, cls))
 
-    suspects = {
-        cls
-        for msg in reasoner_errors(probed)
-        for probe, cls in probes.items()
-        if probe in msg
-    }
+    messages = reasoner_errors(probed)
+    if not messages:
+        return {}
+    suspects = {cls for m in messages for p, cls in probes.items() if p in m}
+    if any(not any(p in m for p in probes) for m in messages):
+        suspects = set(classes)
     confirmed = {}
     for cls in sorted(suspects):
         msgs = _probe_errors(tbox, cls)
@@ -159,19 +190,20 @@ def find_unsatisfiable_classes(
     return confirmed
 
 
-def _is_candidate(t: tuple, mentioned: set[str]) -> bool:
+def _is_candidate(t: tuple, mentioned: set[str], messages: list[str]) -> bool:
+    """Whether triple *t* may take part in an explanation."""
     s, p, o = t
     if p in _ANNOTATION_PREDICATES or p in _LIST_PREDICATES:
         return False
-    if isinstance(o, Literal) and p != RDF.type and not str(p).startswith(
-        (str(OWL), str(RDFS))
-    ):
-        # Literal-valued data triples matter only when they are named.
-        return str(s) in mentioned
+    if p == RDF.type and o in _DECLARATION_TYPES:
+        return False
     if str(p).startswith((str(OWL), str(RDFS))):
-        return True
+        return True  # schema axiom
     if p == RDF.type and isinstance(o, URIRef) and str(o).startswith(str(OWL)):
-        return True
+        return True  # property characteristic, owl:AllDifferent, ...
+    if isinstance(o, Literal):
+        # owlrl names a malformed literal by its lexical form only.
+        return str(s) in mentioned or any(f"literal '{o}'" in m for m in messages)
     return str(s) in mentioned or str(o) in mentioned
 
 
@@ -193,7 +225,7 @@ def explain(
     """
     mentioned = _mentioned_terms(graph, messages)
     keep = sorted(
-        (t for t in graph if _is_candidate(t, mentioned)),
+        (t for t in graph if _is_candidate(t, mentioned, messages)),
         key=lambda x: tuple(str(v) for v in x),
     )
     if len(keep) > MAX_EXPLAIN_CANDIDATES:
@@ -227,13 +259,13 @@ def check_consistency(graph: Graph, label: str) -> OwlProblem | None:
 
 
 def check_unsatisfiable(tbox: Graph, label: str) -> list[OwlProblem]:
-    """One explained problem per unsatisfiable declared class in *tbox*."""
+    """One explained problem per unsatisfiable named class in *tbox* (consistent)."""
     problems = []
     for cls, messages in find_unsatisfiable_classes(tbox).items():
         responsible = explain(
             tbox, lambda g, c=cls: bool(_probe_errors(g, c)), messages
         )
-        name = tbox.namespace_manager.normalizeUri(cls)
+        name = render_term(tbox, cls)
         problems.append(
             OwlProblem(
                 f"{label}: class {name} is unsatisfiable (no individual can belong to it)",
@@ -245,19 +277,55 @@ def check_unsatisfiable(tbox: Graph, label: str) -> list[OwlProblem]:
     return problems
 
 
-def render_term(graph: Graph | None, term) -> str:
+def check_graph(graph: Graph, label: str) -> list[OwlProblem]:
+    """Consistency first; when consistent, unsatisfiable named classes."""
+    problem = check_consistency(graph, label)
+    if problem is not None:
+        return [problem]
+    return check_unsatisfiable(graph, label)
+
+
+def render_term(graph: Graph | None, term, _depth: int = 0) -> str:
+    """Compact Turtle-like text for *term*; blank nodes are shown inline."""
     if graph is not None and isinstance(term, BNode):
         if (term, RDF.first, None) in graph:
-            items = [render_term(graph, x) for x in Collection(graph, term)]
+            items = [render_term(graph, x, _depth + 1) for x in Collection(graph, term)]
             return "( " + " ".join(items) + " )"
-        return "[]"
+        if _depth >= 3:
+            return "[ ... ]"
+        parts = [
+            f"{render_term(graph, p, _depth + 1)} {render_term(graph, o, _depth + 1)}"
+            for p, o in sorted(graph.predicate_objects(term), key=lambda x: str(x))
+        ]
+        return "[ " + " ; ".join(parts) + " ]" if parts else "[]"
     if graph is not None and isinstance(term, URIRef):
         try:
             return graph.namespace_manager.normalizeUri(term)
         except Exception:  # noqa: BLE001
             return f"<{term}>"
+    if graph is not None and isinstance(term, Literal):
+        return term.n3(graph.namespace_manager)
     return term.n3() if hasattr(term, "n3") else str(term)
 
 
 def render_triple(graph: Graph | None, t: tuple) -> str:
     return " ".join(render_term(graph, x) for x in t) + " ."
+
+
+def render_axioms(graph: Graph | None, triples: list[tuple]) -> list[str]:
+    """Render *triples* one axiom per line.
+
+    Triples inside a blank node (a restriction, an ``owl:AllDifferent``) are
+    folded into that node: a blank node used as the object of another listed
+    triple is shown inline there; any other blank node is shown once, whole.
+    """
+    inlined = {o for _, _, o in triples if isinstance(o, BNode)}
+    lines, shown = [], set()
+    for s, p, o in triples:
+        if isinstance(s, BNode):
+            if s not in inlined and s not in shown:
+                shown.add(s)
+                lines.append(render_term(graph, s) + " .")
+            continue
+        lines.append(render_triple(graph, (s, p, o)))
+    return lines

@@ -561,15 +561,17 @@ def validate_negative_entailment(
 def validate_owl(vocab: Graph | None = None, merged: Dataset | None = None) -> None:
     """OWL consistency and unsatisfiable-class checks (issue #5).
 
-    A. Vocabularies (bridge, worked-example vocab, alignment profile) are
-       consistent and declare no unsatisfiable named class.
-    B. Data checked against its vocabularies is consistent: Tier 2 concept
-       examples, the Tier 1 alignment example, and the worked-example datasets.
-       OWL reasoning runs over the union of a dataset's named graphs on
-       purpose: an inconsistency anywhere in the knowledge base matters,
-       whatever graph it is recorded in (graph boundaries are SHACL's job).
-    C. Fixtures in rdf/tests/owl: the valid fixture passes and every malformed
-       fixture is detected, so a reasoner that silently stops working fails.
+    A. Vocabularies (bridge alone, bridge + worked-example vocab, bridge +
+       alignment profile) are consistent and have no unsatisfiable named class.
+    B. Data with its vocabularies is consistent and has no unsatisfiable named
+       class (data may declare classes too): Tier 2 concept examples, the
+       Tier 1 alignment example, and the worked-example datasets. OWL
+       reasoning runs over the union of a dataset's named graphs on purpose:
+       an inconsistency anywhere in the knowledge base matters, whatever graph
+       it is recorded in (graph boundaries are SHACL's job).
+    C. Fixtures in rdf/tests/owl give the expected result, with an
+       explanation of the expected size, so a reasoner or explainer that
+       silently stops working fails validation.
 
     Tool choice and limits (OWL 2 RL via owlrl) are documented in owl_checks.py.
     """
@@ -577,6 +579,8 @@ def validate_owl(vocab: Graph | None = None, merged: Dataset | None = None) -> N
         vocab = parse_graph(BRIDGE_TTL, "turtle")
     we_vocab = parse_graph(WE_VOCAB, "turtle")
     profile = parse_graph(ALIGNMENT_PROFILE, "turtle")
+    examples = parse_graph(CONCEPT_EXAMPLES, "json-ld")
+    alignment = parse_graph(ALIGNMENT_EXAMPLE, "turtle")
     if merged is None:
         merged = Dataset()
         for ex in EXAMPLE_DATASETS:
@@ -585,75 +589,67 @@ def validate_owl(vocab: Graph | None = None, merged: Dataset | None = None) -> N
                 for t in ctx:
                     merged.graph(ctx.identifier).add(t)
 
-    def no_problems(problems, what: str) -> None:
-        problems = [p for p in problems if p is not None]
+    def check_all(graphs: list[tuple[str, Graph]], what: str) -> None:
+        problems = []
+        classes = 0
+        for label, graph in graphs:
+            problems += owl_checks.check_graph(graph, label)
+            classes += len(owl_checks.named_classes(graph))
         if problems:
-            fail("\n".join(p.describe() for p in problems))
-        ok(what)
+            fail("OWL check failed:\n" + "\n".join(p.describe() for p in problems))
+        ok(f"{what}: consistent, no unsatisfiable classes ({classes} class probes)")
 
+    copy = owl_checks.copy_graph
     # --- A. Vocabularies ---
-    bridge_tbox = owl_checks.copy_graph(vocab)
-    all_tbox = owl_checks.copy_graph(vocab, we_vocab)
-    no_problems(
+    check_all(
         [
-            owl_checks.check_consistency(bridge_tbox, "bridge vocabulary"),
-            owl_checks.check_consistency(all_tbox, "bridge + worked-example vocabulary"),
-            owl_checks.check_consistency(
-                owl_checks.copy_graph(vocab, profile), "bridge + alignment profile"
-            ),
+            ("bridge vocabulary", copy(vocab)),
+            ("bridge + worked-example vocabulary", copy(vocab, we_vocab)),
+            ("bridge + alignment profile", copy(vocab, profile)),
         ],
-        "OWL RL consistency of bridge, worked-example vocabulary and alignment profile",
+        "OWL RL vocabularies",
     )
-    no_problems(
-        owl_checks.check_unsatisfiable(all_tbox, "bridge + worked-example vocabulary"),
-        f"no unsatisfiable classes ({len(owl_checks.declared_classes(all_tbox))} declared classes probed)",
-    )
-
-    # --- B. Data against its vocabularies ---
-    examples = parse_graph(CONCEPT_EXAMPLES, "json-ld")
-    alignment = parse_graph(ALIGNMENT_EXAMPLE, "turtle")
-    no_problems(
+    # --- B. Data with its vocabularies ---
+    check_all(
         [
-            owl_checks.check_consistency(
-                owl_checks.copy_graph(vocab, examples), "Tier 2 concept examples"
-            ),
-            owl_checks.check_consistency(
-                owl_checks.copy_graph(vocab, alignment), "Tier 1 alignment example"
-            ),
-            owl_checks.check_consistency(
-                owl_checks.copy_graph(vocab, we_vocab, *merged.graphs()),
+            ("Tier 2 concept examples", copy(vocab, examples)),
+            ("Tier 1 alignment example", copy(vocab, alignment)),
+            (
                 "worked-example datasets (union of named graphs)",
+                copy(vocab, we_vocab, *merged.graphs()),
             ),
         ],
-        "OWL RL consistency of concept, alignment and worked-example data",
+        "OWL RL data",
     )
 
-    # --- C. Fixtures: (file, expected problem) ---
+    # --- C. Fixtures: (file, expected problem, expected explanation size) ---
     fixtures = [
-        ("owl-consistent.ttl", None),
-        ("owl-inconsistent-disjoint.ttl", "inconsistent"),
-        ("owl-inconsistent-pspp.ttl", "inconsistent"),
-        ("owl-unsatisfiable-class.ttl", "unsatisfiable"),
+        ("owl-consistent.ttl", None, 0),
+        ("owl-inconsistent-disjoint.ttl", "inconsistent", 4),
+        ("owl-inconsistent-pspp.ttl", "inconsistent", 5),
+        ("owl-inconsistent-literal.ttl", "inconsistent", 1),
+        ("owl-unsatisfiable-class.ttl", "unsatisfiable", 3),
+        ("owl-unsatisfiable-hasvalue.ttl", "unsatisfiable", 9),
     ]
-    for name, expected in fixtures:
+    for name, expected, axioms in fixtures:
         path = OWL_TESTS_DIR / name
         if not path.exists():
             fail(f"missing OWL fixture: {path.relative_to(ROOT)}")
-        graph = owl_checks.copy_graph(vocab, parse_graph(path, "turtle"))
-        inconsistency = owl_checks.check_consistency(graph, name)
-        unsat = [] if inconsistency else owl_checks.check_unsatisfiable(graph, name)
-        found = "inconsistent" if inconsistency else ("unsatisfiable" if unsat else None)
+        problems = owl_checks.check_graph(copy(vocab, parse_graph(path, "turtle")), name)
+        found = None
+        if problems:
+            found = "unsatisfiable" if "unsatisfiable" in problems[0].label else "inconsistent"
+        detail = "\n".join(p.describe() for p in problems)
         if found != expected:
-            detail = inconsistency.describe() if inconsistency else "\n".join(
-                p.describe() for p in unsat
-            )
             fail(
                 f"OWL fixture {name}: expected {expected or 'no problem'}, "
                 f"got {found or 'no problem'}\n{detail}".rstrip()
             )
-        problems = [inconsistency] if inconsistency else unsat
-        if any(not p.responsible for p in problems):
-            fail(f"OWL fixture {name}: problem found but no responsible axiom reported")
+        if expected and (len(problems) != 1 or len(problems[0].responsible) != axioms):
+            fail(
+                f"OWL fixture {name}: expected one problem explained by {axioms} "
+                f"axiom(s)\n{detail}"
+            )
         ok(f"OWL fixture {name}: {found or 'no problem'} as expected")
 
 
@@ -672,17 +668,10 @@ def main() -> int:
         help="run OWL consistency/unsatisfiable-class checks only",
     )
     args = parser.parse_args()
-    if args.owl and not (args.bridge or args.examples or args.negative):
-        try:
-            validate_owl()
-        except ValidationFailure as e:
-            print(f"FAIL: {e}", file=sys.stderr)
-            return 1
-        print("PASS: validation complete")
-        return 0
-    run_bridge = args.bridge or not args.examples
-    run_examples = args.examples or not args.bridge
-    run_negative = args.negative or run_examples
+    only_owl = args.owl and not (args.bridge or args.examples or args.negative)
+    run_bridge = not only_owl and (args.bridge or not args.examples)
+    run_examples = not only_owl and (args.examples or not args.bridge)
+    run_negative = not only_owl and (args.negative or run_examples)
     run_owl = args.owl or not (args.bridge or args.examples or args.negative)
 
     try:

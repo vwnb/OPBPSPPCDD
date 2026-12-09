@@ -1,0 +1,18 @@
+# OWL reasoning fixture: MALFORMED (unsatisfiable class via the bridge vocabulary).
+# Every member of ProcessAndStructure must have PSPP dimension process AND
+# structure. bridge:psppDimension is functional and the PSPP values are
+# owl:AllDifferent, so no individual can belong to the class. The reasoner's
+# message names the two values, not the class, so this guards the case where
+# an unsatisfiable class is found only through an indirect clash.
+#
+# Expected: ex:ProcessAndStructure reported unsatisfiable (fixture SHOULD fail validation).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/owl-fixture/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ProcessAndStructure a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty bridge:psppDimension ; owl:hasValue bridge:process ] ,
+        [ a owl:Restriction ; owl:onProperty bridge:psppDimension ; owl:hasValue bridge:structure ] .
