@@ -1,0 +1,73 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix we:     <https://wcgw.world/ns/worked-examples#> .
+@prefix eng:    <https://wcgw.world/examples/engineering-system#> .
+@prefix ag:     <https://wcgw.world/examples/agent-observability#> .
+@prefix med:    <https://wcgw.world/examples/medical-device#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+
+we:ConceptNodeShape a sh:NodeShape ;
+  sh:targetClass bridge:ConceptNode ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype rdf:langString ; sh:message "Concept node must have an rdfs:label." ] ;
+  sh:property [ sh:path bridge:cddType ; sh:minCount 0 ; sh:class bridge:CDDConceptType ; sh:message "cddType must be a bridge:CDDConceptType." ] .
+
+we:CorrespondenceShape a sh:NodeShape ;
+  sh:targetClass bridge:Correspondence ;
+  sh:property [ sh:path bridge:targetTerm ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path bridge:correspondenceRelation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path bridge:groundingCoverage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path bridge:justification ; sh:minCount 1 ; sh:datatype rdf:langString ] ;
+  sh:property [ sh:path bridge:reviewStatus ; sh:minCount 1 ] .
+
+we:DatasetShape a sh:NodeShape ;
+  sh:targetClass we:WorkedExampleDataset ;
+  sh:property [ sh:path we:epistemicStatus ; sh:minCount 1 ] ;
+  sh:property [ sh:path we:nonClaim ; sh:minCount 1 ; sh:message "Dataset must carry explicit non-claims." ] .
+
+# Engineering: keep requirement/constraint separation explicit
+eng:SpeedRequirementShape a sh:NodeShape ;
+  sh:targetNode eng:SpeedLimitingRequirement ;
+  sh:property [ sh:path bridge:cddType ; sh:hasValue we:SAFETY_REQUIREMENT ] ;
+  sh:property [ sh:path eng:refinesConstraint ; sh:minCount 1 ; sh:message "Engineering requirement must point to the constraint it refines." ] .
+
+eng:OperatingEnvelopeShape a sh:NodeShape ;
+  sh:targetNode eng:OperatingEnvelope ;
+  sh:property [ sh:path bridge:cddType ; sh:hasValue bridge:CONSTRAINT ] ;
+  sh:property [ sh:path eng:maxSpeedKmh ; sh:datatype xsd:integer ; sh:minCount 1 ] ;
+  sh:property [ sh:path eng:minVisibilityM ; sh:datatype xsd:integer ; sh:minCount 1 ] ;
+  sh:property [ sh:path eng:requiresCommunicationsAvailable ; sh:datatype xsd:boolean ; sh:minCount 1 ] .
+
+# Agent: explicit epistemic boundaries and no-measurement result
+ag:NoMeasurementShape a sh:NodeShape ;
+  sh:targetNode ag:NoMeasurementResults ;
+  sh:property [ sh:path we:epistemicStatus ; sh:hasValue "not_observed" ; sh:message "Agent example must mark no-run-measurements as not_observed." ] .
+
+ag:ObservabilityShape a sh:NodeShape ;
+  sh:targetNode ag:ConstraintObservability ;
+  sh:property [ sh:path we:epistemicStatus ; sh:hasValue "proposed" ] ;
+  sh:property [ sh:path ag:hasObservationChannel ; sh:minCount 4 ] ;
+  sh:property [ sh:path ag:hasViolationTiming ; sh:minCount 4 ] .
+
+# Medical: hazards/harm/control distinctions and risk estimate completeness
+med:RiskEstimateShape a sh:NodeShape ;
+  sh:targetClass med:RiskEstimate ;
+  sh:property [ sh:path med:aboutSituation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path med:phase ; sh:minCount 1 ; sh:in ("initial" "residual") ] ;
+  sh:property [ sh:path med:severity ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path med:probability ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path med:acceptable ; sh:minCount 1 ; sh:datatype xsd:boolean ] .
+
+med:TestCaseShape a sh:NodeShape ;
+  sh:targetObjectsOf med:validates ;
+  sh:message "Test case validation targets should be concept nodes in this example (shape checked via targetNode pattern below)." .
+
+med:TestCaseStatusShape a sh:NodeShape ;
+  sh:targetNode med:VENT_TC_PROVENANCE, med:VENT_TC_LIMITER, med:VENT_TC_CROSSCHECK ;
+  sh:property [ sh:path we:executionStatus ; sh:hasValue "not_executed" ; sh:message "Medical test cases must remain explicitly not executed." ] .
+
+med:BenefitRiskShape a sh:NodeShape ;
+  sh:targetNode med:VENT_BRA_UNDERVENT ;
+  sh:property [ sh:path we:reviewStatus ; sh:hasValue "unaccepted_draft" ; sh:message "Benefit-risk analysis must not be represented as accepted." ] .

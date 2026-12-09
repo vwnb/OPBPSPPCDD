@@ -1,0 +1,14 @@
+PREFIX eng: <https://wcgw.world/examples/engineering-system#>
+PREFIX bridge: <https://wcgw.world/ns/bridge#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?envelope ?maxSpeedKmh ?minVisibilityM ?function
+WHERE {
+  ?envelope a bridge:ConceptNode ;
+    bridge:cddType bridge:CONSTRAINT ;
+    eng:maxSpeedKmh ?maxSpeedKmh ;
+    eng:minVisibilityM ?minVisibilityM ;
+    eng:requiresCommunicationsAvailable ?comms .
+  ?req eng:refinesConstraint ?envelope ;
+    bridge:cddType ?reqType .
+}
