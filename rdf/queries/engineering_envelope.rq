@@ -1,0 +1,13 @@
+PREFIX eng: <https://wcgw.world/examples/engineering-system#>
+PREFIX bridge: <https://wcgw.world/ns/bridge#>
+PREFIX we: <https://wcgw.world/ns/worked-examples#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?envelope ?maxSpeedKmh ?minVisibilityM ?comms ?req ?reqType ?function ?dependsOn
+WHERE {
+  GRAPH eng:model {
+    ?envelope a bridge:ConceptNode ; bridge:cddType bridge:CONSTRAINT ;
+      eng:maxSpeedKmh ?maxSpeedKmh ; eng:minVisibilityM ?minVisibilityM ; eng:requiresCommunicationsAvailable ?comms .
+    ?req eng:refinesConstraint ?envelope ; bridge:cddType ?reqType .
+    ?function eng:dependsOn ?dependsOn .
+  }
+}
