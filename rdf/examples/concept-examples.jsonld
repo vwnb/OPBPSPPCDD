@@ -39,7 +39,7 @@
       "groundingCoverage": "bridge:partial",
       "justification": "Example only: the OPB placeholder is treated as a related physical-performance term, but no equivalence or instance classification is asserted.",
       "reviewStatus": "draft-example",
-      "sourceReference": "docs/phase-3-notes.md"
+      "sourceReference": "docs/framework.md"
     }
   ]
 }

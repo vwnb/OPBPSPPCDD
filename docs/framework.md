@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Conceptual Framework
 
-**Working draft for review (not a released ontology, not a safety/compliance certification).** This document defines OPBPSPPCDD as a conceptual framework. The repository also contains draft RDF/OWL/JSON-LD/SHACL bridge artifacts (`rdf/`, `docs/phase-2-notes.md`, `docs/phase-3-notes.md`, `docs/phase-4-notes.md`), but it is still not a released ontology, not a published/versioned namespace, and not a description of any particular implementation's database schema.
+**Working draft for review (not a released ontology, not a safety/compliance certification).** This document defines OPBPSPPCDD as a conceptual framework. The repository also contains draft RDF/OWL/JSON-LD/SHACL bridge artifacts and canonical worked-example datasets (`rdf/`, `scripts/`), but it is still not a released ontology, not a published/versioned namespace, and not a description of any particular implementation's database schema.
 
 Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged for verification.
 
@@ -27,11 +27,7 @@ OPBPSPPCDD addresses these gaps by integrating three components — OPB, PSPP an
 | Design principles | `docs/design-principles.md` | Proposed and established principles, each labelled by status |
 | Scope and limitations | `docs/scope-and-limitations.md` | What the framework addresses and does not; six explicit distinctions |
 | Case studies | `case-studies/` (recommendation doc) | Openly publishable examples only; see `docs/case-study-recommendation.md` |
-| Worked-example datasets | `docs/worked-examples/` + `rdf/examples/*.trig` | Canonical machine-readable worked examples (engineering, agent observability, medical device) with audit, SHACL, SPARQL checks, and explanatory pages |
-| Phase 2 notes | `docs/phase-2-notes.md` | Bridge vocabulary decisions (annotation-only); historical record with Phase 3 supersession notes |
-| Phase 3 notes | `docs/phase-3-notes.md` | OWL/SHACL bridge evolution and 3-tier OPB integration model |
-| Phase 4 notes | `docs/phase-4-notes.md` | Worked-example dataset model, validation, and cleanup record |
-| RDF/validation artifacts | `rdf/`, `scripts/validate_phase2.py`, `scripts/validate_worked_examples.py` | Draft Turtle/JSON-LD/TriG/SHACL artifacts and validation scripts (not a released ontology) |
+| RDF/validation artifacts | `rdf/`, `scripts/validate.py` | Draft Turtle/JSON-LD/TriG/SHACL artifacts and a validation script (not a released ontology) |
 
 ## 3. The components: OPB, PSPP, CDD
 
@@ -90,4 +86,4 @@ Conceptually, treatment of any graph concept proceeds as follows:
 
 ## 6. Project state
 
-The repository is in a working draft state: core docs, draft bridge artifacts, canonical worked-example datasets, and validation scripts are present and passing locally (`python3 scripts/validate_phase2.py`, `python3 scripts/validate_worked_examples.py`). Remaining gaps and hardening work are tracked as GitHub issues.
+The repository is in a working draft state: core docs, draft bridge artifacts, canonical worked-example datasets, and a validation script are present. Remaining gaps and hardening work are tracked as GitHub issues.

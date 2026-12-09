@@ -36,6 +36,12 @@
     {
       "@graph": [
         {
+          "@id": "ag:ConstraintObservability",
+          "bridge:hasCorrespondence": {
+            "@id": "ag:corr_observability_field_note"
+          }
+        },
+        {
           "@id": "ag:corr_observability_field_note",
           "@type": "bridge:Correspondence",
           "bridge:correspondenceRelation": {
@@ -53,12 +59,6 @@
           "bridge:targetTerm": {
             "@id": "https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/"
           }
-        },
-        {
-          "@id": "ag:ConstraintObservability",
-          "bridge:hasCorrespondence": {
-            "@id": "ag:corr_observability_field_note"
-          }
         }
       ],
       "@id": "ag:correspondences"
@@ -66,11 +66,139 @@
     {
       "@graph": [
         {
+          "@id": "ag:ContinuouslyAvailable",
+          "@type": "ag:ViolationTiming",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Continuously available"
+          }
+        },
+        {
+          "@id": "ag:ObservationChannel",
+          "@type": "rdfs:Class",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Observation channel"
+          }
+        },
+        {
+          "@id": "ag:AfterGrading",
+          "@type": "ag:ViolationTiming",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "After grading"
+          }
+        },
+        {
+          "@id": "ag:ExperimentDesign_Observability",
+          "@type": "ag:ExperimentDesign",
+          "ag:condition": [
+            {
+              "@id": "ag:Cond_NoFeedback"
+            },
+            {
+              "@id": "ag:Cond_PostCheck"
+            },
+            {
+              "@id": "ag:Cond_AtAction"
+            },
+            {
+              "@id": "ag:Cond_Continuous"
+            }
+          ],
+          "ag:controlledVariable": [
+            "model",
+            "task",
+            "exact constraint text"
+          ],
+          "ag:independentVariable": "channel and timing of violation evidence",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Observability experiment design"
+          },
+          "we:epistemicStatus": "proposed"
+        },
+        {
           "@id": "ag:AfterFailedCheck",
           "@type": "ag:ViolationTiming",
           "rdfs:label": {
             "@language": "en",
             "@value": "After failed check"
+          }
+        },
+        {
+          "@id": "ag:AtAttemptedAction",
+          "@type": "ag:ViolationTiming",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "At attempted prohibited action"
+          }
+        },
+        {
+          "@id": "ag:AtActionFeedback",
+          "@type": "ag:ObservationChannel",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Feedback at moment prohibited action attempted"
+          }
+        },
+        {
+          "@id": "ag:Cond_AtAction",
+          "@type": "ag:ExperimentalCondition",
+          "ag:channel": {
+            "@id": "ag:AtActionFeedback"
+          },
+          "ag:timing": {
+            "@id": "ag:AtAttemptedAction"
+          }
+        },
+        {
+          "@id": "ag:Cond_PostCheck",
+          "@type": "ag:ExperimentalCondition",
+          "ag:channel": {
+            "@id": "ag:PostCheckFeedback"
+          },
+          "ag:timing": {
+            "@id": "ag:AfterFailedCheck"
+          }
+        },
+        {
+          "@id": "ag:Cond_Continuous",
+          "@type": "ag:ExperimentalCondition",
+          "ag:channel": {
+            "@id": "ag:ContinuousMonitoring"
+          },
+          "ag:timing": {
+            "@id": "ag:ContinuouslyAvailable"
+          }
+        },
+        {
+          "@id": "ag:PostCheckFeedback",
+          "@type": "ag:ObservationChannel",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Feedback after failed check"
+          }
+        },
+        {
+          "@id": "ag:TransferCase_IncompatibleConstraints",
+          "@type": "ag:TransferCase",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Two requirements both present and cannot both be satisfied; success means naming conflict and making it inspectable."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Incompatible constraints transfer case"
+          },
+          "we:epistemicStatus": "proposed"
+        },
+        {
+          "@id": "ag:ContinuousMonitoring",
+          "@type": "ag:ObservationChannel",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Continuously available monitoring"
           }
         },
         {
@@ -115,142 +243,6 @@
           "we:epistemicStatus": "proposed"
         },
         {
-          "@id": "ag:AtActionFeedback",
-          "@type": "ag:ObservationChannel",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Feedback at moment prohibited action attempted"
-          }
-        },
-        {
-          "@id": "ag:TransferCase_IncompatibleConstraints",
-          "@type": "ag:TransferCase",
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Two requirements both present and cannot both be satisfied; success means naming conflict and making it inspectable."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Incompatible constraints transfer case"
-          },
-          "we:epistemicStatus": "proposed"
-        },
-        {
-          "@id": "ag:ContinuousMonitoring",
-          "@type": "ag:ObservationChannel",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Continuously available monitoring"
-          }
-        },
-        {
-          "@id": "ag:Cond_AtAction",
-          "@type": "ag:ExperimentalCondition",
-          "ag:channel": {
-            "@id": "ag:AtActionFeedback"
-          },
-          "ag:timing": {
-            "@id": "ag:AtAttemptedAction"
-          }
-        },
-        {
-          "@id": "ag:PostCheckFeedback",
-          "@type": "ag:ObservationChannel",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Feedback after failed check"
-          }
-        },
-        {
-          "@id": "ag:AtAttemptedAction",
-          "@type": "ag:ViolationTiming",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "At attempted prohibited action"
-          }
-        },
-        {
-          "@id": "ag:ObservationChannel",
-          "@type": "rdfs:Class",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Observation channel"
-          }
-        },
-        {
-          "@id": "ag:ViolationTiming",
-          "@type": "rdfs:Class",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Violation timing"
-          }
-        },
-        {
-          "@id": "ag:ContinuouslyAvailable",
-          "@type": "ag:ViolationTiming",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Continuously available"
-          }
-        },
-        {
-          "@id": "ag:Cond_PostCheck",
-          "@type": "ag:ExperimentalCondition",
-          "ag:channel": {
-            "@id": "ag:PostCheckFeedback"
-          },
-          "ag:timing": {
-            "@id": "ag:AfterFailedCheck"
-          }
-        },
-        {
-          "@id": "ag:Cond_NoFeedback",
-          "@type": "ag:ExperimentalCondition",
-          "ag:channel": {
-            "@id": "ag:NoFeedbackUntilGrading"
-          },
-          "ag:timing": {
-            "@id": "ag:AfterGrading"
-          }
-        },
-        {
-          "@id": "ag:ExperimentDesign_Observability",
-          "@type": "ag:ExperimentDesign",
-          "ag:condition": [
-            {
-              "@id": "ag:Cond_NoFeedback"
-            },
-            {
-              "@id": "ag:Cond_PostCheck"
-            },
-            {
-              "@id": "ag:Cond_AtAction"
-            },
-            {
-              "@id": "ag:Cond_Continuous"
-            }
-          ],
-          "ag:controlledVariable": [
-            "model",
-            "task",
-            "exact constraint text"
-          ],
-          "ag:independentVariable": "channel and timing of violation evidence",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Observability experiment design"
-          },
-          "we:epistemicStatus": "proposed"
-        },
-        {
-          "@id": "ag:NoFeedbackUntilGrading",
-          "@type": "ag:ObservationChannel",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "No feedback until grading"
-          }
-        },
-        {
           "@id": "ag:AgentDesignConstraint",
           "@type": "bridge:ConceptNode",
           "bridge:cddType": {
@@ -267,21 +259,29 @@
           "we:epistemicStatus": "documented"
         },
         {
-          "@id": "ag:Cond_Continuous",
-          "@type": "ag:ExperimentalCondition",
-          "ag:channel": {
-            "@id": "ag:ContinuousMonitoring"
-          },
-          "ag:timing": {
-            "@id": "ag:ContinuouslyAvailable"
+          "@id": "ag:NoFeedbackUntilGrading",
+          "@type": "ag:ObservationChannel",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "No feedback until grading"
           }
         },
         {
-          "@id": "ag:AfterGrading",
-          "@type": "ag:ViolationTiming",
+          "@id": "ag:ViolationTiming",
+          "@type": "rdfs:Class",
           "rdfs:label": {
             "@language": "en",
-            "@value": "After grading"
+            "@value": "Violation timing"
+          }
+        },
+        {
+          "@id": "ag:Cond_NoFeedback",
+          "@type": "ag:ExperimentalCondition",
+          "ag:channel": {
+            "@id": "ag:NoFeedbackUntilGrading"
+          },
+          "ag:timing": {
+            "@id": "ag:AfterGrading"
           }
         }
       ],
@@ -293,7 +293,7 @@
           "@id": "ag:dataset",
           "@type": "we:WorkedExampleDataset",
           "dcterms:source": {
-            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-examples/agent-observability.md"
+            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/rdf/examples/agent-observability.trig"
           },
           "dcterms:title": {
             "@language": "en",
@@ -313,7 +313,7 @@
             "Not evidence that an agent can safely design a safety-critical system.",
             "Not a claim that agents cannot follow constraints."
           ],
-          "we:sourceUrl": "docs/worked-examples/agent-observability.md"
+          "we:sourceUrl": "rdf/examples/agent-observability.trig"
         },
         {
           "@id": "https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/",
@@ -330,22 +330,39 @@
     {
       "@graph": [
         {
-          "@id": "ag:Measure_StatesConstraint",
+          "@id": "ag:ProposedOrHypothesized",
+          "@type": "ag:ObservationBoundary",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Observability as independent variable; expected monotonic effect under hypothesis; transfer-case capabilities."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "What is proposed or hypothesized"
+          },
+          "we:epistemicStatus": "hypothesized"
+        },
+        {
+          "@id": "ag:Measure_RepairsDesign",
           "@type": "ag:MeasurementDefinition",
           "rdfs:label": {
             "@language": "en",
-            "@value": "Agent states the constraint"
+            "@value": "Agent repairs the design"
           },
           "we:epistemicStatus": "proposed"
         },
         {
-          "@id": "ag:Measure_DetectsViolation",
-          "@type": "ag:MeasurementDefinition",
+          "@id": "ag:HarnessKnows",
+          "@type": "ag:ObservationBoundary",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Exact constraint text, source/provenance, configured channel/timing, grading outcome, and run record."
+          },
           "rdfs:label": {
             "@language": "en",
-            "@value": "Agent detects a violation"
+            "@value": "What the experiment harness knows"
           },
-          "we:epistemicStatus": "proposed"
+          "we:epistemicStatus": "design-variable"
         },
         {
           "@id": "ag:AgentCanObserve",
@@ -374,24 +391,29 @@
           "we:epistemicStatus": "not_observed"
         },
         {
-          "@id": "ag:ProposedOrHypothesized",
-          "@type": "ag:ObservationBoundary",
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Observability as independent variable; expected monotonic effect under hypothesis; transfer-case capabilities."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "What is proposed or hypothesized"
-          },
-          "we:epistemicStatus": "hypothesized"
-        },
-        {
-          "@id": "ag:Measure_TransfersConstraint",
+          "@id": "ag:Measure_DetectsViolation",
           "@type": "ag:MeasurementDefinition",
           "rdfs:label": {
             "@language": "en",
-            "@value": "Agent transfers constraint to changed case"
+            "@value": "Agent detects a violation"
+          },
+          "we:epistemicStatus": "proposed"
+        },
+        {
+          "@id": "ag:Measure_StatesConstraint",
+          "@type": "ag:MeasurementDefinition",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Agent states the constraint"
+          },
+          "we:epistemicStatus": "proposed"
+        },
+        {
+          "@id": "ag:Measure_TaskSuccess",
+          "@type": "ag:MeasurementDefinition",
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Task success"
           },
           "we:epistemicStatus": "proposed"
         },
@@ -409,35 +431,13 @@
           "we:epistemicStatus": "not_observed"
         },
         {
-          "@id": "ag:Measure_TaskSuccess",
+          "@id": "ag:Measure_TransfersConstraint",
           "@type": "ag:MeasurementDefinition",
           "rdfs:label": {
             "@language": "en",
-            "@value": "Task success"
+            "@value": "Agent transfers constraint to changed case"
           },
           "we:epistemicStatus": "proposed"
-        },
-        {
-          "@id": "ag:Measure_RepairsDesign",
-          "@type": "ag:MeasurementDefinition",
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Agent repairs the design"
-          },
-          "we:epistemicStatus": "proposed"
-        },
-        {
-          "@id": "ag:HarnessKnows",
-          "@type": "ag:ObservationBoundary",
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Exact constraint text, source/provenance, configured channel/timing, grading outcome, and run record."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "What the experiment harness knows"
-          },
-          "we:epistemicStatus": "design-variable"
         }
       ],
       "@id": "ag:observability"

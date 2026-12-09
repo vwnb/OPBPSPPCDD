@@ -24,10 +24,7 @@ It has no versioned/published namespace or permanent ontology identifiers (the b
 | [`design-principles.md`](docs/design-principles.md) | Principles with status labels |
 | [`scope-and-limitations.md`](docs/scope-and-limitations.md) | Scope, non-claims, and explicit distinctions |
 | [`case-study-recommendation.md`](docs/case-study-recommendation.md) | Open-source case-study correspondence recommendation (preliminary ISO 17757:2019 correspondence) |
-| [`worked-examples/`](docs/worked-examples/) | Canonical worked-example explanations, audit/mapping, and links to RDF/query evidence |
-| [`phase-2-notes.md`](docs/phase-2-notes.md) | Historical record of Phase 2 bridge decisions |
-| [`phase-3-notes.md`](docs/phase-3-notes.md) | Historical record of Phase 3 bridge/OPB-integration decisions |
-| [`phase-4-notes.md`](docs/phase-4-notes.md) | Canonical worked-example dataset notes and cleanup record |
+
 
 ## Key positions
 
@@ -48,8 +45,7 @@ It has no versioned/published namespace or permanent ontology identifiers (the b
 - `rdf/examples/opb-alignment-example.ttl` — Tier 1 formal alignment example (separate graph; placeholder OPB IRI)
 - `rdf/examples/*.trig` + `*.jsonld` — canonical worked-example datasets (engineering, agent observability, medical device)
 - `rdf/worked-example-vocab.ttl`, `rdf/worked-example-shapes.ttl`, `rdf/queries/*.rq` — worked-example vocab/shapes/queries
-- `scripts/validate_phase2.py` — parse/mapping/SHACL/alignment-profile validation (`python3 scripts/validate_phase2.py`)
-- `scripts/validate_worked_examples.py` — worked-example parse/SHACL/query/negative checks (`python3 scripts/validate_worked_examples.py`)
+- `scripts/validate.py` — parse/context/SHACL/query/named-graph/leakage validation (`python3 scripts/validate.py`)
 
 ## Open work
 

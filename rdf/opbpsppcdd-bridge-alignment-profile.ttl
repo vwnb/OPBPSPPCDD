@@ -1,4 +1,4 @@
-# OPBPSPPCDD Bridge Alignment Profile (Phase 3)
+# OPBPSPPCDD Bridge Alignment Profile (draft)
 # Optional profile for reasoning across layers. This file imports NO OPB ontology
 # and copies NO OPB axioms. It documents the intended reasoning assembly:
 #   OPB ontology (verified source) + bridge vocabulary + alignment graph(s)
