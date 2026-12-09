@@ -1,0 +1,32 @@
+{
+  "@context": "../opbpsppcdd-bridge.context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://example.org/concept/hazard-unintended-braking",
+      "@type": "ConceptNode",
+      "label": "Unintended braking during operation",
+      "cddType": "bridge:HAZARD",
+      "psppDimension": "bridge:process",
+      "classifiedAs": "https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM",
+      "comment": "Example HAZARD concept classified in the PROCESS dimension; OPB IRI is a placeholder pointer only."
+    },
+    {
+      "@id": "https://example.org/concept/constraint-max-speed",
+      "@type": "ConceptNode",
+      "label": "Maximum operating speed limit",
+      "cddType": "bridge:CONSTRAINT",
+      "psppDimension": "bridge:property",
+      "classifiedAs": "https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROPERTY_TERM",
+      "comment": "Example CONSTRAINT concept classified in the PROPERTY dimension; OPB IRI is a placeholder pointer only."
+    },
+    {
+      "@id": "https://example.org/concept/safety-function-braking-distance",
+      "@type": "ConceptNode",
+      "label": "Maintain safe braking distance",
+      "cddType": "bridge:SAFETY_FUNCTION",
+      "psppDimension": "bridge:performance",
+      "classifiedAs": "https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM",
+      "comment": "Example SAFETY_FUNCTION concept classified in the PERFORMANCE dimension; OPB IRI is a placeholder pointer only."
+    }
+  ]
+}

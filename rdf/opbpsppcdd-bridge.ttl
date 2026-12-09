@@ -1,0 +1,105 @@
+# OPBPSPPCDD Bridge Vocabulary (Phase 2)
+# Source of truth: Turtle. Base namespace (change in one place): https://wcgw.world/ns/bridge#
+# This is a small cross-ontological bridge layer. It does NOT redefine OPB, PSPP or CDD,
+# and it does NOT map individual domain concepts to IRIs. Source ontologies remain authoritative.
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wcgw.world/ns/bridge#>
+    a owl:Ontology ;
+    rdfs:label "OPBPSPPCDD Bridge Vocabulary"@en ;
+    rdfs:comment "A minimal cross-ontological bridge vocabulary that annotates concept nodes with a CDD concept type, a PSPP dimension, and an external OPB term pointer. It does not redefine OPB, PSPP or CDD."@en .
+
+#################################################################
+# Classes
+#################################################################
+
+bridge:ConceptNode a rdfs:Class ;
+    rdfs:label "Concept node"@en ;
+    rdfs:comment "A node in a constraint-driven design or safety-case graph that may carry CDD type, PSPP dimension, and OPB term annotations."@en .
+
+bridge:PSPPDimension a rdfs:Class ;
+    rdfs:label "PSPP dimension"@en ;
+    rdfs:comment "A class whose only members defined by this vocabulary are the four PSPP dimensions: process, structure, property, and performance."@en .
+
+bridge:CDDConceptType a rdfs:Class ;
+    rdfs:label "CDD concept type"@en ;
+    rdfs:comment "A class for constraint-driven design concept-type values; the type list is extensible and is not exhaustively defined by this vocabulary."@en ;
+    rdfs:subClassOf skos:Concept .
+
+#################################################################
+# Properties
+#################################################################
+
+bridge:cddType a rdf:Property, owl:AnnotationProperty ;
+    rdfs:label "CDD type"@en ;
+    rdfs:comment "Links a concept node to its constraint-driven design concept type."@en ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:CDDConceptType .
+
+bridge:psppDimension a rdf:Property, owl:AnnotationProperty ;
+    rdfs:label "PSPP dimension"@en ;
+    rdfs:comment "Links a concept node to its PSPP dimension; a concept is intended to carry exactly one PSPP dimension (cardinality enforced in Phase 3 SHACL, not here)."@en ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:PSPPDimension .
+
+bridge:classifiedAs a rdf:Property, owl:AnnotationProperty ;
+    rdfs:label "classified as"@en ;
+    rdfs:comment "A weak, non-committal annotation linking a concept node to an external OPB term IRI as a pointer only; it is not rdf:type and carries no OWL class-membership consequence."@en ;
+    rdfs:domain bridge:ConceptNode .
+    # Range intentionally left open: value is an external OPB IRI (pointer), not a class in this vocabulary.
+
+#################################################################
+# PSPP dimensions (the only individuals defined by this vocabulary)
+#################################################################
+# NOTE: The PSPP ordering (process -> structure -> property -> performance) and
+# edge-direction rules are intentionally not encoded here. They are deferred to
+# Phase 3 SHACL validation.
+
+bridge:process a bridge:PSPPDimension ;
+    rdfs:label "process"@en ;
+    rdfs:comment "The PSPP dimension denoting something that occurs in time or unfolds through stages."@en .
+
+bridge:structure a bridge:PSPPDimension ;
+    rdfs:label "structure"@en ;
+    rdfs:comment "The PSPP dimension denoting an entity, component, or physical arrangement."@en .
+
+bridge:property a bridge:PSPPDimension ;
+    rdfs:label "property"@en ;
+    rdfs:comment "The PSPP dimension denoting a quality or quantity that inheres in something."@en .
+
+bridge:performance a bridge:PSPPDimension ;
+    rdfs:label "performance"@en ;
+    rdfs:comment "The PSPP dimension denoting a system-level assessment or observed outcome of operation."@en .
+
+#################################################################
+# CDD concept type scheme (extensible; not an exhaustive list)
+#################################################################
+
+bridge:cddConceptTypes a skos:ConceptScheme ;
+    rdfs:label "CDD concept types"@en ;
+    rdfs:comment "A controlled concept scheme for CDD concept types; add new types as skos:Concept members of this scheme without changing vocabulary logic."@en .
+
+bridge:HAZARD a bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "hazard"@en ;
+    rdfs:comment "A CDD concept type for a potential source of harm."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+bridge:CONSTRAINT a bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "constraint"@en ;
+    rdfs:comment "A CDD concept type for an explicit, linkable requirement on permissible values, conditions, or behaviors."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+bridge:SAFETY_FUNCTION a bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "safety function"@en ;
+    rdfs:comment "A CDD concept type for a function intended to achieve or maintain a safe state."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+# Other CDD concept types (e.g. HARM, SAFETY_GOAL, ASSUMPTION, TEST_CASE,
+# requirement types) may be added as further skos:Concept members of
+# bridge:cddConceptTypes without changing this vocabulary's logic.
