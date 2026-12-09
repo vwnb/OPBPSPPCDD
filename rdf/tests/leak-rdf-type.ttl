@@ -1,0 +1,17 @@
+# Tier 2 negative-entailment fixture: MALFORMED.
+# A concept is accidentally given rdf:type to an OPB term IRI (as if a
+# correspondence pointer were promoted to formal class membership).
+# This is exactly the Tier 2 leakage that must be detected and rejected.
+#
+# Expected: OPB rdf:type class-membership assertion detected (fixture SHOULD fail validation).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:leaky-concept-rdf-type
+    a bridge:ConceptNode ;
+    rdfs:label "Malformed: OPB term used as rdf:type"@en ;
+    rdf:type <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> ;
+    bridge:classifiedAs <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> .

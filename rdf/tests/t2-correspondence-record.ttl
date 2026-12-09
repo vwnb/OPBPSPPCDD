@@ -1,0 +1,22 @@
+# Tier 2 negative-entailment fixture: concept linked to a bridge:Correspondence
+# record whose bridge:targetTerm points at an OPB term IRI.
+# The correspondence record identifies an external term and carries qualification
+# metadata, but it must not entail rdf:type / subclass / equivalence to OPB.
+#
+# Expected: no OPB class assertion detected (valid Tier 2 correspondence data).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:concept-with-correspondence
+    a bridge:ConceptNode ;
+    rdfs:label "Concept with a qualified OPB correspondence record"@en ;
+    bridge:hasCorrespondence ex:corr-concept-opb .
+
+ex:corr-concept-opb
+    a bridge:Correspondence ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:partial .
