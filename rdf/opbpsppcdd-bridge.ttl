@@ -1,0 +1,210 @@
+# OPBPSPPCDD Bridge Vocabulary (Phase 3)
+# Source of truth: Turtle. Base namespace (change in one place): https://wcgw.world/ns/bridge#
+# This is a small cross-ontological bridge layer. It does NOT redefine OPB, PSPP or CDD,
+# does NOT copy OPB axioms, and does NOT map individual domain concepts to real OPB IRIs.
+# Source ontologies remain authoritative.
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wcgw.world/ns/bridge#>
+    a owl:Ontology ;
+    rdfs:label "OPBPSPPCDD Bridge Vocabulary"@en ;
+    rdfs:comment "An OWL/RDF bridge vocabulary for annotating concept nodes with CDD type, PSPP dimension, and OPB correspondence. It supports three integration tiers: (1) justified formal OPB classification/alignment assertions in a separate alignment graph, (2) qualified semantic correspondence without false equivalence, and (3) WCGW-native engineering relationships that keep their own semantics. It does not redefine OPB, PSPP, or CDD and does not import OPB axioms."@en .
+
+#################################################################
+# Core classes
+#################################################################
+
+bridge:ConceptNode a owl:Class ;
+    rdfs:label "Concept node"@en ;
+    rdfs:comment "A node in a constraint-driven design or safety-case graph that may carry CDD type, PSPP dimension, and OPB correspondence annotations."@en .
+
+bridge:PSPPDimension a owl:Class ;
+    rdfs:label "PSPP dimension"@en ;
+    rdfs:comment "The class of the four PSPP dimensions; in this vocabulary it is defined as exactly process, structure, property, and performance."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( bridge:process bridge:structure bridge:property bridge:performance )
+    ] .
+
+bridge:CDDConceptType a owl:Class ;
+    rdfs:label "CDD concept type"@en ;
+    rdfs:comment "A class for constraint-driven design concept-type values; the type list is extensible and is not exhaustively defined by this vocabulary."@en ;
+    rdfs:subClassOf skos:Concept .
+
+bridge:Correspondence a owl:Class ;
+    rdfs:label "Correspondence"@en ;
+    rdfs:comment "A qualified, provenance-bearing correspondence assertion relating a concept node to an external OPB term without asserting OWL equivalence, subclassing, or instance classification."@en .
+
+bridge:CorrespondenceRelation a owl:Class ;
+    rdfs:label "Correspondence relation"@en ;
+    rdfs:comment "A controlled value describing the directional semantic relation between a concept node and an external target term."@en .
+
+bridge:GroundingCoverage a owl:Class ;
+    rdfs:label "Grounding coverage"@en ;
+    rdfs:comment "A controlled value describing how much of a concept node the external target term grounds."@en .
+
+bridge:AlignmentAssertion a owl:Class ;
+    rdfs:label "Alignment assertion"@en ;
+    rdfs:comment "A provenance record for a justified formal OPB alignment assertion (for example rdf:type, rdfs:subClassOf, or owl:equivalentClass) that is made in a separate alignment graph."@en .
+
+#################################################################
+# Core properties
+#################################################################
+
+bridge:cddType a owl:ObjectProperty ;
+    rdfs:label "CDD type"@en ;
+    rdfs:comment "Links a concept node to its constraint-driven design concept type."@en ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:CDDConceptType .
+
+bridge:psppDimension a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "PSPP dimension"@en ;
+    rdfs:comment "Links a concept node to its PSPP dimension; at most one PSPP dimension is intended per concept node."@en ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:PSPPDimension .
+
+bridge:classifiedAs a owl:AnnotationProperty ;
+    rdfs:label "classified as"@en ;
+    rdfs:comment "A weak, non-committal annotation linking a concept node to an external OPB term IRI as a pointer only; it is not rdf:type and carries no OWL class-membership consequence. It is a convenience pointer, not the overall OPB integration strategy."@en ;
+    rdfs:domain bridge:ConceptNode .
+    # Range intentionally left open: value is an external OPB IRI pointer.
+
+bridge:hasCorrespondence a owl:ObjectProperty ;
+    rdfs:label "has correspondence"@en ;
+    rdfs:comment "Links a concept node to a qualified correspondence record for an external OPB term."@en ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:Correspondence .
+
+bridge:targetTerm a owl:ObjectProperty ;
+    rdfs:label "target term"@en ;
+    rdfs:comment "Links a correspondence or alignment assertion record to the external OPB term IRI it references."@en ;
+    rdfs:range rdfs:Resource .
+
+bridge:correspondenceRelation a owl:ObjectProperty ;
+    rdfs:label "correspondence relation"@en ;
+    rdfs:comment "Links a correspondence record to its directional semantic relation value."@en ;
+    rdfs:domain bridge:Correspondence ;
+    rdfs:range bridge:CorrespondenceRelation .
+
+bridge:groundingCoverage a owl:ObjectProperty ;
+    rdfs:label "grounding coverage"@en ;
+    rdfs:comment "Links a correspondence record to its grounding coverage value."@en ;
+    rdfs:domain bridge:Correspondence ;
+    rdfs:range bridge:GroundingCoverage .
+
+bridge:subject a owl:ObjectProperty ;
+    rdfs:label "subject"@en ;
+    rdfs:comment "Links a formal alignment assertion record to the concept node or term that is the subject of the justified formal assertion."@en ;
+    rdfs:domain bridge:AlignmentAssertion .
+
+bridge:assertionKind a owl:DatatypeProperty ;
+    rdfs:label "assertion kind"@en ;
+    rdfs:comment "Names the kind of formal OWL/RDF assertion recorded by an alignment assertion, for example rdf:type, rdfs:subClassOf, or owl:equivalentClass."@en ;
+    rdfs:domain bridge:AlignmentAssertion ;
+    rdfs:range xsd:string .
+
+bridge:justification a owl:DatatypeProperty ;
+    rdfs:label "justification"@en ;
+    rdfs:comment "Provides a short human-reviewable rationale for a correspondence or formal alignment assertion."@en ;
+    rdfs:range xsd:string .
+
+bridge:reviewStatus a owl:DatatypeProperty ;
+    rdfs:label "review status"@en ;
+    rdfs:comment "Records the review state of a correspondence or formal alignment assertion, for example draft, human-reviewed, or verified."@en ;
+    rdfs:range xsd:string .
+
+bridge:sourceReference a owl:DatatypeProperty ;
+    rdfs:label "source reference"@en ;
+    rdfs:comment "Records a source reference used to justify a correspondence or formal alignment assertion, such as a standard clause, lookup record, or document path."@en ;
+    rdfs:range xsd:string .
+
+#################################################################
+# PSPP dimensions (the only individuals defined by this vocabulary)
+#################################################################
+# NOTE: The PSPP ordering (process -> structure -> property -> performance) and
+# edge-direction rules are intentionally not encoded as OWL axioms here. They are
+# deferred to SHACL/profile validation.
+
+bridge:process a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "process"@en ;
+    rdfs:comment "The PSPP dimension denoting something that occurs in time or unfolds through stages."@en .
+
+bridge:structure a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "structure"@en ;
+    rdfs:comment "The PSPP dimension denoting an entity, component, or physical arrangement."@en .
+
+bridge:property a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "property"@en ;
+    rdfs:comment "The PSPP dimension denoting a quality or quantity that inheres in something."@en .
+
+bridge:performance a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "performance"@en ;
+    rdfs:comment "The PSPP dimension denoting a system-level assessment or observed outcome of operation."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( bridge:process bridge:structure bridge:property bridge:performance ) .
+
+#################################################################
+# Correspondence controlled values (Phase 1 axes A/B)
+#################################################################
+
+bridge:exact a owl:NamedIndividual, bridge:CorrespondenceRelation ;
+    rdfs:label "exact"@en ;
+    rdfs:comment "The external target term has the same verified meaning as the relevant aspect of the concept node."@en .
+
+bridge:broader a owl:NamedIndividual, bridge:CorrespondenceRelation ;
+    rdfs:label "broader"@en ;
+    rdfs:comment "The external target term is broader than the relevant aspect of the concept node."@en .
+
+bridge:narrower a owl:NamedIndividual, bridge:CorrespondenceRelation ;
+    rdfs:label "narrower"@en ;
+    rdfs:comment "The external target term is narrower than the relevant aspect of the concept node."@en .
+
+bridge:related a owl:NamedIndividual, bridge:CorrespondenceRelation ;
+    rdfs:label "related"@en ;
+    rdfs:comment "The external target term is related to the concept node but not equivalent, broader, or narrower in a verified way."@en .
+
+bridge:full a owl:NamedIndividual, bridge:GroundingCoverage ;
+    rdfs:label "full"@en ;
+    rdfs:comment "The external target term fully grounds the intended meaning of the relevant aspect of the concept node."@en .
+
+bridge:partial a owl:NamedIndividual, bridge:GroundingCoverage ;
+    rdfs:label "partial"@en ;
+    rdfs:comment "The external target term grounds only part of the intended meaning of the relevant aspect of the concept node."@en .
+
+bridge:none a owl:NamedIndividual, bridge:GroundingCoverage ;
+    rdfs:label "none"@en ;
+    rdfs:comment "No suitable external grounding term is asserted for the relevant aspect of the concept node."@en .
+
+#################################################################
+# CDD concept type scheme (extensible; not an exhaustive list)
+#################################################################
+
+bridge:cddConceptTypes a skos:ConceptScheme ;
+    rdfs:label "CDD concept types"@en ;
+    rdfs:comment "A controlled concept scheme for CDD concept types; add new types as skos:Concept members of this scheme without changing vocabulary logic."@en .
+
+bridge:HAZARD a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "hazard"@en ;
+    rdfs:comment "A CDD concept type for a potential source of harm."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+bridge:CONSTRAINT a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "constraint"@en ;
+    rdfs:comment "A CDD concept type for an explicit, linkable requirement on permissible values, conditions, or behaviors."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+bridge:SAFETY_FUNCTION a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+    rdfs:label "safety function"@en ;
+    rdfs:comment "A CDD concept type for a function intended to achieve or maintain a safe state."@en ;
+    skos:inScheme bridge:cddConceptTypes .
+
+# Other CDD concept types (e.g. HARM, SAFETY_GOAL, ASSUMPTION, TEST_CASE,
+# requirement types) may be added as further skos:Concept members of
+# bridge:cddConceptTypes without changing this vocabulary's logic.
