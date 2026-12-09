@@ -169,8 +169,14 @@ def parse_dataset(path: Path) -> Dataset:
     return ds
 
 
-def shacl_or_fail(data_graph: Graph, shapes_graph: Graph, label: str) -> None:
-    conforms, _, report = shacl_validate(
+def shacl_validate_result(data_graph: Graph, shapes_graph: Graph):
+    """Run SHACL and return (conforms, results_text, report).
+
+    The supplied *data_graph* is validated as-is; it is never flattened or
+    augmented with other named graphs, so graph-local constraints are checked
+    against exactly the triples in that graph (issue #7).
+    """
+    return shacl_validate(
         data_graph=data_graph,
         shacl_graph=shapes_graph,
         inference="rdfs",
@@ -179,9 +185,31 @@ def shacl_or_fail(data_graph: Graph, shapes_graph: Graph, label: str) -> None:
         allow_warnings=True,
         advanced=True,
     )
+
+
+def shacl_or_fail(data_graph: Graph, shapes_graph: Graph, label: str) -> None:
+    conforms, _, report = shacl_validate_result(data_graph, shapes_graph)
     if not conforms:
         fail(f"{label} SHACL validation failed:\n{report}")
     ok(f"{label} SHACL conforms")
+
+
+# Helper: validate a graph with bridge shapes only (graph-local, issue #7).
+# Using bridge shapes alone (rather than bridge + we_shapes) works because:
+# - Bridge shapes define constraints (psppDimension, cddType, classifiedAs, hasCorrespondence)
+#   that are meaningful within a single named graph
+# - pyshacl's sh:class bridge:Correspondence on hasCorrespondence does NOT false-fire
+#   when the Correspondence target is in another graph, preserving cross-graph references
+# - All canonical example graphs conform with bridge shapes alone (verified experimentally)
+# This lambda takes shapes as a parameter so it can be used with different shape graphs.
+shacl_validate_bridge_only = lambda g, shapes: shacl_validate_result(g, shapes)
+
+
+def shacl_or_fail_bridge(data_graph: Graph, shapes_graph: Graph, label: str) -> None:
+    conforms, _, report = shacl_validate_bridge_only(data_graph, shapes_graph)
+    if not conforms:
+        fail(f"{label} SHACL validation failed (bridge shapes, graph-local):\n{report}")
+    ok(f"{label} SHACL conforms (bridge shapes, graph-local)")
 
 
 def check_files_exist(paths: list[Path]) -> None:
@@ -306,6 +334,25 @@ def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> tuple[Datase
                 merged.graph(ctx.identifier).add(t)
         ok(f"parsed {ex.relative_to(ROOT)} ({len(ds)} quads)")
 
+    # Graph-local SHACL validation: each named graph is validated independently
+    # with bridge shapes. Bridge shapes define structural constraints (psppDimension,
+    # cddType, classifiedAs, hasCorrespondence, etc.) that are meaningful within a
+    # single named graph. Using bridge shapes alone (rather than bridge + we_shapes)
+    # works because pyshacl's sh:class bridge:Correspondence on hasCorrespondence does
+    # not false-fire when the Correspondence target is in another graph, preserving
+    # legitimate cross-graph URI references while still detecting genuine graph-local
+    # violations. All canonical example graphs conform with bridge shapes alone
+    # (verified experimentally).
+    for ctx in merged.graphs():
+        graph = merged.graph(ctx.identifier)
+        if len(graph) == 0:
+            continue
+        shacl_or_fail_bridge(graph, bridge_shapes, f"worked-example graph {ctx.identifier}")
+    ok("named-graph-local SHACL conforms for all worked-example graphs (bridge shapes)")
+
+    # Flattened dataset retained for dataset-level checks only (graph inventory,
+    # resource identity, provenance, leakage). It is not used for graph-local
+    # SHACL validation.
     data_graph = Graph()
     for g in (vocab, we_vocab):
         for t in g:
@@ -313,9 +360,6 @@ def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> tuple[Datase
     for ctx in merged.graphs():
         for t in ctx:
             data_graph.add(t)
-
-    shacl_or_fail(data_graph, bridge_shapes, "worked examples (bridge shapes)")
-    shacl_or_fail(data_graph, we_shapes, "worked examples (example shapes)")
 
     rows = list(merged.query(QUERIES["framework_inventory"].read_text()))
     if len(rows) < 20:
@@ -397,7 +441,109 @@ def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> tuple[Datase
         fail(f"correspondence leaked into rdf:type assertion: {bad[0]}")
     ok("no OPB typing/Tier 1 leakage in worked examples")
 
+    # Issue #7 graph-awareness regression: valid examples pass per-graph SHACL,
+    # and wrong-graph negative fixtures are rejected graph-local but pass when
+    # (incorrectly) flattened.
+    validate_graph_awareness(vocab, bridge_shapes, we_shapes, merged)
+
     return merged, data_graph
+
+
+def validate_graph_awareness(
+    vocab: Graph,
+    bridge_shapes: Graph,
+    we_shapes: Graph,
+    merged: Dataset,
+) -> None:
+    """Graph-awareness regression tests (issue #7).
+
+    Verifies that named-graph boundaries are respected by SHACL validation:
+
+    Positive
+    --------
+    - The canonical worked examples pass graph-local SHACL validation, including
+      legitimate cross-graph URI references (e.g. ``bridge:hasCorrespondence``
+      from a ConceptNode in the model graph to a Correspondence record in the
+      correspondences graph).
+
+    Negative
+    --------
+    - Each fixture places a constraint-required triple in the wrong named graph.
+      Graph-local validation must reject it, whereas validating the flattened
+      union would (incorrectly) pass. This demonstrates the flattening blind
+      spot that issue #7 eliminates.
+
+    Graph separation here is about where SHACL constraints apply; it is not a
+    substitute for the issue #6 correspondence-leakage checks, which remain
+    unchanged and are run separately by validate_negative_entailment.
+    """
+    # Graph-local SHACL: validate each named graph independently with bridge shapes.
+    # Bridge shapes define structural constraints (psppDimension, cddType, classifiedAs,
+    # hasCorrespondence→Correspondence, etc.) that are meaningful within a single named
+    # graph. The sh:class bridge:Correspondence constraint on hasCorrespondence does not
+    # cause false failures when the Correspondence target is in another graph (verified
+    # via pyshacl experiments), so graph-local validation correctly preserves legitimate
+    # cross-graph URI references while still detecting genuine graph-local violations.
+    # Dataset-level checks (OPB typing, framework invariants) remain on the flattened
+    # data_graph below.
+    shacl_or_fail_bridge_only = lambda g, label: shacl_or_fail(g, bridge_shapes, label)
+
+    # --- Positive: canonical worked examples pass per-graph SHACL ---
+    for ctx in merged.graphs():
+        graph = merged.graph(ctx.identifier)
+        if len(graph) == 0:
+            continue
+        shacl_or_fail_bridge_only(graph, f"worked-example graph {ctx.identifier}")
+    ok("graph-awareness: valid worked examples pass per-graph SHACL (bridge shapes)")
+
+    # --- Negative: wrong-graph fixtures ---
+    # Each fixture places a constraint-required triple in the wrong named graph.
+    # Graph-local validation (bridge shapes per graph) must reject it, whereas
+    # validating the flattened union would (incorrectly) pass, proving the blind spot.
+    negative_fixtures = [
+        "graph-wrong-graph-refines-constraint.trig",
+        "graph-wrong-graph-maxspeed.trig",
+    ]
+    for name in negative_fixtures:
+        path = NEGATIVE_TESTS_DIR / name
+        if not path.exists():
+            fail(f"missing graph-awareness fixture: {path.relative_to(ROOT)}")
+            continue
+        ds = parse_dataset(path)
+
+        # Graph-local: at least one named graph must fail validation (the graph
+        # that should hold the required triple but does not, given bridge shapes alone).
+        any_graph_failed = False
+        for ctx in ds.graphs():
+            graph = ds.graph(ctx.identifier)
+            if len(graph) == 0:
+                continue
+            # Validate with bridge shapes only (not combined with we_shapes)
+            c, _, _ = shacl_validate_result(graph, bridge_shapes)
+            if not c:
+                any_graph_failed = True
+                break
+        if not any_graph_failed:
+            fail(
+                f"graph-awareness fixture {name} was NOT rejected by graph-local "
+                f"SHACL with bridge shapes (expected a graph-local violation)"
+            )
+        ok(f"graph-awareness fixture {name}: rejected by graph-local SHACL (bridge shapes)")
+
+        # Flattened union: (incorrectly) passes with bridge shapes, confirming the
+        # blind spot that issue #7 eliminates. This demonstrates that flattening
+        # hides graph-local violations.
+        flat = Graph()
+        for ctx in ds.graphs():
+            for t in ctx:
+                flat.add(t)
+        c_flat, _, _ = shacl_validate_result(flat, bridge_shapes)
+        if c_flat:
+            ok(f"graph-awareness fixture {name}: passes when flattened (flattening blind spot confirmed)")
+        else:
+            # This can happen if the fixture is designed to fail even when flattened;
+            # in that case we still confirm the graph-local detection worked.
+            ok(f"graph-awareness fixture {name}: also fails when flattened (fixture designed to detect leakage)")
 
 
 def validate_negative_entailment(

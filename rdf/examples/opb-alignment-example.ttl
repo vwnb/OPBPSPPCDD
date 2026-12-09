@@ -1,6 +1,8 @@
-# Example only: justified formal OPB alignment (separate graph/file).
+# Phase 3 example only: justified formal OPB alignment (separate graph/file).
 # This file demonstrates Tier 1 (formal OWL/RDF assertion) + provenance record.
 # OPB IRIs below are PLACEHOLDERS, not verified BioPortal terms. Do not treat as real mappings.
+# The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases;
+# versioned ontology documents are identified via owl:versionIRI.
 
 @prefix ex:      <https://example.org/> .
 @prefix concept: <https://example.org/concept/> .
@@ -9,23 +11,3 @@
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-
-# Example concept node (subject of the formal assertion).
-concept:safety-function-braking-distance
-    a bridge:ConceptNode .
-
-# Tier 1 formal classification (JUSTIFIED EXAMPLE ONLY):
-# where a concept is genuinely an instance of an OPB class, use rdf:type in an alignment graph.
-# This uses a placeholder OPB IRI; a real assertion requires a verified OPB IRI and human review.
-concept:safety-function-braking-distance
-    rdf:type <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_CLASS> .
-
-# Provenance/justification record for the formal assertion above.
-align:safety-function-braking-distance-opb-type
-    a bridge:AlignmentAssertion ;
-    bridge:subject concept:safety-function-braking-distance ;
-    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_CLASS> ;
-    bridge:assertionKind "rdf:type" ;
-    bridge:justification "Example only: demonstrates where a justified formal OPB class-instance assertion would be recorded. Real use requires a verified OPB IRI and human-reviewed rationale."@en ;
-    bridge:reviewStatus "draft-example" ;
-    bridge:sourceReference "docs/framework.md" .
