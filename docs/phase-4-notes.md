@@ -46,15 +46,11 @@ SPARQL checks demonstrate:
 - medical query returns hazard->situation->harm traces with initial/residual estimates and controls;
 - cross-example query uses the same bridge-level terms without changing core vocabulary.
 
-## Cleanup proposal (no deletions/rewrites performed)
+## Cleanup record
 
-| Existing file | Recommendation | Rationale | Info-loss/preservation note |
-|---|---|---|---|
-| `docs/worked-example-engineering-system.md` | Retain, reduce later | Human narrative and motivation still useful; semantic data now canonical in `rdf/examples/engineering-system.trig` | Before reduction, preserve ISO wording caution, scenario parameter values, and lookup-result notes (all carried in RDF/Markdown page). |
-| `docs/worked-example-agent-observability.md` | Retain, reduce later | Field-note context and rationale valuable; proposed/observed split is now machine-readable | Before reduction, preserve source URL/status, controlled-variable table, and non-claims (carried in RDF/Markdown page). |
-| `docs/worked-example-medical-bridge.md` | Retain, reduce later | Contains detailed review rationale and verified OPB lookup provenance; RDF carries structured records but not every narrative critique | Do not replace until review findings 1-11 and OPB provenance text are preserved in linked review notes/RDF findings. |
-| `docs/phase-2-notes.md` | Retain | Historical decision record. | N/A. |
-| `docs/phase-3-notes.md` | Retain; append Phase 4 pointer only if needed | Decision record for bridge model. | N/A. |
+- The old long-form worked-example Markdown drafts were removed from `docs/` after their semantic content was audited and represented in canonical RDF datasets and explanatory pages under `docs/worked-examples/`.
+- `docs/phase-2-notes.md` and `docs/phase-3-notes.md` are retained as historical decision records.
+- Remaining hardening/testing work is tracked as GitHub issues (not "next phase" TODOs in docs).
 
 ## Known limits
 

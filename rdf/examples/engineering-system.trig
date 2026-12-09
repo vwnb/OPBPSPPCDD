@@ -11,8 +11,8 @@ eng:metadata {
   eng:dataset a we:WorkedExampleDataset ;
     rdfs:label "Engineering-system worked example dataset"@en ;
     dcterms:title "Engineering-system worked example dataset"@en ;
-    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-engineering-system.md> ;
-    we:sourceUrl "docs/worked-example-engineering-system.md" ;
+    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-examples/engineering-system.md> ;
+    we:sourceUrl "docs/worked-examples/engineering-system.md" ;
     we:epistemicStatus "reviewed-draft-example" ;
     we:nonClaim "No safety, functional-safety, or regulatory-compliance claim is made." ;
     we:nonClaim "No OPB class is invented; OPB lookups with no suitable result are recorded as out-of-scope." ;
@@ -20,7 +20,7 @@ eng:metadata {
 
   eng:sourceDoc a prov:Entity ;
     dcterms:title "Worked Semantic Example: Engineering System"@en ;
-    dcterms:identifier "docs/worked-example-engineering-system.md" .
+    dcterms:identifier "docs/worked-examples/engineering-system.md" .
 }
 
 eng:model {

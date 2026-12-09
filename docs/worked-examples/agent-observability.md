@@ -2,7 +2,7 @@
 
 - Canonical data: `../../rdf/examples/agent-observability.trig`
 - Interchange view: `../../rdf/examples/agent-observability.jsonld`
-- Source narrative: `../worked-example-agent-observability.md`
+- Audit/mapping: `audit.md`
 - Field note source: https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/
 
 ## Preserved epistemic distinctions

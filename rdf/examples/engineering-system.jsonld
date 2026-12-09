@@ -36,24 +36,124 @@
     {
       "@graph": [
         {
-          "@id": "eng:corr_speed_limit",
-          "@type": "bridge:Correspondence",
-          "bridge:correspondenceRelation": {
-            "@id": "bridge:related"
+          "@id": "eng:SpeedLimitingFunction",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:SAFETY_FUNCTION"
           },
-          "bridge:groundingCoverage": {
-            "@id": "bridge:none"
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_speed_limiting_function"
           },
-          "bridge:justification": {
+          "bridge:psppDimension": {
+            "@id": "bridge:process"
+          },
+          "eng:dependsOn": {
+            "@id": "eng:OperatingEnvelope"
+          },
+          "rdfs:label": {
             "@language": "en",
-            "@value": "BioPortal OPB search for 'speed' returned 0 classes; no OPB grounding asserted."
-          },
-          "bridge:reviewStatus": "out-of-scope",
-          "bridge:sourceReference": "BioPortal OPB search 2026-12-05 (recorded in worked example)",
-          "bridge:targetTerm": {
-            "@id": "urn:opb:lookup:engineering-system:speed:no-match"
+            "@value": "Speed limiting function"
           }
         },
+        {
+          "@id": "eng:AutonomousMachine",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:ITEM"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:structure"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Structure/entity in the scenario."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Autonomous machine (vehicle)"
+          }
+        },
+        {
+          "@id": "eng:VisibilityMinimum",
+          "@type": "bridge:ConceptNode",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_visibility_minimum"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Visibility minimum"
+          }
+        },
+        {
+          "@id": "eng:SpeedLimitingRequirement",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "we:SAFETY_REQUIREMENT"
+          },
+          "eng:refinesConstraint": {
+            "@id": "eng:OperatingEnvelope"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "The speed limiting function shall limit vehicle speed to no more than 25 km/h within geofence Z1."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Speed limiting requirement"
+          }
+        },
+        {
+          "@id": "eng:BrakingPerformance",
+          "@type": "bridge:ConceptNode",
+          "bridge:psppDimension": {
+            "@id": "bridge:performance"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Braking performance"
+          }
+        },
+        {
+          "@id": "eng:SpeedLimit",
+          "@type": "bridge:ConceptNode",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_speed_limit"
+          },
+          "bridge:psppDimension": {
+            "@id": "bridge:property"
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Speed limit"
+          }
+        },
+        {
+          "@id": "eng:OperatingEnvelope",
+          "@type": "bridge:ConceptNode",
+          "bridge:cddType": {
+            "@id": "bridge:CONSTRAINT"
+          },
+          "eng:maxSpeedKmh": 25,
+          "eng:minVisibilityM": 100,
+          "eng:requiresCommunicationsAvailable": true,
+          "eng:routeZone": "Z1",
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Constraint artifact; not classified by PSPP in this example because it is an artifact role, not a physical aspect."
+          },
+          "rdfs:label": {
+            "@language": "en",
+            "@value": "Operating envelope"
+          }
+        }
+      ],
+      "@id": "eng:model"
+    },
+    {
+      "@graph": [
         {
           "@id": "eng:corr_visibility_minimum",
           "@type": "bridge:Correspondence",
@@ -93,6 +193,25 @@
           }
         },
         {
+          "@id": "eng:corr_speed_limit",
+          "@type": "bridge:Correspondence",
+          "bridge:correspondenceRelation": {
+            "@id": "bridge:related"
+          },
+          "bridge:groundingCoverage": {
+            "@id": "bridge:none"
+          },
+          "bridge:justification": {
+            "@language": "en",
+            "@value": "BioPortal OPB search for 'speed' returned 0 classes; no OPB grounding asserted."
+          },
+          "bridge:reviewStatus": "out-of-scope",
+          "bridge:sourceReference": "BioPortal OPB search 2026-12-05 (recorded in worked example)",
+          "bridge:targetTerm": {
+            "@id": "urn:opb:lookup:engineering-system:speed:no-match"
+          }
+        },
+        {
           "@id": "eng:corr_operating_envelope_iso17757",
           "@type": "bridge:Correspondence",
           "bridge:correspondenceRelation": {
@@ -116,149 +235,6 @@
     },
     {
       "@graph": [
-        {
-          "@id": "eng:SpeedLimit",
-          "@type": "bridge:ConceptNode",
-          "bridge:hasCorrespondence": {
-            "@id": "eng:corr_speed_limit"
-          },
-          "bridge:psppDimension": {
-            "@id": "bridge:property"
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Speed limit"
-          }
-        },
-        {
-          "@id": "eng:BrakingPerformance",
-          "@type": "bridge:ConceptNode",
-          "bridge:psppDimension": {
-            "@id": "bridge:performance"
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Braking performance"
-          }
-        },
-        {
-          "@id": "eng:VisibilityMinimum",
-          "@type": "bridge:ConceptNode",
-          "bridge:hasCorrespondence": {
-            "@id": "eng:corr_visibility_minimum"
-          },
-          "bridge:psppDimension": {
-            "@id": "bridge:property"
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Visibility minimum"
-          }
-        },
-        {
-          "@id": "eng:SpeedLimitingFunction",
-          "@type": "bridge:ConceptNode",
-          "bridge:cddType": {
-            "@id": "bridge:SAFETY_FUNCTION"
-          },
-          "bridge:hasCorrespondence": {
-            "@id": "eng:corr_speed_limiting_function"
-          },
-          "bridge:psppDimension": {
-            "@id": "bridge:process"
-          },
-          "eng:dependsOn": {
-            "@id": "eng:OperatingEnvelope"
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Speed limiting function"
-          }
-        },
-        {
-          "@id": "eng:OperatingEnvelope",
-          "@type": "bridge:ConceptNode",
-          "bridge:cddType": {
-            "@id": "bridge:CONSTRAINT"
-          },
-          "eng:maxSpeedKmh": 25,
-          "eng:minVisibilityM": 100,
-          "eng:requiresCommunicationsAvailable": true,
-          "eng:routeZone": "Z1",
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Constraint artifact; not classified by PSPP in this example because it is an artifact role, not a physical aspect."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Operating envelope"
-          }
-        },
-        {
-          "@id": "eng:SpeedLimitingRequirement",
-          "@type": "bridge:ConceptNode",
-          "bridge:cddType": {
-            "@id": "we:SAFETY_REQUIREMENT"
-          },
-          "eng:refinesConstraint": {
-            "@id": "eng:OperatingEnvelope"
-          },
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "The speed limiting function shall limit vehicle speed to no more than 25 km/h within geofence Z1."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Speed limiting requirement"
-          }
-        },
-        {
-          "@id": "eng:AutonomousMachine",
-          "@type": "bridge:ConceptNode",
-          "bridge:cddType": {
-            "@id": "we:ITEM"
-          },
-          "bridge:psppDimension": {
-            "@id": "bridge:structure"
-          },
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Structure/entity in the scenario."
-          },
-          "rdfs:label": {
-            "@language": "en",
-            "@value": "Autonomous machine (vehicle)"
-          }
-        }
-      ],
-      "@id": "eng:model"
-    },
-    {
-      "@graph": [
-        {
-          "@id": "eng:OperatingEnvelope",
-          "bridge:hasCorrespondence": {
-            "@id": "eng:corr_operating_envelope_iso17757"
-          }
-        },
-        {
-          "@id": "eng:lookup_motion",
-          "@type": "we:LookupRecord",
-          "prov:used": {
-            "@id": "https://data.bioontology.org/"
-          },
-          "rdfs:comment": {
-            "@language": "en",
-            "@value": "Returned OPB_01245 Solid resistive motion process; definition empty; not clearly applicable."
-          },
-          "we:lookupDate": {
-            "@type": "xsd:date",
-            "@value": "2026-12-05"
-          },
-          "we:queryText": "motion",
-          "we:resultCount": 1,
-          "we:reviewStatus": "recorded"
-        },
         {
           "@id": "eng:lookup_visibility",
           "@type": "we:LookupRecord",
@@ -286,6 +262,30 @@
           "we:queryText": "speed",
           "we:resultCount": 0,
           "we:reviewStatus": "recorded"
+        },
+        {
+          "@id": "eng:lookup_motion",
+          "@type": "we:LookupRecord",
+          "prov:used": {
+            "@id": "https://data.bioontology.org/"
+          },
+          "rdfs:comment": {
+            "@language": "en",
+            "@value": "Returned OPB_01245 Solid resistive motion process; definition empty; not clearly applicable."
+          },
+          "we:lookupDate": {
+            "@type": "xsd:date",
+            "@value": "2026-12-05"
+          },
+          "we:queryText": "motion",
+          "we:resultCount": 1,
+          "we:reviewStatus": "recorded"
+        },
+        {
+          "@id": "eng:OperatingEnvelope",
+          "bridge:hasCorrespondence": {
+            "@id": "eng:corr_operating_envelope_iso17757"
+          }
         }
       ],
       "@id": "eng:provenance"
@@ -293,10 +293,19 @@
     {
       "@graph": [
         {
+          "@id": "eng:sourceDoc",
+          "@type": "prov:Entity",
+          "dcterms:identifier": "docs/worked-examples/engineering-system.md",
+          "dcterms:title": {
+            "@language": "en",
+            "@value": "Worked Semantic Example: Engineering System"
+          }
+        },
+        {
           "@id": "eng:dataset",
           "@type": "we:WorkedExampleDataset",
           "dcterms:source": {
-            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-engineering-system.md"
+            "@id": "https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-examples/engineering-system.md"
           },
           "dcterms:title": {
             "@language": "en",
@@ -314,16 +323,7 @@
             "No safety, functional-safety, or regulatory-compliance claim is made.",
             "No OPB class is invented; OPB lookups with no suitable result are recorded as out-of-scope."
           ],
-          "we:sourceUrl": "docs/worked-example-engineering-system.md"
-        },
-        {
-          "@id": "eng:sourceDoc",
-          "@type": "prov:Entity",
-          "dcterms:identifier": "docs/worked-example-engineering-system.md",
-          "dcterms:title": {
-            "@language": "en",
-            "@value": "Worked Semantic Example: Engineering System"
-          }
+          "we:sourceUrl": "docs/worked-examples/engineering-system.md"
         }
       ],
       "@id": "eng:metadata"

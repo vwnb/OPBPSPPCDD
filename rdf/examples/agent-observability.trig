@@ -11,9 +11,9 @@ ag:metadata {
   ag:dataset a we:WorkedExampleDataset ;
     rdfs:label "Agent constraint observability worked example dataset"@en ;
     dcterms:title "Agent constraint observability worked example dataset"@en ;
-    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-agent-observability.md> ;
+    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-examples/agent-observability.md> ;
     prov:hadPrimarySource <https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/> ;
-    we:sourceUrl "docs/worked-example-agent-observability.md" ;
+    we:sourceUrl "docs/worked-examples/agent-observability.md" ;
     we:epistemicStatus "field-note-research-direction" ;
     we:nonClaim "Not a benchmark claim." ;
     we:nonClaim "Not a certification claim." ;

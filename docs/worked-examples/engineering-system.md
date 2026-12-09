@@ -2,7 +2,7 @@
 
 - Canonical data: `../../rdf/examples/engineering-system.trig` (TriG, named graphs)
 - Interchange view: `../../rdf/examples/engineering-system.jsonld`
-- Source narrative: `../worked-example-engineering-system.md`
+- Audit/mapping: `audit.md`
 - Shared vocab: `../../rdf/worked-example-vocab.ttl`, core bridge `../../rdf/opbpsppcdd-bridge.ttl`
 
 ## What is represented

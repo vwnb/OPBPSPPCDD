@@ -12,7 +12,7 @@ med:metadata {
   med:dataset a we:WorkedExampleDataset ;
     rdfs:label "Medical-device hazard-chain worked example dataset"@en ;
     dcterms:title "Medical-device hazard-chain worked example dataset"@en ;
-    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-example-medical-bridge.md> ;
+    dcterms:source <https://github.com/vwnb/OPBPSPPCDD/blob/main/docs/worked-examples/medical-device.md> ;
     prov:hadPrimarySource med:sourceProject ;
     we:epistemicStatus "reviewed-draft-example" ;
     we:nonClaim "Generic pattern, not a specific device." ;

@@ -2,7 +2,7 @@
 
 - Canonical data: `../../rdf/examples/medical-device.trig`
 - Interchange view: `../../rdf/examples/medical-device.jsonld`
-- Source narrative: `../worked-example-medical-bridge.md`
+- Audit/mapping: `audit.md`
 
 ## Preserved distinctions
 

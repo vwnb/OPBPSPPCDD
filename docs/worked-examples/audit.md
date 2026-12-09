@@ -1,8 +1,8 @@
 # Worked Examples Audit (Phase 4)
 
-Audit of the three existing Markdown worked examples. Purpose: identify semantic content that must be preserved when making RDF datasets canonical.
+Audit of the three worked examples. Purpose: record semantic content preserved in the canonical RDF datasets.
 
-## 1. Engineering-system example (`docs/worked-example-engineering-system.md`)
+## 1. Engineering-system example (`rdf/examples/engineering-system.trig`)
 
 | Item | Kind | Current representation | Canonical mapping | Notes |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Audit of the three existing Markdown worked examples. Purpose: identify semantic
 | Three semantic operations (relation/annotation/correspondence) | explanatory distinction | narrative | represented structurally by using different predicates/records; explained in Markdown | Narrative explanation stays in Markdown. |
 | "No safety/compliance claim" | limitation | narrative | dataset metadata `we:nonClaim` / Markdown | Keep explicit. |
 
-## 2. Agent-observability example (`docs/worked-example-agent-observability.md`)
+## 2. Agent-observability example (`rdf/examples/agent-observability.trig`)
 
 | Item | Kind | Current representation | Canonical mapping | Notes |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Audit of the three existing Markdown worked examples. Purpose: identify semantic
 | Source field note URL/status | source/provenance | header/table | `prov:hadPrimarySource <https://wcgw.world/knowledge-base/opbpsppcdd-constraint-observability/>`; status active field note |  |
 | No benchmark/certification claim | limitation | section | metadata + Markdown |  |
 
-## 3. Medical-device example (`docs/worked-example-medical-bridge.md`)
+## 3. Medical-device example (`rdf/examples/medical-device.trig`)
 
 | Item | Kind | Current representation | Canonical mapping | Notes |
 |---|---|---|---|---|
