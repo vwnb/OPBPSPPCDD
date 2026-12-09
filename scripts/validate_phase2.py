@@ -33,6 +33,10 @@ ALIGNMENT_PROFILE = ROOT / "rdf" / "opbpsppcdd-bridge-alignment-profile.ttl"
 
 BRIDGE = Namespace("https://wcgw.world/ns/bridge#")
 
+# Version IRI for the bridge vocabulary.
+# This is the owl:versionIRI value used in ontology declarations.
+BRIDGE_VERSION = "https://wcgw.world/ns/bridge/1.0.0/"
+
 EXPECTED_EXAMPLE_TRIPLES = {
     (URIRef("https://example.org/concept/hazard-unintended-braking"), RDF.type, BRIDGE.ConceptNode),
     (URIRef("https://example.org/concept/hazard-unintended-braking"), BRIDGE.cddType, BRIDGE.HAZARD),

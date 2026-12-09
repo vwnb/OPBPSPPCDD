@@ -3,6 +3,11 @@
 # This is a small cross-ontological bridge layer. It does NOT redefine OPB, PSPP or CDD,
 # does NOT copy OPB axioms, and does NOT map individual domain concepts to real OPB IRIs.
 # Source ontologies remain authoritative.
+#
+# Version IRI: https://wcgw.world/ns/bridge/1.0.0/
+# This namespace (https://wcgw.world/ns/bridge#) is stable across releases.
+# The version IRI identifies the specific versioned ontology document.
+# Old version IRIs remain accessible for backward compatibility.
 
 @prefix bridge: <https://wcgw.world/ns/bridge#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -13,6 +18,7 @@
 
 <https://wcgw.world/ns/bridge#>
     a owl:Ontology ;
+    owl:versionIRI <https://wcgw.world/ns/bridge/1.0.0/> ;
     rdfs:label "OPBPSPPCDD Bridge Vocabulary"@en ;
     rdfs:comment "An OWL/RDF bridge vocabulary for annotating concept nodes with CDD type, PSPP dimension, and OPB correspondence. It supports three integration tiers: (1) justified formal OPB classification/alignment assertions in a separate alignment graph, (2) qualified semantic correspondence without false equivalence, and (3) WCGW-native engineering relationships that keep their own semantics. It does not redefine OPB, PSPP, or CDD and does not import OPB axioms."@en .
 

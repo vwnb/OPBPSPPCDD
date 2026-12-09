@@ -106,6 +106,10 @@ QUERIES = {
 
 BRIDGE = Namespace("https://wcgw.world/ns/bridge#")
 
+# Version IRI for the bridge vocabulary.
+# This is the owl:versionIRI value used in ontology declarations.
+BRIDGE_VERSION = "https://wcgw.world/ns/bridge/1.0.0/"
+
 WE = Namespace("https://wcgw.world/ns/worked-examples#")
 
 

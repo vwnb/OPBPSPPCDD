@@ -8,6 +8,10 @@
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 
+# The worked-example vocabulary imports the bridge vocabulary.
+# The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases;
+# versioned ontology documents are identified via owl:versionIRI.
+
 <https://wcgw.world/ns/worked-examples>
   a owl:Ontology ;
   rdfs:label "OPBPSPPCDD Worked Example Vocabulary"@en ;

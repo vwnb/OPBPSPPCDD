@@ -1,6 +1,8 @@
 # Phase 3 example only: justified formal OPB alignment (separate graph/file).
 # This file demonstrates Tier 1 (formal OWL/RDF assertion) + provenance record.
 # OPB IRIs below are PLACEHOLDERS, not verified BioPortal terms. Do not treat as real mappings.
+# The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases;
+# versioned ontology documents are identified via owl:versionIRI.
 
 @prefix ex:      <https://example.org/> .
 @prefix concept: <https://example.org/concept/> .

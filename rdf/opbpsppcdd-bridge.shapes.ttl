@@ -1,6 +1,9 @@
 # OPBPSPPCDD Bridge SHACL Shapes (Phase 3)
 # Validation profile for the bridge vocabulary. This enforces structural discipline;
 # it does not encode PSPP ordering/edge-direction rules and does not import OPB.
+#
+# The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases.
+# Versioned ontology documents are identified via owl:versionIRI.
 
 @prefix bridge: <https://wcgw.world/ns/bridge#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
