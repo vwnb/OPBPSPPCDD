@@ -1,0 +1,16 @@
+# OWL reasoning fixture: MALFORMED (unsatisfiable class, no individuals).
+# HazardousConstraint is a subclass of two disjoint classes, so nothing can
+# ever belong to it. The graph is still consistent because no individual is
+# asserted; only the unsatisfiable-class check finds this.
+#
+# Expected: ex:HazardousConstraint reported unsatisfiable (fixture SHOULD fail validation).
+
+@prefix ex:     <https://example.org/owl-fixture/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Hazard a owl:Class .
+ex:Constraint a owl:Class ;
+    owl:disjointWith ex:Hazard .
+ex:HazardousConstraint a owl:Class ;
+    rdfs:subClassOf ex:Hazard , ex:Constraint .
