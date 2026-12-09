@@ -1,0 +1,50 @@
+# Tier 2 negative-entailment fixture: correspondence records covering the
+# correspondenceRelation (exact, broader, narrower, related) and
+# groundingCoverage (full, partial, none) controlled values plus provenance.
+# None of these metadata fields constitutes a formal OWL class assertion.
+#
+# Expected: no OPB class assertion detected (valid Tier 2 correspondence data).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+ex:concept-correspondence-metadata
+    a bridge:ConceptNode ;
+    rdfs:label "Concept with multiple qualified correspondence records"@en ;
+    bridge:hasCorrespondence ex:corr-exact, ex:corr-related, ex:corr-narrower, ex:corr-none .
+
+ex:corr-exact
+    a bridge:Correspondence ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> ;
+    bridge:correspondenceRelation bridge:exact ;
+    bridge:groundingCoverage bridge:full ;
+    bridge:justification "Verified same meaning for the relevant aspect."@en ;
+    bridge:reviewStatus "draft-example"@en ;
+    bridge:sourceReference "docs/framework.md" .
+
+ex:corr-related
+    a bridge:Correspondence ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROPERTY_TERM> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:partial ;
+    bridge:justification "Related term, not equivalent or subsumed in a verified way."@en ;
+    bridge:reviewStatus "draft-example"@en ;
+    bridge:sourceReference "docs/framework.md" .
+
+ex:corr-narrower
+    a bridge:Correspondence ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM> ;
+    bridge:correspondenceRelation bridge:narrower ;
+    bridge:groundingCoverage bridge:partial .
+
+ex:corr-none
+    a bridge:Correspondence ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> ;
+    bridge:correspondenceRelation bridge:related ;
+    bridge:groundingCoverage bridge:none ;
+    bridge:justification "No suitable OPB grounding; recorded as out of scope."@en ;
+    bridge:reviewStatus "out-of-scope"@en ;
+    bridge:sourceReference "BioPortal OPB search 2026-12-05" .

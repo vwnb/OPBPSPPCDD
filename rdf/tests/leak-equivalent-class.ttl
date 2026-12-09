@@ -1,0 +1,17 @@
+# Tier 2 negative-entailment fixture: MALFORMED.
+# A correspondence record is accidentally converted into an
+# owl:equivalentClass assertion to an OPB term IRI.
+# A correspondence must not establish OWL class equivalence.
+#
+# Expected: owl:equivalentClass assertion to OPB class detected (fixture SHOULD fail validation).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:leaky-concept-equivalent-class
+    a bridge:ConceptNode ;
+    rdfs:label "Malformed: correspondence promoted to owl:equivalentClass"@en ;
+    owl:equivalentClass <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> .

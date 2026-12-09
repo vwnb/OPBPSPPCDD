@@ -11,9 +11,10 @@ Checks:
 - named-graph boundaries and negative OPB leakage checks pass
 
 Usage:
-  python3 scripts/validate.py            # run all checks
+  python3 scripts/validate.py            # run all checks (bridge + examples + negative entailment)
   python3 scripts/validate.py --bridge   # bridge/core checks only
   python3 scripts/validate.py --examples # worked-example checks only
+  python3 scripts/validate.py --negative # negative entailment / Tier 2 leakage checks only
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ import sys
 from pathlib import Path
 
 from pyshacl import validate as shacl_validate
-from rdflib import Dataset, Graph, Namespace, RDF, URIRef
+from rdflib import Dataset, Graph, Namespace, OWL, RDF, RDFS, URIRef
 from rdflib.compare import isomorphic, to_isomorphic
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,22 @@ QUERIES = {
 
 BRIDGE = Namespace("https://wcgw.world/ns/bridge#")
 WE = Namespace("https://wcgw.world/ns/worked-examples#")
+
+# IRIs that denote OPB terms (real BioPortal pattern and the placeholder
+# pattern used by this repository's examples). An OPB IRI must never appear
+# as the class of a formal OWL/RDF class assertion in Tier 2 data.
+OPB_IRI_PREFIXES = (
+    "http://purl.obolibrary.org/obo/OPB_",
+    "https://example.org/placeholder/opb/",
+)
+
+# Formal OWL/RDF class-assignment predicates whose object (or subject, for
+# subClassOf) must not be an OPB class in Tier 2 correspondence data.
+FORBIDDEN_CLASS_PREDICATES = (RDF.type, RDFS.subClassOf, OWL.equivalentClass)
+
+# Directory holding small isolated adversarial fixtures for negative entailment
+# and Tier 2 leakage regression testing (see issue #6).
+NEGATIVE_TESTS_DIR = ROOT / "rdf/tests"
 
 EXPECTED_EXAMPLE_TRIPLES = {
     (URIRef("https://example.org/concept/hazard-unintended-braking"), RDF.type, BRIDGE.ConceptNode),
@@ -83,6 +100,48 @@ def fail(msg: str) -> None:
 
 def ok(msg: str) -> None:
     print(f"OK: {msg}")
+
+
+def is_opb_iri(term) -> bool:
+    """True when an RDF term is an OPB term IRI (real or placeholder pattern)."""
+    return isinstance(term, URIRef) and any(
+        str(term).startswith(prefix) for prefix in OPB_IRI_PREFIXES
+    )
+
+
+def find_opb_class_assertions(graph) -> list[tuple]:
+    """Return triples in *graph* that assert a formal OWL/RDF class relationship
+    to an OPB class.
+
+    These are the Tier 2 leakage patterns that must be absent:
+    - rdf:type  with an OPB class as object   (class membership)
+    - rdfs:subClassOf with an OPB class as object or subject (subclassing)
+    - owl:equivalentClass with an OPB class on either side (equivalence)
+
+    Only the actual RDF terms/graph structure are inspected; no serialized
+    text matching is used.
+    """
+    findings: list[tuple] = []
+    for s, p, o in graph:
+        if p == RDF.type:
+            if is_opb_iri(o):
+                findings.append((s, p, o))
+        elif p == RDFS.subClassOf:
+            if is_opb_iri(o):
+                findings.append((s, p, o))
+            if is_opb_iri(s):
+                findings.append((s, p, o))
+        elif p == OWL.equivalentClass:
+            if is_opb_iri(o) or is_opb_iri(s):
+                findings.append((s, p, o))
+    return findings
+
+
+def _graph_from_triples(triples) -> Graph:
+    g = Graph()
+    for t in triples:
+        g.add(t)
+    return g
 
 
 def parse_graph(path: Path, fmt: str) -> Graph:
@@ -228,7 +287,7 @@ def validate_bridge() -> tuple[Graph, Graph]:
     return vocab, shapes
 
 
-def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> None:
+def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> tuple[Dataset, Graph]:
     check_files_exist([WE_VOCAB, WE_SHAPES, *EXAMPLE_DATASETS, *QUERIES.values()])
     we_vocab = parse_graph(WE_VOCAB, "turtle")
     we_shapes = parse_graph(WE_SHAPES, "turtle")
@@ -331,24 +390,193 @@ def validate_worked_examples(vocab: Graph, bridge_shapes: Graph) -> None:
         fail(f"correspondence leaked into rdf:type assertion: {bad[0]}")
     ok("no OPB typing/Tier 1 leakage in worked examples")
 
+    return merged, data_graph
+
+
+def validate_negative_entailment(
+    vocab: Graph | None = None,
+    merged: Dataset | None = None,
+    data_graph: Graph | None = None,
+) -> None:
+    """Negative entailment and Tier 2 leakage checks (issue #6).
+
+    Central invariant: a Tier 2 correspondence between a WCGW/bridge concept
+    and an OPB term does not, by itself, establish OWL class membership,
+    subclassing, equivalence, or any other formal ontological assertion.
+
+    The checks cover:
+    A. Direct graph assertions  - Tier 2 data contains no forbidden OPB
+       rdf:type / rdfs:subClassOf / owl:equivalentClass assertions.
+    B. Entailment leakage       - an OWL RL closure over Tier 2 data (the Tier
+       1 alignment graph is deliberately excluded) infers no OPB class
+       assertions. Asserted vs inferred triples are reported separately.
+    C. Adversarial fixtures     - isolated valid Tier 2 fixtures must pass,
+       while deliberately malformed leakage fixtures must be detected.
+    D. Tier 1 preservation      - explicit justified AlignmentAssertion
+       typing remains permitted in its designated artifact.
+
+    Named-graph boundaries are respected: correspondence data living in a
+    correspondence graph is never interpreted as an assertion in the model
+    graph, and each named graph is checked independently.
+    """
+    # --- Reuse already-parsed artifacts where available, parse the rest ---
+    if vocab is None:
+        vocab = parse_graph(BRIDGE_TTL, "turtle")
+    examples = parse_graph(CONCEPT_EXAMPLES, "json-ld")
+    alignment = parse_graph(ALIGNMENT_EXAMPLE, "turtle")
+    if merged is None:
+        merged = Dataset()
+        for ex in EXAMPLE_DATASETS:
+            ds = parse_dataset(ex)
+            for ctx in ds.graphs():
+                for t in ctx:
+                    merged.graph(ctx.identifier).add(t)
+    if data_graph is None:
+        data_graph = Graph()
+        for g in (vocab,):
+            for t in g:
+                data_graph.add(t)
+        for ctx in merged.graphs():
+            for t in ctx:
+                data_graph.add(t)
+
+    # --- A. Direct graph assertions: Tier 2 data has no OPB class assertions ---
+    findings = find_opb_class_assertions(examples)
+    if findings:
+        fail(f"direct OPB class assertion in Tier 2 concept examples: {findings}")
+    ok("no direct OPB class assertions in Tier 2 concept examples")
+
+    for ctx in merged.graphs():
+        graph_findings = find_opb_class_assertions(merged.graph(ctx.identifier))
+        if graph_findings:
+            fail(
+                f"direct OPB class assertion in worked-example graph {ctx.identifier}: "
+                f"{graph_findings}"
+            )
+    ok("no direct OPB class assertions in worked-example named graphs (graph boundaries respected)")
+
+    findings = find_opb_class_assertions(data_graph)
+    if findings:
+        fail(f"direct OPB class assertion in flat worked-example data: {findings}")
+    ok("no direct OPB class assertions in flat worked-example data")
+
+    # --- B. Entailment leakage: OWL RL over Tier 2 data only (Tier 1 excluded) ---
+    try:
+        from owlrl import DeductiveClosure, OWLRL_Semantics
+    except ImportError:  # pragma: no cover - owlrl is a repo dependency
+        fail("owlrl is not installed; cannot run OWL RL entailment leakage check")
+        return
+
+    # Build the entailment input from bridge vocabulary + Tier 2 data. The Tier 1
+    # alignment example is deliberately NOT included: it contains an explicit,
+    # justified OPB rdf:type assertion, and including it would trivially produce
+    # an OPB class assertion that is asserted, not inferred from correspondence.
+    entail_graph = Graph()
+    for t in vocab:
+        entail_graph.add(t)
+    for t in examples:
+        entail_graph.add(t)
+    for ctx in merged.graphs():
+        for t in ctx:
+            entail_graph.add(t)
+
+    asserted = set(entail_graph)
+    asserted_count = len(asserted)
+    DeductiveClosure(OWLRL_Semantics).expand(entail_graph)
+    inferred_triples = set(entail_graph) - asserted
+    inferred_findings = find_opb_class_assertions(_graph_from_triples(inferred_triples))
+
+    if inferred_findings:
+        fail(
+            f"OWL RL entailment leaked OPB class assertions from Tier 2 correspondence data: "
+            f"{inferred_findings}"
+        )
+    ok(
+        f"no OWL RL inferred OPB class assertions (entailment leakage absent; "
+        f"asserted={asserted_count}, inferred={len(inferred_triples)})"
+    )
+
+    # --- C. Adversarial fixtures ---
+    should_pass = [
+        "t2-classified-as-only.ttl",
+        "t2-correspondence-record.ttl",
+        "t2-correspondence-metadata.ttl",
+    ]
+    should_detect = [
+        "leak-rdf-type.ttl",
+        "leak-equivalent-class.ttl",
+        "leak-subclass-of.ttl",
+    ]
+
+    for name in should_pass:
+        path = NEGATIVE_TESTS_DIR / name
+        if not path.exists():
+            fail(f"missing Tier 2 fixture: {path.relative_to(ROOT)}")
+            continue
+        fixture = parse_graph(path, "turtle")
+        findings = find_opb_class_assertions(fixture)
+        if findings:
+            fail(f"valid Tier 2 fixture {name} flagged as leakage: {findings}")
+        ok(f"valid Tier 2 fixture {name}: no leakage detected")
+
+    for name in should_detect:
+        path = NEGATIVE_TESTS_DIR / name
+        if not path.exists():
+            fail(f"missing leakage fixture: {path.relative_to(ROOT)}")
+            continue
+        fixture = parse_graph(path, "turtle")
+        findings = find_opb_class_assertions(fixture)
+        if not findings:
+            fail(
+                f"malformed leakage fixture {name} was NOT detected "
+                f"(expected a forbidden OPB class assertion)"
+            )
+        ok(f"malformed leakage fixture {name}: leakage detected ({len(findings)} assertion(s))")
+
+    # --- D. Tier 1 preservation: explicit justified alignment assertions remain permitted ---
+    tier1_typing = [
+        (s, p, o)
+        for s, p, o in alignment.triples((None, RDF.type, None))
+        if is_opb_iri(o)
+    ]
+    if not tier1_typing:
+        fail("alignment example missing explicit OPB rdf:type assertion (Tier 1)")
+    if not list(alignment.triples((None, RDF.type, BRIDGE.AlignmentAssertion))):
+        fail("alignment example missing AlignmentAssertion record")
+    if not list(alignment.triples((None, BRIDGE.justification, None))):
+        fail("alignment example missing justification")
+    ok(
+        f"Tier 1 explicit justified alignment assertions remain permitted "
+        f"({len(tier1_typing)} OPB rdf:type assertion(s) in alignment graph)"
+    )
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate OPBPSPPCDD RDF/SHACL artifacts.")
     parser.add_argument("--bridge", action="store_true", help="run bridge/core checks only")
     parser.add_argument("--examples", action="store_true", help="run worked-example checks only")
+    parser.add_argument(
+        "--negative",
+        action="store_true",
+        help="run negative entailment/Tier 2 leakage checks only",
+    )
     args = parser.parse_args()
     run_bridge = args.bridge or not args.examples
     run_examples = args.examples or not args.bridge
+    run_negative = args.negative or run_examples
 
     try:
         vocab, shapes = (None, None)
+        merged, data_graph = (None, None)
         if run_bridge:
             vocab, shapes = validate_bridge()
         if run_examples:
             if vocab is None or shapes is None:
                 vocab = parse_graph(BRIDGE_TTL, "turtle")
                 shapes = parse_graph(BRIDGE_SHAPES, "turtle")
-            validate_worked_examples(vocab, shapes)
+            merged, data_graph = validate_worked_examples(vocab, shapes)
+        if run_negative:
+            validate_negative_entailment(vocab, merged, data_graph)
     except ValidationFailure as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 1
