@@ -9,12 +9,14 @@ Checks:
 - SHACL validates bridge/alignment/examples and worked-example datasets
 - SPARQL checks verify key semantic distinctions
 - named-graph boundaries and negative OPB leakage checks pass
+- OWL RL consistency and unsatisfiable-class checks pass (see owl_checks.py)
 
 Usage:
   python3 scripts/validate.py            # run all checks (bridge + examples + negative entailment)
   python3 scripts/validate.py --bridge   # bridge/core checks only
   python3 scripts/validate.py --examples # worked-example checks only
   python3 scripts/validate.py --negative # negative entailment / Tier 2 leakage checks only
+  python3 scripts/validate.py --owl      # OWL consistency / unsatisfiable-class checks only
 """
 
 from __future__ import annotations
@@ -27,6 +29,8 @@ from pathlib import Path
 from pyshacl import validate as shacl_validate
 from rdflib import Dataset, Graph, Namespace, OWL, RDF, RDFS, URIRef
 from rdflib.compare import isomorphic, to_isomorphic
+
+import owl_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 BRIDGE_TTL = ROOT / "rdf/opbpsppcdd-bridge.ttl"
@@ -68,6 +72,9 @@ FORBIDDEN_CLASS_PREDICATES = (RDF.type, RDFS.subClassOf, OWL.equivalentClass)
 # Directory holding small isolated adversarial fixtures for negative entailment
 # and Tier 2 leakage regression testing (see issue #6).
 NEGATIVE_TESTS_DIR = ROOT / "rdf/tests"
+
+# Small fixtures for the OWL consistency / unsatisfiable-class checks (issue #5).
+OWL_TESTS_DIR = ROOT / "rdf/tests/owl"
 
 EXPECTED_EXAMPLE_TRIPLES = {
     (URIRef("https://example.org/concept/hazard-unintended-braking"), RDF.type, BRIDGE.ConceptNode),
@@ -551,6 +558,101 @@ def validate_negative_entailment(
     )
 
 
+def validate_owl(vocab: Graph | None = None, merged: Dataset | None = None) -> None:
+    """OWL consistency and unsatisfiable-class checks (issue #5).
+
+    A. Vocabularies (bridge alone, bridge + worked-example vocab, bridge +
+       alignment profile) are consistent and have no unsatisfiable named class.
+    B. Data with its vocabularies is consistent and has no unsatisfiable named
+       class (data may declare classes too): Tier 2 concept examples, the
+       Tier 1 alignment example, and the worked-example datasets. OWL
+       reasoning runs over the union of a dataset's named graphs on purpose:
+       an inconsistency anywhere in the knowledge base matters, whatever graph
+       it is recorded in (graph boundaries are SHACL's job).
+    C. Fixtures in rdf/tests/owl give the expected result, with an
+       explanation of the expected size, so a reasoner or explainer that
+       silently stops working fails validation.
+
+    Tool choice and limits (OWL 2 RL via owlrl) are documented in owl_checks.py.
+    """
+    if vocab is None:
+        vocab = parse_graph(BRIDGE_TTL, "turtle")
+    we_vocab = parse_graph(WE_VOCAB, "turtle")
+    profile = parse_graph(ALIGNMENT_PROFILE, "turtle")
+    examples = parse_graph(CONCEPT_EXAMPLES, "json-ld")
+    alignment = parse_graph(ALIGNMENT_EXAMPLE, "turtle")
+    if merged is None:
+        merged = Dataset()
+        for ex in EXAMPLE_DATASETS:
+            ds = parse_dataset(ex)
+            for ctx in ds.graphs():
+                for t in ctx:
+                    merged.graph(ctx.identifier).add(t)
+
+    def check_all(graphs: list[tuple[str, Graph]], what: str) -> None:
+        problems = []
+        classes = 0
+        for label, graph in graphs:
+            problems += owl_checks.check_graph(graph, label)
+            classes += len(owl_checks.named_classes(graph))
+        if problems:
+            fail("OWL check failed:\n" + "\n".join(p.describe() for p in problems))
+        ok(f"{what}: consistent, no unsatisfiable classes ({classes} class probes)")
+
+    copy = owl_checks.copy_graph
+    # --- A. Vocabularies ---
+    check_all(
+        [
+            ("bridge vocabulary", copy(vocab)),
+            ("bridge + worked-example vocabulary", copy(vocab, we_vocab)),
+            ("bridge + alignment profile", copy(vocab, profile)),
+        ],
+        "OWL RL vocabularies",
+    )
+    # --- B. Data with its vocabularies ---
+    check_all(
+        [
+            ("Tier 2 concept examples", copy(vocab, examples)),
+            ("Tier 1 alignment example", copy(vocab, alignment)),
+            (
+                "worked-example datasets (union of named graphs)",
+                copy(vocab, we_vocab, *merged.graphs()),
+            ),
+        ],
+        "OWL RL data",
+    )
+
+    # --- C. Fixtures: (file, expected problem, expected explanation size) ---
+    fixtures = [
+        ("owl-consistent.ttl", None, 0),
+        ("owl-inconsistent-disjoint.ttl", "inconsistent", 4),
+        ("owl-inconsistent-pspp.ttl", "inconsistent", 5),
+        ("owl-inconsistent-literal.ttl", "inconsistent", 1),
+        ("owl-unsatisfiable-class.ttl", "unsatisfiable", 3),
+        ("owl-unsatisfiable-hasvalue.ttl", "unsatisfiable", 9),
+    ]
+    for name, expected, axioms in fixtures:
+        path = OWL_TESTS_DIR / name
+        if not path.exists():
+            fail(f"missing OWL fixture: {path.relative_to(ROOT)}")
+        problems = owl_checks.check_graph(copy(vocab, parse_graph(path, "turtle")), name)
+        found = None
+        if problems:
+            found = "unsatisfiable" if "unsatisfiable" in problems[0].label else "inconsistent"
+        detail = "\n".join(p.describe() for p in problems)
+        if found != expected:
+            fail(
+                f"OWL fixture {name}: expected {expected or 'no problem'}, "
+                f"got {found or 'no problem'}\n{detail}".rstrip()
+            )
+        if expected and (len(problems) != 1 or len(problems[0].responsible) != axioms):
+            fail(
+                f"OWL fixture {name}: expected one problem explained by {axioms} "
+                f"axiom(s)\n{detail}"
+            )
+        ok(f"OWL fixture {name}: {found or 'no problem'} as expected")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate OPBPSPPCDD RDF/SHACL artifacts.")
     parser.add_argument("--bridge", action="store_true", help="run bridge/core checks only")
@@ -560,10 +662,17 @@ def main() -> int:
         action="store_true",
         help="run negative entailment/Tier 2 leakage checks only",
     )
+    parser.add_argument(
+        "--owl",
+        action="store_true",
+        help="run OWL consistency/unsatisfiable-class checks only",
+    )
     args = parser.parse_args()
-    run_bridge = args.bridge or not args.examples
-    run_examples = args.examples or not args.bridge
-    run_negative = args.negative or run_examples
+    only_owl = args.owl and not (args.bridge or args.examples or args.negative)
+    run_bridge = not only_owl and (args.bridge or not args.examples)
+    run_examples = not only_owl and (args.examples or not args.bridge)
+    run_negative = not only_owl and (args.negative or run_examples)
+    run_owl = args.owl or not (args.bridge or args.examples or args.negative)
 
     try:
         vocab, shapes = (None, None)
@@ -577,6 +686,8 @@ def main() -> int:
             merged, data_graph = validate_worked_examples(vocab, shapes)
         if run_negative:
             validate_negative_entailment(vocab, merged, data_graph)
+        if run_owl:
+            validate_owl(vocab, merged)
     except ValidationFailure as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 1

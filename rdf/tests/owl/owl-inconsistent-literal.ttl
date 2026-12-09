@@ -1,0 +1,11 @@
+# OWL reasoning fixture: MALFORMED (ill-typed literal).
+# "twelve" is not a valid xsd:integer, which makes the graph inconsistent in
+# OWL 2 RL. The reasoner names only the literal's text, so this guards that
+# the report still points at the triple holding it.
+#
+# Expected: inconsistency detected (fixture SHOULD fail validation).
+
+@prefix ex:     <https://example.org/owl-fixture/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+ex:some-node ex:count "twelve"^^xsd:integer .

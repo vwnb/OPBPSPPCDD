@@ -1,0 +1,20 @@
+# OWL reasoning fixture: VALID.
+# A small, coherent class hierarchy and a concept node with exactly one PSPP
+# dimension. Checked together with the bridge vocabulary.
+#
+# Expected: consistent, no unsatisfiable classes (fixture SHOULD pass).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/owl-fixture/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Hazard a owl:Class .
+ex:Constraint a owl:Class ;
+    owl:disjointWith ex:Hazard .
+ex:SpeedConstraint a owl:Class ;
+    rdfs:subClassOf ex:Constraint .
+
+ex:max-speed
+    a bridge:ConceptNode, ex:SpeedConstraint ;
+    bridge:psppDimension bridge:property .

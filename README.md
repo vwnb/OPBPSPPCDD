@@ -45,7 +45,8 @@ It has no versioned/published namespace or permanent ontology identifiers (the b
 - `rdf/examples/opb-alignment-example.ttl` — Tier 1 formal alignment example (separate graph; placeholder OPB IRI)
 - `rdf/examples/*.trig` + `*.jsonld` — canonical worked-example datasets (engineering, agent observability, medical device)
 - `rdf/worked-example-vocab.ttl`, `rdf/worked-example-shapes.ttl`, `rdf/queries/*.rq` — worked-example vocab/shapes/queries
-- `scripts/validate.py` — parse/context/SHACL/query/named-graph/leakage validation (`python3 scripts/validate.py`)
+- `scripts/validate.py` — parse/context/SHACL/query/named-graph/leakage/OWL validation (`python3 scripts/validate.py`; requires `rdflib`, `pyshacl`, `owlrl`)
+- `scripts/owl_checks.py` — OWL 2 RL consistency and unsatisfiable-class checks with minimal-axiom explanations (`python3 scripts/validate.py --owl`; tool choice and limits in the module docstring); fixtures in `rdf/tests/owl/`
 
 ## Open work
 
