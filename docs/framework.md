@@ -1,8 +1,8 @@
 # OPBPSPPCDD — Conceptual Framework
 
-**Phase One draft — for review, not for publication.** This document defines OPBPSPPCDD as a conceptual framework in its own right. It is a reviewable specification, not a released ontology, not a formal ontology serialization (RDF/OWL), and not a description of any particular implementation's database schema.
+**Working draft for review (not a released ontology, not a safety/compliance certification).** This document defines OPBPSPPCDD as a conceptual framework. The repository also contains draft RDF/OWL/JSON-LD/SHACL bridge artifacts and canonical worked-example datasets (`rdf/`, `scripts/`), but it is still not a released ontology, not a published/versioned namespace, and not a description of any particular implementation's database schema.
 
-Status: preliminary. No normative claims about ISO 17757:2019 are verified against the published standard text; such claims remain flagged throughout this document.
+Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged for verification.
 
 ## 1. Problem it addresses
 
@@ -18,8 +18,6 @@ OPBPSPPCDD addresses these gaps by integrating three components — OPB, PSPP an
 
 ## 2. What the framework consists of
 
-The framework consists of the following layers, each a separate reviewable document:
-
 | Layer | Document | Contents |
 |---|---|---|
 | Framework definition | `docs/framework.md` (this document) | Problem, components, relationships among components, non-claims |
@@ -28,10 +26,8 @@ The framework consists of the following layers, each a separate reviewable docum
 | Relationships | `docs/relationships.md` | Five distinct relationship classes and rules against conflation |
 | Design principles | `docs/design-principles.md` | Proposed and established principles, each labelled by status |
 | Scope and limitations | `docs/scope-and-limitations.md` | What the framework addresses and does not; six explicit distinctions |
-| Case studies | `case-studies/` | Openly publishable examples only; see `docs/case-study-recommendation.md` |
-| Worked example (engineering system) | `docs/worked-example-engineering-system.md` | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
-| Worked example (agent observability) | `docs/worked-example-agent-observability.md` | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
-| Worked example (medical device) | `docs/worked-example-medical-bridge.md` | ISO 14971 hazard/hazardous-situation/harm chain: PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence with an exact permutation test of the OPB×PSPP table |
+| Case studies | `case-studies/` (recommendation doc) | Openly publishable examples only; see `docs/case-study-recommendation.md` |
+| RDF/validation artifacts | `rdf/`, `scripts/validate.py` | Draft Turtle/JSON-LD/TriG/SHACL artifacts and a validation script (not a released ontology) |
 
 ## 3. The components: OPB, PSPP, CDD
 
@@ -85,10 +81,9 @@ Conceptually, treatment of any graph concept proceeds as follows:
 - It does **not** certify or attest safety, functional safety, or regulatory compliance.
 - It is **not** a description of WCGW's database schema or implementation. WCGW is an implementation and research context, not the authority defining the framework.
 - It does **not** assert semantic equivalence between OPB classes and ISO 17757 concepts based on shared terminology alone.
-- It does **not** provide complete OPB term coverage, an OWL/RDF ontology, SHACL shapes, or SPARQL queries (Phase Two/Three matters).
+- It does **not** provide a released/published ontology namespace, production SPARQL/SHACL deployment profiles, or complete verified OPB term coverage. Draft OWL/RDF/JSON-LD/SHACL/TriG bridge and worked-example artifacts exist for review, but they use placeholder IRIs and contain no real OPB class typing assertions.
 - It does **not** prove that any operating envelope is complete for any site.
 
-## 6. Status
+## 6. Project state
 
-Phase One conceptual draft. Awaiting human review and approval before any publication. Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]" throughout the Phase One documents.
-
+The repository is in a working draft state: core docs, draft bridge artifacts, canonical worked-example datasets, and a validation script are present. Remaining gaps and hardening work are tracked as GitHub issues.

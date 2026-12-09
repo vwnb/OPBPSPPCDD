@@ -5,115 +5,11 @@
 # The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases.
 # Versioned ontology documents are identified via owl:versionIRI.
 
+# The bridge namespace (https://wcgw.world/ns/bridge#) is stable across releases.
+# Versioned ontology documents are identified via owl:versionIRI.
+
 @prefix bridge: <https://wcgw.world/ns/bridge#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-
-bridge:ConceptNodeShape a sh:NodeShape ;
-    sh:targetClass bridge:ConceptNode ;
-    sh:name "Concept node shape"@en ;
-    sh:property [
-        sh:path bridge:psppDimension ;
-        sh:maxCount 1 ;
-        sh:class bridge:PSPPDimension ;
-        sh:in ( bridge:process bridge:structure bridge:property bridge:performance ) ;
-        sh:message "A concept node may have at most one PSPP dimension, and it must be one of the four defined PSPP dimensions."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:cddType ;
-        sh:class bridge:CDDConceptType ;
-        sh:message "A cddType value must be a CDDConceptType."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:classifiedAs ;
-        sh:nodeKind sh:IRI ;
-        sh:message "classifiedAs must point to an external IRI (OPB term pointer), never a literal."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:hasCorrespondence ;
-        sh:class bridge:Correspondence ;
-        sh:message "hasCorrespondence must point to a Correspondence record."@en ;
-    ] .
-
-bridge:CorrespondenceShape a sh:NodeShape ;
-    sh:targetClass bridge:Correspondence ;
-    sh:name "Correspondence shape"@en ;
-    sh:property [
-        sh:path bridge:targetTerm ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "A correspondence must have exactly one external targetTerm IRI."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:correspondenceRelation ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( bridge:exact bridge:broader bridge:narrower bridge:related ) ;
-        sh:message "A correspondence must have exactly one directional correspondence relation."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:groundingCoverage ;
-        sh:maxCount 1 ;
-        sh:in ( bridge:full bridge:partial bridge:none ) ;
-        sh:message "If present, groundingCoverage must be one of full, partial, or none."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:justification ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "justification should be a human-readable string."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:reviewStatus ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "reviewStatus should be a string."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:sourceReference ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "sourceReference should be a string."@en ;
-    ] .
-
-bridge:AlignmentAssertionShape a sh:NodeShape ;
-    sh:targetClass bridge:AlignmentAssertion ;
-    sh:name "Alignment assertion shape"@en ;
-    sh:property [
-        sh:path bridge:subject ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "An alignment assertion record must name exactly one subject."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:targetTerm ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "An alignment assertion record must name exactly one external targetTerm IRI."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:assertionKind ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "An alignment assertion record must declare the formal assertion kind."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:justification ;
-        sh:minCount 1 ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "An alignment assertion record must include a human-reviewable justification."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:reviewStatus ;
-        sh:minCount 1 ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "An alignment assertion record must include a review status."@en ;
-    ] ;
-    sh:property [
-        sh:path bridge:sourceReference ;
-        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
-        sh:message "sourceReference should be a string."@en ;
-    ] .

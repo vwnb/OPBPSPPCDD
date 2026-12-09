@@ -1,6 +1,5 @@
 PREFIX bridge: <https://wcgw.world/ns/bridge#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?g (COUNT(?node) AS ?conceptNodes) (COUNT(?corr) AS ?correspondences)
 WHERE {
   {

@@ -1,4 +1,4 @@
-# OPBPSPPCDD Bridge Vocabulary (Phase 3)
+# OPBPSPPCDD Bridge Vocabulary (draft)
 # Source of truth: Turtle. Base namespace (change in one place): https://wcgw.world/ns/bridge#
 # This is a small cross-ontological bridge layer. It does NOT redefine OPB, PSPP or CDD,
 # does NOT copy OPB axioms, and does NOT map individual domain concepts to real OPB IRIs.
@@ -157,7 +157,7 @@ bridge:performance a owl:NamedIndividual, bridge:PSPPDimension ;
     owl:distinctMembers ( bridge:process bridge:structure bridge:property bridge:performance ) .
 
 #################################################################
-# Correspondence controlled values (Phase 1 axes A/B)
+# Correspondence controlled values (axes A/B)
 #################################################################
 
 bridge:exact a owl:NamedIndividual, bridge:CorrespondenceRelation ;

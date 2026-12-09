@@ -1,0 +1,13 @@
+# OWL reasoning fixture: MALFORMED (inconsistent with the bridge vocabulary).
+# bridge:psppDimension is functional and the four PSPP values are declared
+# owl:AllDifferent, so a concept node with two PSPP dimensions forces two
+# different individuals to be the same.
+#
+# Expected: inconsistency detected (fixture SHOULD fail validation).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/owl-fixture/> .
+
+ex:two-dimension-node
+    a bridge:ConceptNode ;
+    bridge:psppDimension bridge:process , bridge:structure .

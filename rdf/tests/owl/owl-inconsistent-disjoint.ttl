@@ -1,0 +1,17 @@
+# OWL reasoning fixture: MALFORMED (inconsistent ABox).
+# Hazard and Constraint are declared disjoint, yet one individual is typed as
+# both (directly and through a subclass).
+#
+# Expected: inconsistency detected (fixture SHOULD fail validation).
+
+@prefix ex:     <https://example.org/owl-fixture/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Hazard a owl:Class .
+ex:Constraint a owl:Class ;
+    owl:disjointWith ex:Hazard .
+ex:SpeedConstraint a owl:Class ;
+    rdfs:subClassOf ex:Constraint .
+
+ex:confused-node a ex:Hazard, ex:SpeedConstraint .

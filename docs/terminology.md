@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Terminology
 
-**Phase One draft — for review, not for publication.** Defines and distinguishes the core terms of OPBPSPPCDD. Each entry carries a source status and flags ambiguities or unresolved definitions. Unresolved items are deliberately left open; they require human agreement before Phase Two.
+**Phase One draft — for review, not for publication.** Defines and distinguishes the core terms of OPBPSPPCDD. Each entry carries a source status and flags ambiguities or unresolved definitions. Unresolved items are deliberately left open unless a later phase records an explicit design decision (noted below).
 
 ## Status labels used in this document
 
@@ -14,7 +14,7 @@
 | Term | Working definition | Source status | Ambiguities / unresolved |
 |---|---|---|---|
 | **OPB** | The Ontology of Physics for Biology (BioPortal ontology ID `OPB`): an ontology of physics/biophysics-leaning terms accessed via the NCBO BioPortal REST API; OPB term IRIs are attached to graph concepts/relations as `opbTerm` metadata. | [Sourced] OPB role, BioPortal access and API key requirement from WCGW docs/code | Which OPB classes suit which engineering concepts; no OPB classes enumerated anywhere in the framework; specific IRIs must be verified live via BioPortal |
-| **PSPP** | A four-dimension classification scheme (PROCESS, STRUCTURE, PROPERTY, PERFORMANCE) applied to concepts as a classification field. | [Sourced] Prisma `Concept.psppDimension` enum; [Proposed] framework-level gloss | Whether PSPP may classify relations (code supports `Relation.opbTerm` but PSPP-on-relations is not settled) |
+| **PSPP** | A four-dimension classification scheme (PROCESS, STRUCTURE, PROPERTY, PERFORMANCE) applied to concepts as a classification field. | [Sourced] Prisma `Concept.psppDimension` enum; [Proposed] framework-level gloss | Whether PSPP may classify relations (code supports `Relation.opbTerm` but PSPP-on-relations is not settled). Bridge cardinality is optional+functional (see section 3). |
 | **Process** | A PSPP dimension denoting something that occurs in time or unfolds through stages. A process is distinct from a function (purpose-driven role), an activity (agent-driven action), and a behaviour (observed system response). | [Proposed] | Boundary with function, activity, and behaviour not settled; whether a control-loop execution is a process or an activity is unresolved |
 | **Structure** | A PSPP dimension denoting an entity, component, or physical arrangement. A structure is distinct from an "item" (a system-of-interest as a whole) and an "architecture" (an arrangement of structures with interfaces). | [Proposed] | Boundary with "item" / "architecture" concepts from engineering practice not settled |
 | **Property** | A PSPP dimension denoting a quality or quantity that inheres in something (e.g. speed, mass, visibility). A property is a characteristic of an entity, not an outcome or assessment. | [Proposed] | Examples such as "speed" or "visibility" need OPB term verification before use; boundary with performance (a system-level assessment) is unresolved |
@@ -40,13 +40,13 @@ The following definitions are explicitly **not** settled in Phase One:
 
 ## 3. Classification cardinality
 
-The framework does **not** yet settle whether PSPP classification is:
+**Design decision (recorded, still reviewable):** in the bridge vocabulary/SHACL profile, `bridge:psppDimension` is **optional but functional** (at most one per concept node) for a given concept-node record.
 
-- **Mandatory or optional** — whether every concept must carry a PSPP dimension;
-- **Singular or multiple** — whether a concept may carry more than one PSPP dimension (e.g. a concept that is both a PROPERTY and has PROCESS-like aspects);
-- **Exclusive** — whether the four dimensions are mutually exclusive (a concept cannot be both PROPERTY and PERFORMANCE) or overlapping.
+- **Mandatory or optional** — optional (a node may omit `psppDimension`).
+- **Singular or multiple** — singular/functional (`maxCount 1`).
+- **Exclusive or overlapping** — modeled as one selected dimension value per node (exclusive choice in the bridge record); whether a domain concept may legitimately require multiple PSPP aspects remains a broader modeling question for review.
 
-These are open design decisions requiring human agreement before Phase Two.
+This resolves the machine-readable bridge constraint only; it does not settle every future domain-modeling case.
 
 ## 4. Rule on terminology
 

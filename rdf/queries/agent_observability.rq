@@ -1,13 +1,10 @@
 PREFIX ag: <https://wcgw.world/examples/agent-observability#>
 PREFIX we: <https://wcgw.world/ns/worked-examples#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
 SELECT ?boundary ?label ?status ?comment
 WHERE {
   GRAPH ag:observability {
-    ?boundary a ag:ObservationBoundary ;
-      rdfs:label ?label ;
-      we:epistemicStatus ?status ;
-      rdfs:comment ?comment .
+    ?boundary a ag:ObservationBoundary ; rdfs:label ?label ; we:epistemicStatus ?status ; rdfs:comment ?comment .
   }
 }
+ORDER BY ?label

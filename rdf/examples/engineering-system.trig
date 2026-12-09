@@ -1,10 +1,9 @@
 @prefix bridge: <https://wcgw.world/ns/bridge#> .
-@prefix med:    <https://wcgw.world/examples/medical-device#> .
 @prefix we:     <https://wcgw.world/ns/worked-examples#> .
 @prefix eng:    <https://wcgw.world/examples/engineering-system#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 
@@ -126,16 +125,4 @@ eng:provenance {
     prov:used <https://data.bioontology.org/> .
 
   eng:OperatingEnvelope bridge:hasCorrespondence eng:corr_operating_envelope_iso17757 .
-}
-
-eng:analysis {
-  med:PermutationTest_OPB_PSPP a we:AnalysisResult ;
-    rdfs:label "OPB x PSPP permutation test (10 annotated concepts)"@en ;
-    we:epistemicStatus "recorded" ;
-    med:chiSquare 12.2222 ;
-    med:cramersV 0.6383 ;
-    med:miNats 0.7070 ;
-    med:pValueMiGeObserved 1.0 ;
-    med:pValueMiLeObserved 0.3000 ;
-    rdfs:comment "Observed labeling is minimum-MI arrangement among 16,800 margin-preserving relabelings; no evidence of positive association."@en .
 }

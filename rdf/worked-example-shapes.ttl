@@ -20,7 +20,8 @@ we:CorrespondenceShape a sh:NodeShape ;
   sh:property [ sh:path bridge:correspondenceRelation ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path bridge:groundingCoverage ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path bridge:justification ; sh:minCount 1 ; sh:datatype rdf:langString ] ;
-  sh:property [ sh:path bridge:reviewStatus ; sh:minCount 1 ] .
+  sh:property [ sh:path bridge:reviewStatus ; sh:minCount 1 ] ;
+  sh:property [ sh:path bridge:sourceReference ; sh:minCount 1 ] .
 
 we:DatasetShape a sh:NodeShape ;
   sh:targetClass we:WorkedExampleDataset ;

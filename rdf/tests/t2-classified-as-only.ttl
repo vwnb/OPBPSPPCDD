@@ -1,0 +1,15 @@
+# Tier 2 negative-entailment fixture: concept with only bridge:classifiedAs.
+# classifiedAs is an annotation/pointer only; it must not be treated as rdf:type
+# or any other formal OWL class assertion to the referenced OPB term.
+#
+# Expected: no OPB class assertion detected (valid Tier 2 correspondence data).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:concept-classified-as-only
+    a bridge:ConceptNode ;
+    rdfs:label "Concept classified only via annotated pointer"@en ;
+    bridge:classifiedAs <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> .

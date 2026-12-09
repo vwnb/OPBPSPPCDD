@@ -1,0 +1,16 @@
+# Tier 2 negative-entailment fixture: MALFORMED.
+# A correspondence record is accidentally converted into an
+# rdfs:subClassOf assertion to an OPB term IRI.
+# A correspondence must not establish OWL subclassing to OPB.
+#
+# Expected: rdfs:subClassOf assertion to OPB class detected (fixture SHOULD fail validation).
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix ex:     <https://example.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:leaky-concept-subclass-of
+    a bridge:ConceptNode ;
+    rdfs:label "Malformed: correspondence promoted to rdfs:subClassOf"@en ;
+    rdfs:subClassOf <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PROCESS_TERM> .

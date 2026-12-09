@@ -4,7 +4,7 @@
 @prefix obo:    <http://purl.obolibrary.org/obo/> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 
@@ -45,7 +45,7 @@ med:model {
   med:VENT_HS_OVERPRESSURE med:leadsTo med:VENT_HARM_BAROTRAUMA .
   med:VENT_HS_UNDERVENT med:leadsTo med:VENT_HARM_HYPOXIA .
 
-  # Mitigations
+  # Mitigations (as recorded; constraint role conflation noted in findings)
   med:VENT_RCM_INDEPENDENT_LIMIT med:mitigates med:VENT_HS_OVERPRESSURE .
   med:VENT_RCM_PROVENANCE_TAGS med:mitigates med:VENT_HS_UNDERVENT .
   med:VENT_RCM_NO_SELF_CONFIRM med:mitigates med:VENT_HS_UNDERVENT .
@@ -57,20 +57,21 @@ med:model {
   med:VENT_TC_LIMITER med:validates med:VENT_RCM_INDEPENDENT_LIMIT .
   med:VENT_TC_CROSSCHECK med:validates med:VENT_RCM_NO_SELF_CONFIRM .
 
-  # Risk estimates
+  # Risk estimates (stored graph values)
   med:RiskEstimate_Overpressure_Initial a med:RiskEstimate ; med:aboutSituation med:VENT_HS_OVERPRESSURE ; med:phase "initial" ; med:severity 4 ; med:severityLabel "Critical" ; med:probability 3 ; med:probabilityLabel "Occasional" ; med:acceptable false .
   med:RiskEstimate_Overpressure_Residual a med:RiskEstimate ; med:aboutSituation med:VENT_HS_OVERPRESSURE ; med:phase "residual" ; med:severity 4 ; med:severityLabel "Critical" ; med:probability 2 ; med:probabilityLabel "Remote" ; med:acceptable true .
   med:RiskEstimate_Undervent_Initial a med:RiskEstimate ; med:aboutSituation med:VENT_HS_UNDERVENT ; med:phase "initial" ; med:severity 5 ; med:severityLabel "Catastrophic" ; med:probability 4 ; med:probabilityLabel "Probable" ; med:acceptable false .
   med:RiskEstimate_Undervent_Residual a med:RiskEstimate ; med:aboutSituation med:VENT_HS_UNDERVENT ; med:phase "residual" ; med:severity 5 ; med:severityLabel "Catastrophic" ; med:probability 3 ; med:probabilityLabel "Occasional" ; med:acceptable false .
 
-  # Finding
   med:Finding_MissingDependsOn a we:MissingExpectedRelation ;
     rdfs:label "Missing CDD DEPENDS_ON edge to constraint"@en ;
     we:about med:VENT_CON_NO_INFERRED_AS_MEASURED ;
+    we:reviewStatus "open" ;
     rdfs:comment "No dependent artifact points DEPENDS_ON -> VENT_CON_NO_INFERRED_AS_MEASURED; constraint currently used as MITIGATES source."@en .
 }
 
 med:correspondences {
+  # OPB candidate correspondences (verified IRIs; no rdf:type assertions)
   med:corr_item_thermodynamic_flow a bridge:Correspondence ; bridge:targetTerm obo:OPB_01741 ; bridge:correspondenceRelation bridge:related ; bridge:groundingCoverage bridge:none ; bridge:justification "Candidate only: ventilator is a structure/artifact, not a thermodynamic flow process; unsuitable as stated."@en ; bridge:reviewStatus "candidate-unsuitable" ; bridge:sourceReference "BioPortal OPB 2026-12-05" .
   med:corr_hazard_conductance a bridge:Correspondence ; bridge:targetTerm obo:OPB_00011 ; bridge:correspondenceRelation bridge:related ; bridge:groundingCoverage bridge:none ; bridge:justification "Candidate only: hazard is epistemic/control condition; fluid conductance is a physical property and OPB definition was missing."@en ; bridge:reviewStatus "candidate-unsuitable-label-only" ; bridge:sourceReference "BioPortal OPB 2026-12-05" .
   med:corr_overpressure_pressure a bridge:Correspondence ; bridge:targetTerm obo:OPB_00509 ; bridge:correspondenceRelation bridge:related ; bridge:groundingCoverage bridge:partial ; bridge:justification "Partial candidate: overpressure involves airway pressure quantity, but hazardous situation is not itself a quantity."@en ; bridge:reviewStatus "candidate-partial" ; bridge:sourceReference "BioPortal OPB 2026-12-05" .
@@ -82,6 +83,17 @@ med:correspondences {
   med:corr_provenance_tags_flow a bridge:Correspondence ; bridge:targetTerm obo:OPB_00299 ; bridge:correspondenceRelation bridge:related ; bridge:groundingCoverage bridge:none ; bridge:justification "Candidate only: provenance tagging is informational, not physical flow."@en ; bridge:reviewStatus "candidate-unsuitable" ; bridge:sourceReference "BioPortal OPB 2026-12-05" .
   med:corr_no_self_confirm_flow a bridge:Correspondence ; bridge:targetTerm obo:OPB_00299 ; bridge:correspondenceRelation bridge:related ; bridge:groundingCoverage bridge:none ; bridge:justification "Candidate only: no-self-confirmation is evidential independence rule, not flow."@en ; bridge:reviewStatus "candidate-unsuitable" ; bridge:sourceReference "BioPortal OPB 2026-12-05" .
 
+  med:VENT_ITEM bridge:hasCorrespondence med:corr_item_thermodynamic_flow .
+  med:VENT_HAZ_BELIEVED_COMPLIANCE bridge:hasCorrespondence med:corr_hazard_conductance .
+  med:VENT_HS_OVERPRESSURE bridge:hasCorrespondence med:corr_overpressure_pressure .
+  med:VENT_HS_UNDERVENT bridge:hasCorrespondence med:corr_undervent_volume .
+  med:VENT_HARM_BAROTRAUMA bridge:hasCorrespondence med:corr_barotrauma_energy_flow .
+  med:VENT_HARM_HYPOXIA bridge:hasCorrespondence med:corr_hypoxia_flow_rate .
+  med:VENT_CON_NO_INFERRED_AS_MEASURED bridge:hasCorrespondence med:corr_constraint_volume .
+  med:VENT_RCM_INDEPENDENT_LIMIT bridge:hasCorrespondence med:corr_limit_pressure .
+  med:VENT_RCM_PROVENANCE_TAGS bridge:hasCorrespondence med:corr_provenance_tags_flow .
+  med:VENT_RCM_NO_SELF_CONFIRM bridge:hasCorrespondence med:corr_no_self_confirm_flow .
+
   med:corr_iso14971 a bridge:Correspondence ;
     bridge:targetTerm <urn:iso:standard:ISO14971:2019:risk-management-process> ;
     bridge:correspondenceRelation bridge:related ;
@@ -89,6 +101,7 @@ med:correspondences {
     bridge:justification "Graph follows ISO 14971 hazard/hazardous-situation/harm/control shape; clause-by-clause mapping not verified against published standard."@en ;
     bridge:reviewStatus "preliminary-unverified" ;
     bridge:sourceReference "ISO 14971:2019 (unverified in this session)" .
+  # ISO 14971 correspondence is recorded as med:corr_iso14971 (dataset-level, not a ConceptNode).
 }
 
 med:analysis {

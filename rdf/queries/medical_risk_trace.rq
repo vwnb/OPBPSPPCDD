@@ -1,15 +1,14 @@
 PREFIX med: <https://wcgw.world/examples/medical-device#>
 PREFIX we: <https://wcgw.world/ns/worked-examples#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
 SELECT ?hazard ?hazardLabel ?situation ?situationLabel ?harm ?harmLabel ?control ?controlLabel ?estimate ?phase ?acceptable
 WHERE {
   GRAPH med:model {
-    ?hazard med:leadsTo ?situation ;
-      rdfs:label ?hazardLabel .
-    ?situation med:leadsTo ?harm ;
-      rdfs:label ?harmLabel .
-    OPTIONAL { ?control med:mitigates ?situation ; rdfs:label ?controlLabel . }
-    OPTIONAL { ?estimate med:aboutSituation ?situation ; med:phase ?phase ; med:acceptable ?acceptable . }
+    ?hazard med:leadsTo ?situation ; rdfs:label ?hazardLabel .
+    ?situation med:leadsTo ?harm ; rdfs:label ?situationLabel .
+    ?harm rdfs:label ?harmLabel .
+    OPTIONAL { ?control med:mitigates ?situation ; rdfs:label ?controlLabel }
+    OPTIONAL { ?estimate med:aboutSituation ?situation ; med:phase ?phase ; med:acceptable ?acceptable }
   }
 }
+ORDER BY ?situationLabel ?phase ?controlLabel
