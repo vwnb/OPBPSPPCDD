@@ -86,10 +86,17 @@ def main() -> int:
         die(f"framework_inventory returned too few rows: {len(rows)}")
     print(f"OK: framework_inventory rows={len(rows)}")
 
-    rows = list(merged.query(QUERIES['engineering_envelope'].read_text()))
-    if len(rows) != 1:
-        die(f"engineering_envelope expected 1 row, got {len(rows)}")
-    print("OK: engineering_envelope row present")
+    eng_rows = list(merged.query(QUERIES['engineering_envelope'].read_text()))
+    if len(eng_rows) != 1:
+        die(f"engineering_envelope expected 1 row, got {len(eng_rows)}")
+    r = eng_rows[0]
+    if str(r.envelope) != 'https://wcgw.world/examples/engineering-system#OperatingEnvelope':
+        die(f"engineering_envelope bound wrong envelope: {r.envelope}")
+    if str(r.function) != 'https://wcgw.world/examples/engineering-system#SpeedLimitingFunction':
+        die(f"engineering_envelope bound wrong function: {r.function}")
+    if str(r.req) != 'https://wcgw.world/examples/engineering-system#SpeedLimitingRequirement':
+        die(f"engineering_envelope bound wrong requirement: {r.req}")
+    print("OK: engineering_envelope row present and semantically bound")
 
     rows = list(merged.query(QUERIES['agent_observability'].read_text()))
     statuses = {str(r.status) for r in rows}
@@ -117,6 +124,54 @@ def main() -> int:
     if not expected_graphs.issubset(graphs):
         die(f"cross_example_bridge_terms missing graphs: {expected_graphs - graphs}")
     print(f"OK: cross_example_bridge_terms graphs={len(graphs)}")
+
+    # Graph-boundary checks (TriG named graph semantics preserved)
+    from rdflib import URIRef
+    from rdflib.namespace import RDF
+    BR = 'https://wcgw.world/ns/bridge#'
+    WE = 'https://wcgw.world/ns/worked-examples#'
+    def g(name):
+        return merged.graph(URIRef(name))
+    # metadata graph must not contain ConceptNode triples
+    for ex, meta in [
+        ('engineering-system','https://wcgw.world/examples/engineering-system#metadata'),
+        ('agent-observability','https://wcgw.world/examples/agent-observability#metadata'),
+        ('medical-device','https://wcgw.world/examples/medical-device#metadata'),
+    ]:
+        if any(g(meta).subjects(RDF.type, URIRef(BR+'ConceptNode'))):
+            die(f"{ex} metadata graph contains ConceptNode")
+    # correspondences must live in correspondences graph
+    for ex, corr in [
+        ('engineering-system','https://wcgw.world/examples/engineering-system#correspondences'),
+        ('agent-observability','https://wcgw.world/examples/agent-observability#correspondences'),
+        ('medical-device','https://wcgw.world/examples/medical-device#correspondences'),
+    ]:
+        if not any(g(corr).subjects(RDF.type, URIRef(BR+'Correspondence'))):
+            die(f"{ex} correspondences graph missing Correspondence records")
+        if any(g(corr).subjects(RDF.type, URIRef(BR+'ConceptNode'))):
+            die(f"{ex} correspondences graph contains ConceptNode")
+    print("OK: named-graph boundaries hold (metadata/model/correspondences separated)")
+
+    # Negative checks: no OPB class typing assertions and no formal alignment assertions in worked examples
+    opb_type_triples = []
+    for s,p,o in data_graph.triples((None, RDF.type, None)):
+        if str(o).startswith('http://purl.obolibrary.org/obo/OPB_'):
+            opb_type_triples.append((s,o))
+    if opb_type_triples:
+        die(f"found forbidden OPB rdf:type assertions: {opb_type_triples[:3]}")
+    if any(merged.subjects(RDF.type, URIRef(BR+'AlignmentAssertion'))):
+        die("worked examples must not contain Tier 1 AlignmentAssertion instances")
+    # correspondence targetTerm must not be interpreted as rdf:type mapping
+    bad = list(merged.query('''
+      PREFIX bridge: <https://wcgw.world/ns/bridge#>
+      SELECT ?node ?opb WHERE {
+        GRAPH ?g { ?node a bridge:ConceptNode ; bridge:hasCorrespondence ?c . ?c bridge:targetTerm ?opb . }
+        FILTER(STRSTARTS(STR(?opb),"http://purl.obolibrary.org/obo/OPB_"))
+        ?node a ?opb .
+      }'''))
+    if bad:
+        die(f"correspondence leaked into rdf:type assertion: {bad[:1]}")
+    print("OK: no OPB rdf:type leakage / no Tier 1 alignment assertions in examples")
 
     print("PASS: worked-example datasets parsed, validated, and query checks passed")
     return 0
