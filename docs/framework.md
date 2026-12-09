@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Conceptual Framework
 
-**Phase One draft — for review, not for publication.** This document defines OPBPSPPCDD as a conceptual framework in its own right. It is a reviewable specification, not a released ontology, not a formal ontology serialization (RDF/OWL), and not a description of any particular implementation's database schema.
+**Phase One draft + Phase 2/3 bridge-artifact notes — for review, not for publication.** This document defines OPBPSPPCDD as a conceptual framework. The repository now also contains draft RDF/OWL/JSON-LD/SHACL bridge artifacts (`rdf/`, `docs/phase-2-notes.md`, `docs/phase-3-notes.md`), but it is still not a released ontology, not a published/versioned namespace, and not a description of any particular implementation's database schema.
 
 Status: preliminary. No normative claims about ISO 17757:2019 are verified against the published standard text; such claims remain flagged throughout this document.
 
@@ -32,6 +32,9 @@ The framework consists of the following layers, each a separate reviewable docum
 | Worked example (engineering system) | `docs/worked-example-engineering-system.md` | End-to-end demonstration: PSPP classification, OPB grounding placeholder, constraint vs. requirement, edge direction, multi-axis correspondence |
 | Worked example (agent observability) | `docs/worked-example-agent-observability.md` | Agent constraint observability: observation channel, violation timing, PSPP as agent–artifact links, multi-axis correspondence to public WCGW field note |
 | Worked example (medical device) | `docs/worked-example-medical-bridge.md` | ISO 14971 hazard/hazardous-situation/harm chain: PSPP classification, verified OPB candidates (mostly unsuitable), stored risk estimates, CDD constraint-edge gap, multi-axis correspondence with an exact permutation test of the OPB×PSPP table |
+| Phase 2 notes | `docs/phase-2-notes.md` | Bridge vocabulary decisions (annotation-only); historical Phase 2 record with Phase 3 supersession notes |
+| Phase 3 notes | `docs/phase-3-notes.md` | OWL/SHACL bridge evolution and 3-tier OPB integration model |
+| RDF/validation artifacts | `rdf/`, `scripts/validate_phase2.py` | Draft Turtle/JSON-LD/SHACL artifacts and validation script (not a released ontology) |
 
 ## 3. The components: OPB, PSPP, CDD
 
@@ -85,10 +88,10 @@ Conceptually, treatment of any graph concept proceeds as follows:
 - It does **not** certify or attest safety, functional safety, or regulatory compliance.
 - It is **not** a description of WCGW's database schema or implementation. WCGW is an implementation and research context, not the authority defining the framework.
 - It does **not** assert semantic equivalence between OPB classes and ISO 17757 concepts based on shared terminology alone.
-- It does **not** provide complete OPB term coverage, an OWL/RDF ontology, SHACL shapes, or SPARQL queries (Phase Two/Three matters).
+- It does **not** provide complete/verified OPB term coverage, a released/published ontology namespace, or production SPARQL/SHACL deployment profiles. Draft OWL/RDF/JSON-LD/SHACL bridge artifacts exist for review, but they use placeholder IRIs and contain no real OPB class assertions.
 - It does **not** prove that any operating envelope is complete for any site.
 
 ## 6. Status
 
-Phase One conceptual draft. Awaiting human review and approval before any publication. Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]" throughout the Phase One documents.
+Phase One conceptual draft plus draft Phase 2/3 bridge artifacts. Awaiting human review and approval before any publication. Phase 2 was treated as a future machine-readable step in early drafts; Phase 2/3 artifacts now exist as review drafts (not a released ontology). Normative statements about ISO 17757:2019 that rest on repository evidence rather than the published standard text are flagged "[FLAGGED — needs verification against published ISO 17757:2019]" throughout the Phase One documents.
 

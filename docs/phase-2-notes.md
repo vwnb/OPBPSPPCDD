@@ -1,6 +1,6 @@
 # Phase 2 Notes — OPBPSPPCDD Bridge Vocabulary
 
-**Status:** Phase 2 (machine-readable bridge representation). This records the design decisions made for Phase 2 and open questions deferred to Phase 3.
+**Status:** Phase 2 historical record (machine-readable bridge representation). This records the original Phase 2 decisions. **Phase 3 supersedes parts of this note** (OWL/SHACL evolution and the 3-tier OPB integration model): see `docs/phase-3-notes.md`. The Phase 2 artifacts remain valid as the baseline; where this file says "deferred to Phase 3" or describes the annotation-only design as the whole strategy, treat Phase 3 notes as the current draft.
 
 ## What Phase 2 is
 
@@ -25,22 +25,22 @@ Phase 2 is not:
 - `scripts/validate_phase2.py` — parse + graph-equivalence check (rdflib)
 - `docs/phase-2-notes.md` — this file
 
-## Design decisions (Phase 2, fixed)
+## Design decisions (Phase 2, fixed at the time; some evolved in Phase 3)
 
-1. **OPB link is annotation-only, not typing.**
+1. **OPB link is annotation-only, not typing (Phase 2 baseline).**
    - Property: `bridge:classifiedAs`.
    - It is a plain annotation-style property (`rdf:Property`, `owl:AnnotationProperty`), not `rdf:type`.
-   - A concept node is not made an instance of an OPB class.
-   - Rationale: avoid OWL class-membership consequences in Phase 2. Phase 3 may tighten this.
+   - A concept node is not made an instance of an OPB class by this property.
+   - Rationale: avoid OWL class-membership consequences in Phase 2. **Phase 3 evolution:** `classifiedAs` remains a weak annotation pointer, but Phase 3 adds a 3-tier OPB integration model (Tier 1 formal alignment in a separate graph/file, Tier 2 qualified correspondence, Tier 3 WCGW-native relations). See `docs/phase-3-notes.md`.
 
 2. **No relations between concepts.**
    - The bridge vocabulary defines no edge/relation types between concept nodes.
    - Host systems keep their own relation types (e.g. DEPENDS_ON, MITIGATES).
 
-3. **No PSPP ordering / edge-direction rules.**
+3. **No PSPP ordering / edge-direction rules (still deferred).**
    - The PSPP ordering (process, structure, property, performance) is not encoded.
    - Edge-direction / constraint-direction rules are not encoded.
-   - Both are deferred to Phase 3 SHACL shapes.
+   - This remains deferred beyond Phase 3 (Phase 3 added cardinality/type/profile SHACL shapes, not PSPP ordering or host-graph edge-direction constraints).
 
 4. **Stable, human-readable IRIs; single namespace.**
    - Base (placeholder, change in one place): `https://wcgw.world/ns/bridge#`

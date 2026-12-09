@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Scope and Limitations
 
-**Phase One draft — for review, not for publication.** Defines what OPBPSPPCDD addresses and what it does not, with six explicit distinctions. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text remain flagged for verification.
+**Phase One draft + Phase 2/3 bridge-artifact notes — for review, not for publication.** Defines what OPBPSPPCDD addresses and what it does not, with six explicit distinctions. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text remain flagged for verification.
 
 ## 1. What the framework addresses
 
@@ -8,13 +8,13 @@
 - Rules for separating classification, ontological relationships, constraint application, evidence/provenance, and external correspondence.
 - Rules for recording OPB terms with provenance and for avoiding unsupported equivalence claims.
 - Case-study material limited to openly publishable, independently inspectable examples.
-- Recommendations for Phase Two (machine-readable representation) and Phase Three (formal semantics and validation).
+- Draft machine-readable bridge artifacts for review (RDF/OWL/JSON-LD/SHACL) and explicit notes on unresolved Phase 3+ work.
 
 ## 2. Six explicit distinctions
 
 | Distinction | Explanation |
 |---|---|
-| **Conceptual framework vs formally released ontology** | OPBPSPPCDD Phase One is a conceptual specification (documents only). It is not a released ontology, has no OWL/RDF serialization, no versioned namespace, and no permanent identifiers. |
+| **Conceptual framework vs formally released ontology** | OPBPSPPCDD Phase One is a conceptual specification. The repository now includes draft RDF/OWL/JSON-LD/SHACL bridge artifacts, but they are review drafts: no released ontology, no versioned/published namespace, and no permanent identifiers. |
 | **Physical semantics vs engineering system semantics** | OPB grounds physical quantities, processes and entities (e.g. speed, motion). It does not model engineering-system categories such as "autonomous earth-moving machine system", safety functions, or ISO 17757 conformance. These belong to engineering system semantics and require other vocabularies. |
 | **Graph completeness vs semantic correctness** | A complete graph pattern (e.g. every SAFETY_FUNCTION linked to a CONSTRAINT) demonstrates structural traceability only. It does not establish that the constraint content is semantically correct or complete for a site; WCGW itself states envelope completeness is "left to review". |
 | **Traceability vs verification and validation** | Traceability records that a requirement or function is linked to evidence. It does not verify that the evidence is sufficient, valid, or that the system is safe. |
@@ -28,7 +28,7 @@
 - Does not describe or bind to WCGW's database schema as authoritative. WCGW is an implementation and research context; it is evidence, not the framework's authority.
 - Does not assert OPB-to-ISO 17757 equivalence based on shared terminology.
 - Does not prove operating-envelope completeness for any site.
-- Does not provide executable validation (RDF/OWL/SHACL/SPARQL) in Phase One.
+- Does not provide a released/published ontology namespace, verified real OPB class mappings, or production validation/deployment profiles. Draft RDF/OWL/SHACL artifacts and a local validation script exist for review.
 
 ## 4. Handling of normative standards claims
 

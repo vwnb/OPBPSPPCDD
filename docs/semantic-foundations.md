@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Semantic Foundations
 
-**Phase One draft — for review, not for publication.** Explains the relationship of OPBPSPPCDD to existing ontological foundations and vocabularies, and states the rules for recording OPB terms and provenance. OPB is preserved as a foundational component of the framework.
+**Phase One draft + Phase 3 bridge notes — for review, not for publication.** Explains the relationship of OPBPSPPCDD to existing ontological foundations and vocabularies, and states the rules for recording OPB terms and provenance. OPB remains the preferred external vocabulary for physical-semantics grounding (not foundational to the whole framework); see section 1.
 
 ## 1. OPB as an external grounding vocabulary (not foundational to the whole framework)
 
