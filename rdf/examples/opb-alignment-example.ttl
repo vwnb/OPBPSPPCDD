@@ -1,4 +1,4 @@
-# Phase 3 example only: justified formal OPB alignment (separate graph/file).
+# Example only: justified formal OPB alignment (separate graph/file).
 # This file demonstrates Tier 1 (formal OWL/RDF assertion) + provenance record.
 # OPB IRIs below are PLACEHOLDERS, not verified BioPortal terms. Do not treat as real mappings.
 
@@ -28,4 +28,4 @@ align:safety-function-braking-distance-opb-type
     bridge:assertionKind "rdf:type" ;
     bridge:justification "Example only: demonstrates where a justified formal OPB class-instance assertion would be recorded. Real use requires a verified OPB IRI and human-reviewed rationale."@en ;
     bridge:reviewStatus "draft-example" ;
-    bridge:sourceReference "docs/phase-3-notes.md" .
+    bridge:sourceReference "docs/framework.md" .

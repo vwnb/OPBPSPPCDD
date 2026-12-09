@@ -1,6 +1,6 @@
 # OPBPSPPCDD — Scope and Limitations
 
-**Phase One draft + Phase 2/3 bridge-artifact notes — for review, not for publication.** Defines what OPBPSPPCDD addresses and what it does not, with six explicit distinctions. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text remain flagged for verification.
+**Working draft — for review, not for publication.** Defines what OPBPSPPCDD addresses and what it does not, with six explicit distinctions. Normative claims about ISO 17757:2019 that rest on repository evidence rather than the published standard text remain flagged for verification.
 
 ## 1. What the framework addresses
 
@@ -8,7 +8,7 @@
 - Rules for separating classification, ontological relationships, constraint application, evidence/provenance, and external correspondence.
 - Rules for recording OPB terms with provenance and for avoiding unsupported equivalence claims.
 - Case-study material limited to openly publishable, independently inspectable examples.
-- Draft machine-readable bridge artifacts for review (RDF/OWL/JSON-LD/SHACL) and explicit notes on unresolved Phase 3+ work.
+- Draft machine-readable bridge artifacts for review (RDF/OWL/JSON-LD/SHACL/TriG) and tracked open gaps in GitHub issues.
 
 ## 2. Six explicit distinctions
 

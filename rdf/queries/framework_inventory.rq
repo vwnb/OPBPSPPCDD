@@ -1,0 +1,11 @@
+PREFIX bridge: <https://wcgw.world/ns/bridge#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?g ?node ?label ?cdd ?pspp
+WHERE {
+  GRAPH ?g {
+    ?node a bridge:ConceptNode ; rdfs:label ?label .
+    OPTIONAL { ?node bridge:cddType ?cdd }
+    OPTIONAL { ?node bridge:psppDimension ?pspp }
+  }
+}
+ORDER BY ?g ?label
