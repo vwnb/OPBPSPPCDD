@@ -4,6 +4,7 @@
     "bridge": "https://wcgw.world/ns/bridge#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "@vocab": "https://wcgw.world/ns/bridge#",
@@ -11,6 +12,10 @@
     "ConceptNode": "bridge:ConceptNode",
     "PSPPDimension": "bridge:PSPPDimension",
     "CDDConceptType": "bridge:CDDConceptType",
+    "Correspondence": "bridge:Correspondence",
+    "CorrespondenceRelation": "bridge:CorrespondenceRelation",
+    "GroundingCoverage": "bridge:GroundingCoverage",
+    "AlignmentAssertion": "bridge:AlignmentAssertion",
 
     "cddType": {
       "@id": "bridge:cddType",
@@ -24,11 +29,43 @@
       "@id": "bridge:classifiedAs",
       "@type": "@id"
     },
+    "hasCorrespondence": {
+      "@id": "bridge:hasCorrespondence",
+      "@type": "@id"
+    },
+    "targetTerm": {
+      "@id": "bridge:targetTerm",
+      "@type": "@id"
+    },
+    "correspondenceRelation": {
+      "@id": "bridge:correspondenceRelation",
+      "@type": "@vocab"
+    },
+    "groundingCoverage": {
+      "@id": "bridge:groundingCoverage",
+      "@type": "@vocab"
+    },
+    "subject": {
+      "@id": "bridge:subject",
+      "@type": "@id"
+    },
+    "assertionKind": "bridge:assertionKind",
+    "justification": "bridge:justification",
+    "reviewStatus": "bridge:reviewStatus",
+    "sourceReference": "bridge:sourceReference",
 
     "process": "bridge:process",
     "structure": "bridge:structure",
     "property": "bridge:property",
     "performance": "bridge:performance",
+
+    "exact": "bridge:exact",
+    "broader": "bridge:broader",
+    "narrower": "bridge:narrower",
+    "related": "bridge:related",
+    "full": "bridge:full",
+    "partial": "bridge:partial",
+    "none": "bridge:none",
 
     "HAZARD": "bridge:HAZARD",
     "CONSTRAINT": "bridge:CONSTRAINT",

@@ -1,0 +1,17 @@
+# OPBPSPPCDD Bridge Alignment Profile (Phase 3)
+# Optional profile for reasoning across layers. This file imports NO OPB ontology
+# and copies NO OPB axioms. It documents the intended reasoning assembly:
+#   OPB ontology (verified source) + bridge vocabulary + alignment graph(s)
+# Load/import OPB in a deployment-specific profile when verified OPB IRIs are used.
+
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://wcgw.world/ns/bridge/alignment-profile>
+    a owl:Ontology ;
+    rdfs:label "OPBPSPPCDD Bridge Alignment Profile"@en ;
+    rdfs:comment "Optional deployment profile for reasoning with OPB alignments. Import the bridge vocabulary and, in local deployment configuration, the verified OPB ontology and reviewed alignment assertions. Do not copy OPB axioms into this repository; replace the placeholder import with a verified OPB ontology IRI only when appropriate."@en ;
+    owl:imports <https://wcgw.world/ns/bridge#> .
+    # Deployment-specific (do not uncomment without verification):
+    # owl:imports <https://example.org/placeholder/opb/ontology> .

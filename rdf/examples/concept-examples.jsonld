@@ -26,7 +26,20 @@
       "cddType": "bridge:SAFETY_FUNCTION",
       "psppDimension": "bridge:performance",
       "classifiedAs": "https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM",
-      "comment": "Example SAFETY_FUNCTION concept classified in the PERFORMANCE dimension; OPB IRI is a placeholder pointer only."
+      "hasCorrespondence": {
+        "@id": "https://example.org/correspondence/safety-function-braking-distance-opb"
+      },
+      "comment": "Example SAFETY_FUNCTION concept classified in the PERFORMANCE dimension; it carries a lightweight OPB placeholder pointer and a qualified correspondence record."
+    },
+    {
+      "@id": "https://example.org/correspondence/safety-function-braking-distance-opb",
+      "@type": "Correspondence",
+      "targetTerm": "https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM",
+      "correspondenceRelation": "bridge:related",
+      "groundingCoverage": "bridge:partial",
+      "justification": "Example only: the OPB placeholder is treated as a related physical-performance term, but no equivalence or instance classification is asserted.",
+      "reviewStatus": "draft-example",
+      "sourceReference": "docs/phase-3-notes.md"
     }
   ]
 }
