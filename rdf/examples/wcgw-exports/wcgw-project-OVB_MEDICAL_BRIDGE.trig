@@ -1,0 +1,538 @@
+@prefix bridge: <https://wcgw.world/ns/bridge#> .
+@prefix wcgw: <https://wcgw.world/ns/wcgw#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://wcgw.world/rdf/export/project/04ad22b558b4528e/ontology> a owl:Ontology ;
+    owl:versionIRI <https://wcgw.world/rdf/export/project/04ad22b558b4528e/ontology/version/6d0e13781cfcd49cea263391d41de666d48a7e7068462b111a9144c19f831a79> ;
+    owl:imports <http://bhi.washington.edu/OPB> ;
+    owl:versionInfo "WCGW RDF export schema 2.0.0; OPB 1.2; bridge 1.0.0" ;
+    dcterms:created "2026-12-14T09:44:36.739Z"^^xsd:dateTime ;
+    wcgw:bridgeVersion <https://wcgw.world/ns/bridge/1.0.0/> ;
+    wcgw:opbOntology <http://bhi.washington.edu/OPB> ;
+    wcgw:opbVersion "1.2" ;
+    prov:wasGeneratedBy <https://wcgw.world/rdf/export/project/04ad22b558b4528e/provenance/activity> .
+wcgw:ProjectExport a owl:Class .
+wcgw:WorkItem a owl:Class .
+wcgw:Relation a owl:Class .
+wcgw:Revision a owl:Class .
+[] a owl:AllDisjointClasses ;
+    owl:members ( wcgw:WorkItem wcgw:Relation wcgw:Revision bridge:ConceptNode wcgw:ProjectExport ) .
+bridge:ConceptNode a owl:Class .
+bridge:CDDConceptType a owl:Class ;
+    rdfs:subClassOf skos:Concept .
+bridge:PSPPDimension a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( bridge:process bridge:structure bridge:property bridge:performance ) ] .
+bridge:cddConceptTypes a skos:ConceptScheme .
+bridge:cddType a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:CDDConceptType .
+bridge:psppDimension a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:PSPPDimension .
+bridge:classifiedAs a owl:AnnotationProperty ;
+    rdfs:comment "External OPB term pointer only; does not assert class membership or equivalence."@en .
+bridge:process a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "process"@en .
+bridge:structure a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "structure"@en .
+bridge:property a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "property"@en .
+bridge:performance a owl:NamedIndividual, bridge:PSPPDimension ;
+    rdfs:label "performance"@en .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( bridge:process bridge:structure bridge:property bridge:performance ) .
+wcgw:hasWorkItem a owl:ObjectProperty ;
+    rdfs:domain wcgw:ProjectExport ;
+    rdfs:range wcgw:WorkItem .
+wcgw:hasConcept a owl:ObjectProperty ;
+    rdfs:domain wcgw:WorkItem ;
+    rdfs:range bridge:ConceptNode .
+wcgw:workItem a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range wcgw:WorkItem .
+wcgw:latestRevision a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range wcgw:Revision .
+wcgw:hasRevision a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range wcgw:Revision .
+wcgw:ofConcept a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Revision ;
+    rdfs:range bridge:ConceptNode .
+wcgw:opbOntology a owl:ObjectProperty ;
+    rdfs:domain owl:Ontology ;
+    rdfs:range owl:Ontology .
+wcgw:fromConcept a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Relation ;
+    rdfs:range bridge:ConceptNode .
+wcgw:toConcept a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Relation ;
+    rdfs:range bridge:ConceptNode .
+wcgw:bridgeVersion a owl:ObjectProperty ;
+    rdfs:range owl:Ontology .
+wcgw:bridgeVocabulary a owl:ObjectProperty ;
+    rdfs:range owl:Ontology .
+wcgw:hasConcept owl:inverseOf wcgw:workItem .
+wcgw:hasRevision owl:inverseOf wcgw:ofConcept .
+wcgw:latestRevision rdfs:subPropertyOf wcgw:hasRevision .
+wcgw:derivesFrom a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:ConceptNode ;
+    rdfs:label "DERIVES_FROM"@en .
+wcgw:leadsTo a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:ConceptNode ;
+    rdfs:label "LEADS_TO"@en .
+wcgw:mitigates a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:ConceptNode ;
+    rdfs:label "MITIGATES"@en .
+wcgw:validates a owl:ObjectProperty ;
+    rdfs:domain bridge:ConceptNode ;
+    rdfs:range bridge:ConceptNode ;
+    rdfs:label "VALIDATES"@en .
+wcgw:projectKey a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:sourceProjectId a owl:DatatypeProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:workItemKey a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:WorkItem .
+wcgw:sourceWorkItemId a owl:DatatypeProperty ;
+    rdfs:domain wcgw:WorkItem .
+wcgw:conceptKey a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:sourceConceptId a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:archived a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:relationType a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Relation .
+wcgw:rationale a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Relation .
+wcgw:version a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Revision .
+wcgw:sourceRevisionId a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Revision .
+wcgw:status a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Revision .
+wcgw:revisionCreatedAt a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Revision .
+wcgw:markdown a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Revision .
+wcgw:sourceRelationId a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:domain wcgw:Relation .
+wcgw:assertedAsPropertyName a owl:DatatypeProperty ;
+    rdfs:domain wcgw:Relation .
+wcgw:sotifCategory a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:stpaRole a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:ucaType a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:ucaContext a owl:DatatypeProperty ;
+    rdfs:domain bridge:ConceptNode .
+wcgw:nonClaim a owl:DatatypeProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:exportSchemaVersion a owl:DatatypeProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:sourceSnapshotSha256 a owl:DatatypeProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:exporterCommit a owl:DatatypeProperty ;
+    rdfs:domain wcgw:ProjectExport .
+wcgw:opbVersion a owl:DatatypeProperty ;
+    rdfs:domain owl:Ontology .
+
+GRAPH <https://wcgw.world/rdf/export/project/04ad22b558b4528e/metadata> {
+  <https://wcgw.world/rdf/export/project/04ad22b558b4528e> a wcgw:ProjectExport ;
+      dcterms:title "Observed vs Believed in a Medical Machine"@en ;
+      wcgw:projectKey "OVB_MEDICAL_BRIDGE" ;
+      wcgw:sourceProjectId "cmxaz96020000l408itr2ty4u" ;
+      dcterms:created "2026-12-14T09:44:36.739Z"^^xsd:dateTime ;
+      wcgw:bridgeVersion <https://wcgw.world/ns/bridge/1.0.0/> ;
+      wcgw:exportSchemaVersion "2.0.0" ;
+      wcgw:sourceSnapshotSha256 "6d0e13781cfcd49cea263391d41de666d48a7e7068462b111a9144c19f831a79" ;
+      wcgw:bridgeVocabulary <https://wcgw.world/ns/bridge#> ;
+      wcgw:nonClaim "This export is a graph representation of WCGW safety artifacts. It does not certify compliance, does not assert OPB equivalence, and its correspondence tiers are not formal OWL axioms."@en ;
+      prov:wasGeneratedBy <https://wcgw.world/rdf/export/project/04ad22b558b4528e/provenance/activity> ;
+      wcgw:exporterCommit "874458ac5a3258088810309a1b373c60ca6852ca" ;
+      wcgw:hasWorkItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> .
+  bridge:BENEFIT_RISK_ANALYSIS a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "BENEFIT_RISK_ANALYSIS"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:CONSTRAINT a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "CONSTRAINT"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:HARM a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "HARM"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:HAZARD a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "HAZARD"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:HAZARDOUS_SITUATION a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "HAZARDOUS_SITUATION"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:ITEM a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "ITEM"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:RISK_CONTROL_MEASURE a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "RISK_CONTROL_MEASURE"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+  bridge:TEST_CASE a owl:NamedIndividual, bridge:CDDConceptType, skos:Concept ;
+      rdfs:label "TEST_CASE"@en ;
+      skos:inScheme bridge:cddConceptTypes .
+}
+
+GRAPH <https://wcgw.world/rdf/export/project/04ad22b558b4528e/model> {
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> a wcgw:WorkItem ;
+      rdfs:label "Ventilator archetype: inferred patient state treated as measured"@en ;
+      wcgw:workItemKey "OVB-MED-01" ;
+      wcgw:sourceWorkItemId "cmxazb2sl0004l408rnuo8c85" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Benefit-risk analysis: residual under-ventilation risk of closed-loop control with a patient model"@en ;
+      bridge:cddType bridge:BENEFIT_RISK_ANALYSIS ;
+      wcgw:conceptKey "VENT_BRA_UNDERVENT" ;
+      wcgw:sourceConceptId "cmxazmvxf001sl408pykelbwl" ;
+      wcgw:archived false ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazmw2l001ul408iam0gn5f" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:32:23.518Z"^^xsd:dateTime ;
+      wcgw:markdown "**Scope.** Residual risk of VENT_HS_UNDERVENT after controls: Catastrophic severity (level 5) at Occasional probability (level 3), which the work item's criteria mark as unacceptable (catastrophic is unacceptable from probability level 2). This analysis is the 14971 7.4 justification route. It is a draft argument for review, not an accepted conclusion.\n\n**Benefit side (to be evidenced, not assumed).** Closed-loop control that adapts to a patient model may reduce clinician workload, shorten time to a suitable setting, and keep ventilation within target range between manual adjustments. For a real device the manufacturer must cite clinical evidence for these benefits against a comparator, namely open-loop clinician-set ventilation.\n\n**Risk side.** The dominant residual mechanism is the observed-versus-believed failure: a drifting flow sensor is validated against a model that consumes the same sensor, so the check agrees with the false belief and the under-delivery is silent. Silence is what makes probability hard to bound, since no alarm fires.\n\n**Why further risk reduction may not be practicable (to be tested).** Provenance tags and an independent cross-check path address the cause. Remaining gap: the independent path must measure the same physical quantity (OPB fluid flow rate and fluid volume) by a different principle, which adds hardware cost and its own failure modes. If that path is feasible, it should be required rather than argued away, because the inherent-safety and protective options come before information for safety under 14971 7.1.\n\n**Provisional position.** Not acceptable as it stands. The residual risk is justified only if (1) an independent measurement path is shown infeasible with evidence, (2) the clinical benefit over open-loop ventilation is demonstrated, and (3) a fail-safe fallback to clinician-set ventilation triggers when provenance is unknown. Otherwise the design change is required. A human risk manager must decide; this document does not accept the risk.\n\n**Open questions.** Can probability level 3 be defended with field data? Does a clinician-visible provenance display count as a control or only as information for safety? What is the time-to-detection of silent under-delivery with current monitoring?" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Constraint: an inferred value must never be presented to the control law or the clinician as a measurement"@en ;
+      bridge:cddType bridge:CONSTRAINT ;
+      wcgw:conceptKey "VENT_CON_NO_INFERRED_AS_MEASURED" ;
+      wcgw:sourceConceptId "cmxazbes80016l408h8zfvpl8" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:property ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00154> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbeuw0018l40896ic912z" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:27.992Z"^^xsd:dateTime ;
+      wcgw:markdown "Generalizable form of the observed-versus-believed constraint. Every value reaching the control law or the display must carry its epistemic status (measured, inferred, remembered, reconstructed, believed) and age. Unknown status is treated as not measured. Classification of which values may be inferred is a human decision." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Barotrauma or volutrauma of lung tissue"@en ;
+      bridge:cddType bridge:HARM ;
+      wcgw:conceptKey "VENT_HARM_BAROTRAUMA" ;
+      wcgw:sourceConceptId "cmxazbdc5000ml408grb40r31" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:performance ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_01534> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbdes000ol408y3felx87" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:26.116Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Hypoxia or hypercapnia from inadequate ventilation"@en ;
+      bridge:cddType bridge:HARM ;
+      wcgw:conceptKey "VENT_HARM_HYPOXIA" ;
+      wcgw:sourceConceptId "cmxazbdml000ql408awoa8tsw" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:performance ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00299> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbdp7000sl40894v52cyw" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:26.492Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Controller acts on a believed lung state that is not backed by a current measurement"@en ;
+      bridge:cddType bridge:HAZARD ;
+      wcgw:conceptKey "VENT_HAZ_BELIEVED_COMPLIANCE" ;
+      wcgw:sourceConceptId "cmxazbcgw000al40806o2p8o2" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:property ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00011> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbcji000cl408icaroamv" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:24.991Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Excess fluid pressure delivered to the airway because the model overstates compliance"@en ;
+      bridge:cddType bridge:HAZARDOUS_SITUATION ;
+      wcgw:conceptKey "VENT_HS_OVERPRESSURE" ;
+      wcgw:sourceConceptId "cmxazbcrb000el408pooma5ss" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:property ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00509> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbctx000gl408q2x134ve" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:25.366Z"^^xsd:dateTime ;
+      wcgw:markdown "**OPB typing.** Driving force: Fluid pressure (http://bhi.washington.edu/OPB#OPB_00509), a momentum driving force. Flow: Fluid flow rate (http://bhi.washington.edu/OPB#OPB_00299). State: Fluid volume (http://bhi.washington.edu/OPB#OPB_00154). Compliance-like behavior sits in Fluid conductance (http://bhi.washington.edu/OPB#OPB_00011). The controller believes conductance is higher than measured, so it commands a pressure that, delivered into stiffer lungs, drives energy into tissue (Potential energy flow rate, OPB_01534). Observed-versus-believed link: the conductance value is inferred from a model, not measured this breath. Hypothesis, not validated." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Insufficient fluid volume delivered because the model understates demand and a stale sensor confirms it"@en ;
+      bridge:cddType bridge:HAZARDOUS_SITUATION ;
+      wcgw:conceptKey "VENT_HS_UNDERVENT" ;
+      wcgw:sourceConceptId "cmxazbd1q000il408lsik3cu4" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:performance ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00154> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbd4c000kl408045y68ri" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:25.741Z"^^xsd:dateTime ;
+      wcgw:markdown "**OPB typing.** Flow: Fluid flow rate (OPB_00299) accumulates into Fluid volume (OPB_00154); a delivered volume below demand follows when the model understates demand. Verification loop: a drifting flow sensor is checked against the model that uses the same sensor, so the check agrees with the false belief. Hypothesis, not validated." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_ITEM> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Closed-loop ventilator with patient model"@en ;
+      bridge:cddType bridge:ITEM ;
+      wcgw:conceptKey "VENT_ITEM" ;
+      wcgw:sourceConceptId "cmxazbc130006l408hfbei5ku" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:structure ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_01741> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_ITEM/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_ITEM/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_ITEM> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbc6f0008l408460c6sg2" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:24.519Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Independent hardware pressure limiter that does not use the patient model or the primary sensor"@en ;
+      bridge:cddType bridge:RISK_CONTROL_MEASURE ;
+      wcgw:conceptKey "VENT_RCM_INDEPENDENT_LIMIT" ;
+      wcgw:sourceConceptId "cmxazbe7f000yl408i0k4o1l8" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:structure ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00509> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbea10010l408chi9jo9z" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:27.241Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "A sensor may not be validated against a model that it feeds; cross-check uses an independent measurement path"@en ;
+      bridge:cddType bridge:RISK_CONTROL_MEASURE ;
+      wcgw:conceptKey "VENT_RCM_NO_SELF_CONFIRM" ;
+      wcgw:sourceConceptId "cmxazbehu0012l408rn155m8c" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:structure ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00299> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbekg0014l408qi1gsk6m" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:27.616Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Every control input carries a provenance tag: measured, inferred, remembered or stale, with age"@en ;
+      bridge:cddType bridge:RISK_CONTROL_MEASURE ;
+      wcgw:conceptKey "VENT_RCM_PROVENANCE_TAGS" ;
+      wcgw:sourceConceptId "cmxazbdx0000ul408oj0a6hxq" ;
+      wcgw:archived false ;
+      bridge:psppDimension bridge:process ;
+      bridge:classifiedAs <http://bhi.washington.edu/OPB#OPB_00299> ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazbdzm000wl408ue1potx6" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:23:26.867Z"^^xsd:dateTime ;
+      wcgw:markdown "# Initial revision" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Test: injected flow sensor drift is caught by the independent path within the detection time"@en ;
+      bridge:cddType bridge:TEST_CASE ;
+      wcgw:conceptKey "VENT_TC_CROSSCHECK" ;
+      wcgw:sourceConceptId "cmxazoe2v0026l408s50vc6dp" ;
+      wcgw:archived false ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazoe5h0028l408u01yl3mj" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:33:33.605Z"^^xsd:dateTime ;
+      wcgw:markdown "**Implementation.** Confirm the cross-check path measures flow by a different principle than the primary sensor. **Effectiveness.** Inject drift into the primary flow sensor on a test lung and verify the independent path raises an alarm and triggers fallback within the specified detection time. This test targets the self-confirming loop directly. The detection time itself is still an open requirement. Not executed." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Test: independent hardware limiter caps airway pressure with the patient model and primary sensor disabled"@en ;
+      bridge:cddType bridge:TEST_CASE ;
+      wcgw:conceptKey "VENT_TC_LIMITER" ;
+      wcgw:sourceConceptId "cmxazodsj0022l408f1mldj8i" ;
+      wcgw:archived false ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazodv40024l408zywvxdqv" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:33:33.233Z"^^xsd:dateTime ;
+      wcgw:markdown "**Implementation.** Confirm by design review that the limiter shares no sensor, power path or model with the primary controller. **Effectiveness.** On a test lung, disable the model and primary sensor, command excess fluid pressure, and verify the limiter caps airway pressure at its set value. Pass: pressure never exceeds the limit. Not executed." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE> a bridge:ConceptNode ;
+      wcgw:workItem <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082> ;
+      rdfs:label "Test: control inputs carry correct provenance tags, and unknown provenance is treated as not measured"@en ;
+      bridge:cddType bridge:TEST_CASE ;
+      wcgw:conceptKey "VENT_TC_PROVENANCE" ;
+      wcgw:sourceConceptId "cmxazodd4001yl4081g0hg4c8" ;
+      wcgw:archived false ;
+      wcgw:latestRevision <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE/revision/1.0.0> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE/revision/1.0.0> a wcgw:Revision ;
+      wcgw:ofConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE> ;
+      wcgw:version "1.0.0" ;
+      wcgw:sourceRevisionId "cmxazodi90020l4084wdvw7q6" ;
+      wcgw:status "APPROVED" ;
+      wcgw:revisionCreatedAt "2026-12-05T22:33:32.769Z"^^xsd:dateTime ;
+      wcgw:markdown "**Implementation.** Inspect that every value entering the control law and display carries status (measured, inferred, remembered, stale) and age. **Effectiveness.** Feed a stale and an inferred value; the controller must treat both as not measured and fall back to the clinician-set mode. Pass: no control action uses an untagged or inferred value as a measurement. Hypothesis-level test design, not executed." .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/609c25ed051eaf12> a wcgw:Relation ;
+      wcgw:relationType "DERIVES_FROM" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:sourceRelationId "cmxazmx7x001wl408n4ix0ca9" ;
+      wcgw:assertedAsPropertyName "wcgw:derivesFrom" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_BRA_UNDERVENT> wcgw:derivesFrom <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/4ba4914d787808f9> a wcgw:Relation ;
+      wcgw:relationType "LEADS_TO" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> ;
+      wcgw:sourceRelationId "cmxazbftn001al4084im6a51c" ;
+      wcgw:assertedAsPropertyName "wcgw:leadsTo" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> wcgw:leadsTo <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/be4308aef738ea1a> a wcgw:Relation ;
+      wcgw:relationType "LEADS_TO" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:sourceRelationId "cmxazbgwp001cl408fk73anoh" ;
+      wcgw:assertedAsPropertyName "wcgw:leadsTo" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> wcgw:leadsTo <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/dcf804d951014bb8> a wcgw:Relation ;
+      wcgw:relationType "LEADS_TO" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA> ;
+      wcgw:sourceRelationId "cmxazbhp9001el4083q73hha1" ;
+      wcgw:assertedAsPropertyName "wcgw:leadsTo" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> wcgw:leadsTo <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_BAROTRAUMA> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/44d867bb8b39c51d> a wcgw:Relation ;
+      wcgw:relationType "LEADS_TO" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA> ;
+      wcgw:sourceRelationId "cmxazbihs001gl408kkb6uwn6" ;
+      wcgw:assertedAsPropertyName "wcgw:leadsTo" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> wcgw:leadsTo <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HARM_HYPOXIA> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/32e74c4ab3ee58d2> a wcgw:Relation ;
+      wcgw:relationType "MITIGATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> ;
+      wcgw:sourceRelationId "cmxazbmgi001ql408o8bstn61" ;
+      wcgw:assertedAsPropertyName "wcgw:mitigates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_CON_NO_INFERRED_AS_MEASURED> wcgw:mitigates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HAZ_BELIEVED_COMPLIANCE> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/64914c2eb4454ac8> a wcgw:Relation ;
+      wcgw:relationType "MITIGATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> ;
+      wcgw:sourceRelationId "cmxazbkve001ml408fdcbsk5a" ;
+      wcgw:assertedAsPropertyName "wcgw:mitigates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> wcgw:mitigates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/a50588613981ff62> a wcgw:Relation ;
+      wcgw:relationType "MITIGATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:sourceRelationId "cmxazblo1001ol408b65sargt" ;
+      wcgw:assertedAsPropertyName "wcgw:mitigates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> wcgw:mitigates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/e3e0e8835bf928db> a wcgw:Relation ;
+      wcgw:relationType "MITIGATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> ;
+      wcgw:sourceRelationId "cmxazbjab001il4085ogvzc9q" ;
+      wcgw:assertedAsPropertyName "wcgw:mitigates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> wcgw:mitigates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_OVERPRESSURE> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/d5d89bab3b6ae406> a wcgw:Relation ;
+      wcgw:relationType "MITIGATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> ;
+      wcgw:sourceRelationId "cmxazbk2w001kl408sltjm4y5" ;
+      wcgw:assertedAsPropertyName "wcgw:mitigates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> wcgw:mitigates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_HS_UNDERVENT> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/858ace45984e6d78> a wcgw:Relation ;
+      wcgw:relationType "VALIDATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> ;
+      wcgw:sourceRelationId "cmxazohi4002el408zeg3a7oy" ;
+      wcgw:assertedAsPropertyName "wcgw:validates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_CROSSCHECK> wcgw:validates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_NO_SELF_CONFIRM> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/a77e4a681b4492e9> a wcgw:Relation ;
+      wcgw:relationType "VALIDATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> ;
+      wcgw:sourceRelationId "cmxazogpv002cl408grwwo03a" ;
+      wcgw:assertedAsPropertyName "wcgw:validates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_LIMITER> wcgw:validates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_INDEPENDENT_LIMIT> .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/relation/745ea9f604d6025d> a wcgw:Relation ;
+      wcgw:relationType "VALIDATES" ;
+      wcgw:fromConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE> ;
+      wcgw:toConcept <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> ;
+      wcgw:sourceRelationId "cmxazofku002al408dzo2hg1u" ;
+      wcgw:assertedAsPropertyName "wcgw:validates" .
+  <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_TC_PROVENANCE> wcgw:validates <https://wcgw.world/rdf/export/work-item/9d3341e6be84a082/concept/VENT_RCM_PROVENANCE_TAGS> .
+}
+
+GRAPH <https://wcgw.world/rdf/export/project/04ad22b558b4528e/correspondences> {
+}
+
+GRAPH <https://wcgw.world/rdf/export/project/04ad22b558b4528e/provenance> {
+  <https://wcgw.world/rdf/export/project/04ad22b558b4528e/provenance/activity> a prov:Activity ;
+      prov:startedAtTime "2026-12-14T09:44:36.739Z"^^xsd:dateTime ;
+      prov:used <https://wcgw.world/ns/bridge/1.0.0/> ;
+      prov:used <http://bhi.washington.edu/OPB> .
+}
