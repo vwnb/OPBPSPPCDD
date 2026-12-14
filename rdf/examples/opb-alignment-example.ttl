@@ -11,3 +11,25 @@
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Tier 1 formal alignment assertion -------------------------------------
+# The concept node below carries a deliberate formal rdf:type assertion in the
+# OPB placeholder namespace, demonstrating a justified Tier 1 alignment. The
+# OPB IRI is a placeholder, not a verified BioPortal term.
+
+concept:safety-function-braking-distance
+    a bridge:ConceptNode,
+      <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_CLASS> ;
+    rdfs:label "Maintain safe braking distance"@en ;
+    bridge:cddType bridge:SAFETY_FUNCTION ;
+    bridge:psppDimension bridge:performance ;
+    bridge:classifiedAs <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_TERM> .
+
+align:safety-function-braking-distance-opb
+    a bridge:AlignmentAssertion ;
+    bridge:subject concept:safety-function-braking-distance ;
+    bridge:targetTerm <https://example.org/placeholder/opb/OPB_PLACEHOLDER_PERFORMANCE_CLASS> ;
+    bridge:assertionKind "rdf:type" ;
+    bridge:justification "The braking-distance safety function is formally typed as an OPB performance class to demonstrate a justified Tier 1 alignment assertion with provenance. The OPB IRIs are placeholders, not verified BioPortal terms." ;
+    bridge:reviewStatus "draft-example" ;
+    bridge:sourceReference "docs/framework.md" .
